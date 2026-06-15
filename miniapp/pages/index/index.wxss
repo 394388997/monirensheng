@@ -7,6 +7,20 @@
   align-items: center;
 }
 
+/* (v3) 欢迎横幅 */
+.welcome-banner {
+  width: 100%; max-width: 380px;
+  background: #1a3a5e; border-radius: 12px;
+  padding: 12px 14px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid #4fc3f7;
+}
+.welcome-banner-content { display: flex; align-items: center; gap: 10px; flex: 1; }
+.welcome-emoji { font-size: 28px; }
+.welcome-title { font-size: 14px; font-weight: 600; color: #ffffff; display: block; }
+.welcome-desc { font-size: 11px; color: #a0a0b0; display: block; margin-top: 2px; }
+.welcome-dismiss { font-size: 16px; color: #808090; padding: 4px; }
+
 /* Logo 区 */
 .logo-area {
   display: flex;

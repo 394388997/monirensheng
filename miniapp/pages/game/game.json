@@ -3,6 +3,10 @@
     "stat-panel": "/components/stat-panel/stat-panel",
     "event-card": "/components/event-card/event-card",
     "foresee-modal": "/components/foresee-modal/foresee-modal",
-    "narration-bubble": "/components/narration-bubble/narration-bubble"
+    "narration-bubble": "/components/narration-bubble/narration-bubble",
+    "career-panel": "/components/career-panel/career-panel",
+    "property-action-modal": "/components/property-action-modal/property-action-modal",
+    "graduation-modal": "/components/graduation-modal/graduation-modal",
+    "identity-pool": "/components/identity-pool/identity-pool"
   }
 }

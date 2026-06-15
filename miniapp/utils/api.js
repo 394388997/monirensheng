@@ -181,6 +181,22 @@ export function educationEnroll(gameId, studentCategory, major) {
   });
 }
 
+export function educationGraduate(gameId, choice, opts) {
+  opts = opts || {};
+  return request('/game/education/graduate', {
+    method: 'POST',
+    data: {
+      game_id: gameId,
+      choice: choice,
+      new_category: opts.newCategory || '',
+      career_id: opts.careerId || '',
+      education_level: opts.educationLevel || 'bachelor',
+      promote_to_tag: opts.promoteToTag || '',
+    },
+    errorMsg: '操作失败',
+  });
+}
+
 export function getNarrations(gameId) {
   return request(`/replay/narrations/${gameId}`, {
     showLoading: false,

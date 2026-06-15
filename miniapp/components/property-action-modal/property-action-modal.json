@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "foresee-modal": "/components/foresee-modal/foresee-modal"
+  }
+}

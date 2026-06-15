@@ -1,0 +1,21 @@
+<view wx:if="{{show && current}}" class="tutorial-overlay">
+  <view class="tutorial-card animate-bounce-in">
+    <!-- Step dots -->
+    <view class="tutorial-dots">
+      <view
+        wx:for="{{steps}}"
+        wx:key="*this"
+        class="tutorial-dot {{index === step ? 'active' : index < step ? 'done' : ''}}"
+      ></view>
+    </view>
+    <!-- Content -->
+    <text class="tutorial-title">{{current.title}}</text>
+    <text class="tutorial-desc">{{current.desc}}</text>
+    <text wx:if="{{current.tip}}" class="tutorial-tip">💡 {{current.tip}}</text>
+    <!-- Buttons -->
+    <view class="tutorial-buttons">
+      <button class="btn btn-ghost tutorial-btn" bindtap="onSkip">跳过全部</button>
+      <button class="btn btn-primary tutorial-btn" bindtap="onNext">{{isLast ? '🎯 开始游戏' : '下一步 →'}}</button>
+    </view>
+  </view>
+</view>

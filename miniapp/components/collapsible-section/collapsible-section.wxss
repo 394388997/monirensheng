@@ -1,0 +1,24 @@
+.collapsible-section {
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cs-header {
+  padding: 10px 12px;
+  background: #16213e;
+  border: 1px solid #2a2a4a;
+  border-radius: 10px;
+}
+.cs-header-content {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cs-title { font-size: 13px; font-weight: 600; color: #ffffff; }
+.cs-arrow { font-size: 11px; color: #808090; }
+.cs-preview { margin-top: 6px; }
+
+.cs-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.cs-body.cs-expanded { max-height: 2000px; }
+.cs-content { padding: 8px 4px; }

@@ -18,10 +18,20 @@ Page({
     loading: true,
     showAbout: false,
     showSavesList: false,
+    showWelcome: false,
   },
 
   onShow() {
     this._loadSaves();
+    // (v3) 显示欢迎横幅（返回玩家）
+    this.setData({
+      showWelcome: !wx.getStorageSync('welcome_dismissed_v1'),
+    });
+  },
+
+  onDismissWelcome() {
+    this.setData({ showWelcome: false });
+    wx.setStorageSync('welcome_dismissed_v1', '1');
   },
 
   /**

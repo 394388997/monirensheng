@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "property-action-modal": "/components/property-action-modal/property-action-modal"
+  }
+}

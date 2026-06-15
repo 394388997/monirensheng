@@ -5,6 +5,12 @@
     <text class="replay-count" wx:if="{{!loading}}">共 {{total}} 条记录</text>
   </view>
 
+  <!-- (v3) 统计摘要 -->
+  <view class="replay-stats" wx:if="{{!loading && total > 0}}">
+    <text>{{total}} 条记录 · {{successCount}} 次成功 · {{failCount}} 次失败</text>
+    <text wx:if="{{total > 0}}"> · 成功率 {{successRate}}%</text>
+  </view>
+
   <!-- 骨架屏 -->
   <block wx:if="{{loading}}">
     <view class="skeleton-card" wx:for="{{3}}" wx:key="*this">

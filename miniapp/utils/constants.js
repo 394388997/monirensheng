@@ -66,17 +66,31 @@ var SCHOOL_TIERS = {
 };
 
 var CATEGORIES = {
-  "理工科技": { icon: "🔬", name: "理工科技" },
-  "医药卫生": { icon: "🏥", name: "医药卫生" },
-  "教育人文": { icon: "📖", name: "教育人文" },
-  "政法公管": { icon: "⚖️", name: "政法公管" },
-  "经济商科": { icon: "💰", name: "经济商科" },
-  "实用技能": { icon: "🛠️", name: "实用技能" },
+  '理工科技': { icon: '🔬', name: '理工科技', desc: '计算机·数据·建筑·航空', careers: ['programmer','data_analyst','architect','pilot'] },
+  '医药卫生': { icon: '🏥', name: '医药卫生', desc: '临床·护理·心理', careers: ['doctor','counselor'] },
+  '教育人文': { icon: '📖', name: '教育人文', desc: '教师·教授·传媒', careers: ['teacher','professor','journalist'] },
+  '政法公管': { icon: '⚖️', name: '政法公管', desc: '法学·警务·外交', careers: ['lawyer','police_officer','diplomat'] },
+  '经济商科': { icon: '💰', name: '经济商科', desc: '会计·金融·市场·传媒', careers: ['accountant','investment_banker','salesperson','content_creator'] },
+  '实用技能': { icon: '🛠️', name: '实用技能', desc: '餐饮·农业·建造·物流·自由职业', careers: ['chef','farmer','construction_worker','delivery_rider','freelancer'] },
 };
 
 var EDUCATION_LABELS = {
-  high_school: "🎓 高中", associate: "🎓 专科",
-  bachelor: "🎓 本科", master: "🎓 硕士", doctor: "🎓 博士",
+  high_school: '🎓 高中', associate: '🎓 专科',
+  bachelor: '🎓 本科', master: '🎓 硕士', doctor: '🎓 博士',
+};
+
+// (v4) 学历 → 就读年限
+var EDUCATION_YEARS = {
+  associate: 3, bachelor: 4, master: 2, doctor: 5,
+};
+
+// (v4) 学历晋升路径: 当前学历 → [可达学历]
+var EDUCATION_PATHS = {
+  high_school: ['associate', 'bachelor'],
+  associate: ['bachelor'],
+  bachelor: ['master'],
+  master: ['doctor'],
+  doctor: [],
 };
 
 // (v7) 与 web constants.ts 同步 — 15 省份含难度元数据
@@ -135,5 +149,6 @@ module.exports = {
   STAGE_NAMES: STAGE_NAMES, stageIdx: stageIdx,
   CRIT_TIERS: CRIT_TIERS, GAME_PHASE: GAME_PHASE, REDLINE: REDLINE, SCHOOL_TIERS: SCHOOL_TIERS,
   CATEGORIES: CATEGORIES, EDUCATION_LABELS: EDUCATION_LABELS,
+  EDUCATION_YEARS: EDUCATION_YEARS, EDUCATION_PATHS: EDUCATION_PATHS,
   PROVINCES: PROVINCES, predictTier: predictTier, randomName: randomName,
 };

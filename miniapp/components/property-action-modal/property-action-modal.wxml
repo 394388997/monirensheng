@@ -1,0 +1,61 @@
+<view wx:if="{{visible && chain}}" class="prop-modal-mask" bindtap="onClose">
+  <view class="prop-modal animate-bounce-in" catchtap="">
+    <!-- Header -->
+    <view class="prop-modal-header">
+      <text class="prop-modal-icon">{{chain.icon}}</text>
+      <text class="prop-modal-title">{{chain.label}}</text>
+      <text class="prop-modal-close" bindtap="onClose">✕</text>
+    </view>
+
+    <!-- Current state -->
+    <view class="prop-current-state">
+      <text class="prop-state-label">当前</text>
+      <text class="prop-state-value">{{currentState.icon}} {{currentState.label || '—'}}</text>
+      <text wx:if="{{showParentEvents}}" class="prop-parents-note">👴 父母健在</text>
+    </view>
+
+    <!-- Settlement result -->
+    <view wx:if="{{settlement}}" class="prop-settlement {{settlementOk ? 'settlement-ok' : 'settlement-fail'}}">
+      <text class="prop-settlement-icon">{{settlementOk ? '✅' : '❌'}}</text>
+      <text class="prop-settlement-delta">{{settlementDelta}}</text>
+      <button class="btn btn-sm btn-primary" style="margin-top:8px;" bindtap="onSettlementDone">完成</button>
+    </view>
+
+    <!-- Event cards (when no settlement) -->
+    <view wx:if="{{!settlement}}" class="prop-actions">
+      <text class="prop-actions-label">可选操作</text>
+
+      <!-- Empty state -->
+      <text wx:if="{{allEvents.length === 0}}" class="prop-empty-text">当前无可执行操作</text>
+
+      <!-- Event list -->
+      <view
+        wx:for="{{allEvents}}"
+        wx:key="eid"
+        class="prop-action-card {{affordMap[item.eid] ? '' : 'prop-action-disabled'}}"
+        data-event="{{item}}"
+        bindtap="onSelectEvent"
+      >
+        <view class="prop-action-main">
+          <text class="prop-action-type">{{item.isTransition ? '🔄' : '📋'}}</text>
+          <view class="prop-action-info">
+            <text class="prop-action-label">{{item.name}}{{item.nextLabel ? ' → ' + item.nextLabel : ''}}</text>
+            <text class="prop-action-risk {{item.risk === 'high' ? 'risk-high' : item.risk === 'medium' ? 'risk-medium' : 'risk-low'}}">
+              {{item.risk === 'high' ? '高风险' : item.risk === 'medium' ? '中风险' : '低风险'}} · ⏱{{item.timeYears}}年
+            </text>
+          </view>
+          <!-- Loading spinner -->
+          <text wx:if="{{loadingEid === item.eid}}" class="prop-action-spinner">⟳</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Foresee modal (embedded) -->
+  <foresee-modal
+    visible="{{showForesee}}"
+    event="{{foreseeEventDef}}"
+    bindconfirm="onForeseeConfirm"
+    bindcancel="onForeseeCancel"
+  />
+</view>

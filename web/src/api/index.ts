@@ -2,7 +2,7 @@
 
 import { useGameStore } from '../stores/gameStore';
 
-const BASE_URL = '';  // 开发环境通过 Vite proxy 转发，无需 CORS
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';  // 开发环境通过 Vite proxy 转发，生产环境通过 Pages Functions 代理
 
 async function request<T>(path: string, opts: { method?: string; data?: Record<string,unknown>; showLoading?: boolean; errorMsg?: string } = {}): Promise<T> {
   const { method='GET', data={}, showLoading=true, errorMsg='请求失败' } = opts;

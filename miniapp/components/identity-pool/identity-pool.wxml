@@ -1,0 +1,37 @@
+<view class="identity-pool">
+  <view
+    wx:for="{{modules}}"
+    wx:key="id"
+    class="identity-module {{flippedIds.indexOf(item.id) !== -1 ? 'flipped' : ''}}"
+    data-id="{{item.id}}"
+    bindtap="onModuleClick"
+    bindtouchstart="onTouchStart"
+    bindtouchend="onTouchEnd"
+  >
+    <!-- Front face -->
+    <view class="identity-front">
+      <text class="identity-icon">{{item.icon}}</text>
+      <text class="identity-label">{{item.label}}</text>
+      <text wx:if="{{item.sub}}" class="identity-sub">{{item.sub}}</text>
+      <view wx:if="{{item.dot !== 'none'}}" class="identity-dot {{item.dot}}"></view>
+      <text class="identity-hint">
+        {{item.id === 'career' ? '长按详情' : '点击升级'}}
+      </text>
+    </view>
+
+    <!-- Back face -->
+    <view class="identity-back">
+      <text class="identity-back-text">{{item.backText}}</text>
+    </view>
+  </view>
+
+  <!-- Property action modal -->
+  <property-action-modal
+    visible="{{propModalVisible}}"
+    chain="{{propModalChain}}"
+    currentTag="{{propModalTag}}"
+    tags="{{tags}}"
+    gameState="{{gameState}}"
+    bindclose="onPropModalClose"
+  />
+</view>

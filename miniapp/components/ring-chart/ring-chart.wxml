@@ -1,0 +1,25 @@
+<view class="ring-chart">
+  <!-- Compact mode: 5 colored dots + age -->
+  <view wx:if="{{compact}}" class="rc-compact">
+    <view class="rc-dots">
+      <view
+        wx:for="{{rings}}"
+        wx:key="key"
+        class="rc-dot"
+        style="background: {{item.color}};"
+      ></view>
+    </view>
+    <text class="rc-age">{{ageText}}岁</text>
+  </view>
+
+  <!-- Full mode: Canvas ring chart -->
+  <block wx:else>
+    <canvas type="2d" id="ringCanvas" class="rc-canvas" style="width:160px;height:160px;"></canvas>
+    <view class="rc-legend">
+      <view wx:for="{{rings}}" wx:key="key" class="rc-legend-item">
+        <view class="rc-legend-dot" style="background: {{item.color}};"></view>
+        <text>{{item.icon}} {{item.valueText}}</text>
+      </view>
+    </view>
+  </block>
+</view>

@@ -17,9 +17,12 @@ Page({
     hasMore: true,
     limit: 5,
     offset: 0,
-    expandedIndex: -1,  // 当前展开的记录 index
+    expandedIndex: -1,
     gameId: null,
     empty: false,
+    successCount: 0,
+    failCount: 0,
+    successRate: '0',
   },
 
   onLoad() {
@@ -62,14 +65,24 @@ Page({
       const newLogs = (result.logs || []).map(log => this._formatLogDisplay(log));
       const total = result.total || 0;
 
+      var allLogs = isLoadMore ? this.data.logs.concat(newLogs) : newLogs;
+      var successCount = 0, failCount = 0;
+      for (var i = 0; i < allLogs.length; i++) {
+        if (allLogs[i].success) successCount++; else failCount++;
+      }
+      var successRate = allLogs.length > 0 ? ((successCount / allLogs.length) * 100).toFixed(0) : '0';
+
       this.setData({
-        logs: isLoadMore ? [...this.data.logs, ...newLogs] : newLogs,
+        logs: allLogs,
         total,
         loading: false,
         loadingMore: false,
         offset: isLoadMore ? this.data.offset + newLogs.length : newLogs.length,
         hasMore: (isLoadMore ? this.data.offset + newLogs.length : newLogs.length) < total,
         empty: newLogs.length === 0 && !isLoadMore,
+        successCount: successCount,
+        failCount: failCount,
+        successRate: successRate,
       });
     } catch {
       this.setData({ loading: false, loadingMore: false, empty: true });

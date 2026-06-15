@@ -1,0 +1,126 @@
+<view class="career-panel card">
+  <!-- 空状态占位 -->
+  <view wx:if="{{isEmpty}}" class="cp-empty">
+    <text class="cp-empty-icon">📋</text>
+    <text class="cp-empty-text">暂无职业</text>
+    <text class="cp-empty-hint">完成学业后将获得职业</text>
+  </view>
+
+  <!-- 正常展示 -->
+  <block wx:else>
+    <!-- 紧凑模式 -->
+    <view wx:if="{{compact}}" class="cp-compact">
+      <text class="cp-career-name">{{isStudent ? '📚' : '💼'}} {{careerName}}</text>
+      <text class="cp-current-title">{{currentTitle}}</text>
+      <text class="cp-stage-badge" wx:if="{{stageCount > 1}}">Lv.{{currentLevel + 1}}/{{stageCount}}</text>
+    </view>
+
+    <!-- 完整模式 -->
+    <block wx:else>
+      <!-- 头部：职业名 + 当前阶段 -->
+      <view class="cp-header">
+        <text class="cp-career-name">{{isStudent ? '📚' : '💼'}} {{careerName}}</text>
+        <text class="cp-current-title">{{currentTitle}}</text>
+        <text class="cp-stage-badge" wx:if="{{stageCount > 1}}">Lv.{{currentLevel + 1}}/{{stageCount}}</text>
+      </view>
+
+      <!-- 阶段进度条 -->
+      <view class="cp-stages" wx:if="{{stageCount > 0}}">
+        <view wx:for="{{displayStages}}" wx:key="tag" class="cp-stage {{item.isPast ? 'past' : ''}} {{item.isCurrent ? 'current' : ''}} {{item.isFuture ? 'future' : ''}}">
+          <view class="cp-stage-dot"></view>
+          <view wx:if="{{index < stageCount - 1}}" class="cp-stage-line {{item.isPast ? 'past' : ''}}"></view>
+          <text class="cp-stage-title">{{item.title}}</text>
+          <text wx:if="{{item.isFuture && item.reqs}}" class="cp-stage-reqs">
+            {{item.reqs.W ? 'W≥' + item.reqs.W : ''}}{{item.reqs.S_val ? ' S_val≥' + item.reqs.S_val : ''}}{{item.reqs.T ? ' T≥' + item.reqs.T : ''}}{{item.reqs.E ? ' E≥' + item.reqs.E : ''}}{{item.reqs.I ? ' I≥' + item.reqs.I : ''}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 教育信息 -->
+      <view class="cp-education">
+        <text>{{educationLabel}}</text>
+        <text wx:if="{{studentCategoryText}}"> · {{studentCategoryText}}</text>
+      </view>
+
+      <!-- 职业分进度条（非学生） -->
+      <view wx:if="{{!isStudent && careerPoints >= 0}}" class="cp-progress">
+        <view class="cp-progress-header">
+          <text class="cp-progress-label">⭐ 职业分</text>
+          <text class="cp-progress-value">{{careerPointsRounded}}/100</text>
+        </view>
+        <view class="cp-progress-bar">
+          <view class="cp-progress-fill cp-progress-gold" style="width: {{careerPointsPct}}%;"></view>
+        </view>
+      </view>
+
+      <!-- 双轨制进度条（学生） -->
+      <block wx:if="{{isStudent}}">
+        <view class="cp-progress">
+          <view class="cp-progress-header">
+            <text class="cp-progress-label">🎯 职业线 (毕业指标)</text>
+            <text class="cp-progress-value-orange">{{careerLineText}}/{{totalYearsText}}年</text>
+          </view>
+          <view class="cp-progress-bar">
+            <view class="cp-progress-fill cp-progress-orange" style="width: {{careerLinePct}}%;"></view>
+          </view>
+        </view>
+        <view class="cp-progress">
+          <view class="cp-progress-header">
+            <text class="cp-progress-label">🌿 生活线 (校园体验)</text>
+            <text class="cp-progress-value-blue">{{lifeLineText}}/{{totalYearsText}}年</text>
+          </view>
+          <view class="cp-progress-bar">
+            <view class="cp-progress-fill cp-progress-blue" style="width: {{lifeLinePct}}%;"></view>
+          </view>
+        </view>
+      </block>
+
+      <!-- 学生动作按钮行 -->
+      <view wx:if="{{isStudent}}" class="cp-student-actions">
+        <button class="cp-action-btn {{canEarlyGraduate ? 'cp-btn-primary' : 'cp-btn-ghost'}}"
+          disabled="{{!canEarlyGraduate}}"
+          data-action="graduate_early"
+          bindtap="onStudentAction">
+          🎓 提前毕业
+        </button>
+        <button wx:if="{{isBachelor}}" class="cp-action-btn cp-btn-ghost"
+          data-action="bachelor_master"
+          bindtap="onStudentAction">
+          📚 本硕连读
+        </button>
+        <button wx:if="{{isBachelor}}" class="cp-action-btn cp-btn-ghost"
+          data-action="bachelor_master_doctor"
+          bindtap="onStudentAction">
+          📖 本硕博
+        </button>
+        <button wx:if="{{isAssociate}}" class="cp-action-btn cp-btn-ghost"
+          data-action="associate_bachelor"
+          bindtap="onStudentAction">
+          ⬆️ 专升本
+        </button>
+        <button class="cp-action-btn {{canEarlyWork ? 'cp-btn-secondary' : 'cp-btn-ghost'}}"
+          disabled="{{!canEarlyWork}}"
+          data-action="early_work"
+          bindtap="onStudentAction">
+          💼 提前就业
+        </button>
+        <button class="cp-action-btn cp-btn-danger"
+          data-action="dropout"
+          bindtap="onStudentAction">
+          🚪 辍学
+        </button>
+      </view>
+
+      <!-- 下一阶段晋升条件（非学生） -->
+      <view wx:if="{{!isStudent && !isHighestLevel && nextPromo}}" class="cp-next-promo">
+        <text class="cp-next-title">下一阶段: {{nextPromo.title}}</text>
+        <text wx:if="{{nextPromo.reqs}}" class="cp-next-reqs">要求: {{nextPromo.reqs}}</text>
+      </view>
+
+      <!-- 最高级/无晋升路径提示 -->
+      <view wx:if="{{!isStudent && isHighestLevel && hasOnlyOneStage}}" class="cp-next-promo">
+        <text class="cp-next-title">此职业无晋升路径</text>
+      </view>
+    </block>
+  </block>
+</view>

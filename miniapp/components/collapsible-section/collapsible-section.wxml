@@ -1,0 +1,20 @@
+<view class="collapsible-section">
+  <!-- Header (click to toggle) -->
+  <view class="cs-header" bindtap="onToggle">
+    <view class="cs-header-content">
+      <text class="cs-title">{{title}}</text>
+      <text class="cs-arrow">{{expanded ? '▲' : '▼'}}</text>
+    </view>
+    <!-- Compact preview when collapsed -->
+    <view wx:if="{{!expanded && compactPreview}}" class="cs-preview">
+      <text>{{compactPreview}}</text>
+    </view>
+  </view>
+
+  <!-- Content (with animation) -->
+  <view class="cs-body {{expanded ? 'cs-expanded' : ''}}">
+    <view wx:if="{{expanded}}" class="cs-content">
+      <slot></slot>
+    </view>
+  </view>
+</view>

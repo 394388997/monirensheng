@@ -15,6 +15,18 @@
 
   <!-- 内容 -->
   <block wx:else>
+    <!-- (v3) 欢迎横幅 — 返回玩家 -->
+    <view wx:if="{{showWelcome}}" class="welcome-banner animate-slide-up">
+      <view class="welcome-banner-content">
+        <text class="welcome-emoji">🎮</text>
+        <view>
+          <text class="welcome-title">欢迎回到模拟人生</text>
+          <text wx:if="{{recentSave}}" class="welcome-desc">{{recentSave.character_name || '无名氏'}} · {{recentSave.ageDisplay || '18.0'}}岁 · 继续你的故事</text>
+        </view>
+      </view>
+      <text class="welcome-dismiss" bindtap="onDismissWelcome">✕</text>
+    </view>
+
     <!-- 开始新游戏 -->
     <view class="card card-hover menu-card" bindtap="onNewGame">
       <view class="menu-icon">📜</view>

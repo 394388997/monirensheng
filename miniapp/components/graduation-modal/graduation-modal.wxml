@@ -1,0 +1,101 @@
+<view wx:if="{{visible}}" class="grad-modal-mask" bindtap="onClose">
+  <view class="grad-modal animate-bounce-in" catchtap="">
+    <!-- Header -->
+    <view class="grad-header">
+      <text class="grad-icon">🎓</text>
+      <text class="grad-title">毕业季</text>
+    </view>
+
+    <view class="grad-info">
+      <text>{{education}} · {{studentCategory}}</text>
+      <text>已读 {{totalYears}} 年</text>
+    </view>
+
+    <!-- Step 1: Choice -->
+    <view wx:if="{{!choice}}" class="grad-choices">
+      <view wx:if="{{nextLevels.length > 0}}" class="grad-choice-card" bindtap="onChoice" data-choice="study">
+        <text class="grad-choice-icon">📚</text>
+        <view class="grad-choice-text">
+          <text class="grad-choice-title">继续深造</text>
+          <text class="grad-choice-desc">攻读{{nextLevelsText}}学位</text>
+        </view>
+      </view>
+      <view class="grad-choice-card" bindtap="onChoice" data-choice="work">
+        <text class="grad-choice-icon">💼</text>
+        <view class="grad-choice-text">
+          <text class="grad-choice-title">进入职场</text>
+          <text class="grad-choice-desc">从{{studentCategory || '所选'}}门类选择职业入职</text>
+        </view>
+      </view>
+      <button class="btn btn-ghost" style="margin-top:8px;" bindtap="onClose">再想想</button>
+    </view>
+
+    <!-- Step 2a: Study path — choose category -->
+    <view wx:if="{{choice === 'study'}}" class="grad-detail">
+      <text class="grad-section-label">选择新门类（可选换门类）</text>
+      <view class="grad-category-grid">
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="key"
+          class="grad-cat-card {{newCategory === item.key ? 'grad-cat-sel' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onSelNewCategory"
+        >
+          <text>{{item.icon}}</text>
+          <text class="grad-cat-name">{{item.name}}</text>
+        </view>
+      </view>
+      <text class="grad-detail-hint">
+        将攻读 {{nextLevelsText}} · 约{{nextYears}}年
+      </text>
+      <view class="grad-buttons">
+        <button class="btn btn-secondary" style="flex:1;" bindtap="onBack">返回</button>
+        <button class="btn btn-primary" style="flex:1;" disabled="{{loading}}" bindtap="onConfirm">确认升学</button>
+      </view>
+    </view>
+
+    <!-- Step 2b: Work path — choose category + career -->
+    <view wx:if="{{choice === 'work'}}" class="grad-detail">
+      <!-- Category switcher -->
+      <text class="grad-section-label">选择门类</text>
+      <view class="grad-category-grid">
+        <view
+          wx:for="{{categoryList}}"
+          wx:key="key"
+          class="grad-cat-card {{workCategory === item.key ? 'grad-cat-sel' : ''}} {{!item.hasCareers ? 'grad-cat-empty' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onSelWorkCategory"
+        >
+          <text>{{item.icon}}</text>
+          <text class="grad-cat-name">{{item.name}}</text>
+          <text wx:if="{{!item.hasCareers}}" class="grad-cat-nocareer">暂无职业</text>
+        </view>
+      </view>
+
+      <!-- Career list for selected category -->
+      <text class="grad-section-label">选择职业入职</text>
+      <view wx:if="{{workCareers.length === 0}}" class="grad-empty">
+        <text class="grad-empty-icon">📭</text>
+        <text class="grad-empty-text">该门类暂无可选职业</text>
+        <text class="grad-empty-hint">请在上方切换到其他门类，或返回选择深造</text>
+      </view>
+      <view wx:else class="grad-career-list">
+        <view
+          wx:for="{{workCareers}}"
+          wx:key="id"
+          class="grad-career-card {{selCareerId === item.id ? 'grad-career-sel' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onSelCareer"
+        >
+          <text class="grad-career-name">{{item.name}}</text>
+          <text class="grad-career-entry">入职: {{item.entryTitle}}</text>
+        </view>
+      </view>
+
+      <view class="grad-buttons">
+        <button class="btn btn-secondary" style="flex:1;" bindtap="onBack">返回</button>
+        <button class="btn btn-primary" style="flex:1;" disabled="{{!selCareerId || loading}}" bindtap="onConfirm">确认入职</button>
+      </view>
+    </view>
+  </view>
+</view>

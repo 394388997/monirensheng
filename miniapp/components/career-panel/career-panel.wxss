@@ -1,0 +1,181 @@
+.career-panel {
+  padding: 12px;
+  margin: 8px 0;
+}
+
+/* Empty state */
+.cp-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 12px;
+}
+.cp-empty-icon { font-size: 28px; margin-bottom: 8px; }
+.cp-empty-text { font-size: 14px; color: #a0a0b0; font-weight: 600; }
+.cp-empty-hint { font-size: 11px; color: #606070; margin-top: 4px; }
+
+/* Compact mode */
+.cp-compact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cp-career-name { font-size: 14px; font-weight: 700; color: #ffffff; }
+.cp-current-title { font-size: 13px; color: #4fc3f7; font-weight: 600; }
+.cp-stage-badge {
+  font-size: 11px;
+  color: #a0a0b0;
+  background: #2a2a4a;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Header */
+.cp-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+/* Stage progress dots */
+.cp-stages {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 10px;
+  padding: 4px 0;
+}
+.cp-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 48px;
+}
+.cp-stage-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2a2a4a;
+  border: 2px solid #3a3a5a;
+  z-index: 1;
+  transition: background 0.3s, border-color 0.3s;
+}
+.cp-stage.past .cp-stage-dot { background: #4fc3f7; border-color: #4fc3f7; }
+.cp-stage.current .cp-stage-dot { background: #1a3a5e; border-color: #ffd54f; border-width: 3px; }
+.cp-stage.future .cp-stage-dot { background: #1a1a2e; border-color: #3a3a5a; }
+
+.cp-stage-line {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: calc(100% - 0px);
+  height: 2px;
+  background: #2a2a4a;
+  z-index: 0;
+}
+.cp-stage-line.past { background: #4fc3f7; }
+
+.cp-stage-title {
+  font-size: 10px;
+  color: #606070;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.cp-stage.past .cp-stage-title { color: #4fc3f7; }
+.cp-stage.current .cp-stage-title { color: #ffd54f; font-weight: 600; }
+.cp-stage.future .cp-stage-title { color: #4a4a5a; }
+
+.cp-stage-reqs {
+  font-size: 9px;
+  color: #606070;
+  white-space: nowrap;
+}
+
+/* Education info */
+.cp-education {
+  font-size: 12px;
+  color: #a0a0b0;
+  margin-bottom: 8px;
+  padding: 4px 0;
+}
+
+/* Progress bars */
+.cp-progress { margin-bottom: 6px; }
+.cp-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+.cp-progress-label { color: #a0a0b0; }
+.cp-progress-value { color: #ffd54f; }
+.cp-progress-value-orange { color: #ffa726; }
+.cp-progress-value-blue { color: #4fc3f7; }
+.cp-progress-bar {
+  height: 6px;
+  background: #2a2a4a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.cp-progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+.cp-progress-gold { background: #ffd54f; }
+.cp-progress-orange { background: #ffa726; }
+.cp-progress-blue { background: #4fc3f7; }
+
+/* Student action buttons */
+.cp-student-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cp-action-btn {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #2a2a4a;
+  background: #16213e;
+  color: #e0e0e0;
+  line-height: 1.4;
+}
+.cp-btn-primary {
+  background: #1a3a5e;
+  border-color: #4fc3f7;
+  color: #4fc3f7;
+}
+.cp-btn-secondary {
+  background: #2a2a4a;
+  border-color: #ffa726;
+  color: #ffa726;
+}
+.cp-btn-ghost {
+  background: #16213e;
+  border-color: #2a2a4a;
+  color: #808090;
+}
+.cp-btn-danger {
+  background: #16213e;
+  border-color: #ef5350;
+  color: #ef5350;
+}
+.cp-action-btn[disabled] {
+  opacity: 0.4;
+}
+
+/* Next promotion */
+.cp-next-promo {
+  margin-top: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #2a2a4a;
+}
+.cp-next-title { font-size: 12px; color: #a0a0b0; }
+.cp-next-reqs { font-size: 11px; color: #606070; display: block; margin-top: 2px; }

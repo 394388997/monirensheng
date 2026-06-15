@@ -1,0 +1,12 @@
+name = "monirensheng"
+compatibility_date = "2025-04-01"
+
+[pages]
+build_command = "npm run build"
+build_output_dir = "dist"
+
+[env.production.vars]
+BACKEND_URL = "http://localhost:8000"
+
+[env.preview.vars]
+BACKEND_URL = "http://localhost:8000"

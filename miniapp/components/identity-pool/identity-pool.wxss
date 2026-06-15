@@ -1,0 +1,50 @@
+.identity-pool {
+  display: flex; gap: 8px; padding: 8px 0;
+}
+
+/* Module card */
+.identity-module {
+  flex: 1; position: relative;
+  min-height: 80px;
+  background: #1a1a2e; border-radius: 12px;
+  border: 1px solid #2a2a4a;
+  padding: 10px 8px;
+  overflow: hidden;
+}
+
+/* Front / Back flip */
+.identity-front,
+.identity-back {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px;
+  backface-visibility: hidden;
+  transition: transform 0.4s ease;
+}
+.identity-back {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  padding: 10px 8px;
+  justify-content: center;
+  background: #16213e; border-radius: 12px;
+  transform: rotateY(180deg);
+}
+.identity-module.flipped .identity-front { transform: rotateY(180deg); }
+.identity-module.flipped .identity-back { transform: rotateY(0deg); }
+
+/* Front content */
+.identity-icon { font-size: 22px; }
+.identity-label { font-size: 12px; font-weight: 700; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.identity-sub { font-size: 10px; color: #808090; text-align: center; }
+.identity-hint { font-size: 9px; color: #4a4a5a; margin-top: auto; }
+
+.identity-dot {
+  position: absolute; top: 6px; right: 6px;
+  width: 6px; height: 6px; border-radius: 50%;
+}
+.identity-dot.green { background: #66bb6a; box-shadow: 0 0 4px #66bb6a; }
+.identity-dot.red { background: #ef5350; box-shadow: 0 0 4px #ef5350; }
+
+/* Back content */
+.identity-back-text {
+  font-size: 11px; color: #a0a0b0; text-align: center;
+  white-space: pre-line; line-height: 1.6;
+}
