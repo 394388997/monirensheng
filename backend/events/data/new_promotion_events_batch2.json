@@ -1,0 +1,684 @@
+[
+  {
+    "event_id": "evt_police_promote_officer",
+    "event_name": "警员转正考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:police_officer:probationary"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.22
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力通过警员转正考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "W": -2
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 3,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:police_officer:officer"
+      ],
+      "on_success_remove_tags": [
+        "career:police_officer:probationary"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_police_promote_sergeant",
+    "event_name": "警长晋升考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:police_officer:officer"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力参加警长晋升考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -3,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:police_officer:sergeant"
+      ],
+      "on_success_remove_tags": [
+        "career:police_officer:officer"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_police_promote_deputy",
+    "event_name": "副局长竞聘",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:police_officer:sergeant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力竞聘副局长职位",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "上级领导",
+      "narrator_name": "市局领导",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -8,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 16,
+        "W": 10,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:police_officer:deputy_chief"
+      ],
+      "on_success_remove_tags": [
+        "career:police_officer:sergeant"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_police_promote_chief",
+    "event_name": "局长任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:police_officer:deputy_chief"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力争取局长任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "上级领导",
+      "narrator_name": "部级领导",
+      "relationship": "上级",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 15,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:police_officer:chief"
+      ],
+      "on_success_remove_tags": [
+        "career:police_officer:deputy_chief"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_sales_promote_supervisor",
+    "event_name": "销售主管晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:salesperson:representative"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.2
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力竞聘销售主管",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 10,
+        "S_val": 8,
+        "I": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "W": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:salesperson:supervisor"
+      ],
+      "on_success_remove_tags": [
+        "career:salesperson:representative"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_sales_promote_regional",
+    "event_name": "区域经理竞聘",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:salesperson:supervisor"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力竞聘区域经理",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -8,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 12,
+        "I": 10,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "I": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:salesperson:regional_manager"
+      ],
+      "on_success_remove_tags": [
+        "career:salesperson:supervisor"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_sales_promote_director",
+    "event_name": "销售总监任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:salesperson:regional_manager"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取销售总监任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "CEO",
+      "narrator_name": "公司CEO",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -10
+      },
+      "yield_on_success": {
+        "W": 20,
+        "S_val": 18,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -12,
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:salesperson:director"
+      ],
+      "on_success_remove_tags": [
+        "career:salesperson:regional_manager"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_promote_reporter",
+    "event_name": "记者转正考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:journalist:intern"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.2
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力通过转正稿件评审",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "W": -2
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 3,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:journalist:reporter"
+      ],
+      "on_success_remove_tags": [
+        "career:journalist:intern"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_promote_senior",
+    "event_name": "资深记者评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:journalist:reporter"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲击资深记者",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -3,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 10,
+        "W": 5,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:journalist:senior_reporter"
+      ],
+      "on_success_remove_tags": [
+        "career:journalist:reporter"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_promote_editor",
+    "event_name": "总编辑任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:journalist:senior_reporter"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        32,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取总编辑任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "社委会",
+      "narrator_name": "社委会成员",
+      "relationship": "决策层",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -8,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 15,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:journalist:editor_in_chief"
+      ],
+      "on_success_remove_tags": [
+        "career:journalist:senior_reporter"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  }
+]

@@ -1,0 +1,380 @@
+[
+  {
+    "event_id": "evt_police_case_investigation",
+    "event_name": "重大案件侦破",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力全力侦破案件",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "受害者家属",
+      "narrator_name": "市民王女士",
+      "relationship": "群众",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -8,
+        "E": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_police_emergency_response",
+    "event_name": "应急处突行动",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 25
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力执行应急处突任务",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -8,
+        "E": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_police_community_outreach",
+    "event_name": "警民共建活动",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力组织社区安全宣传",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 6,
+        "E": 8,
+        "I": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_police_promotion_exam",
+    "event_name": "警衔晋升考核",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        24,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力准备晋升考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 10,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_police_commendation",
+    "event_name": "立功表彰大会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        25,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "接受立功表彰",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "上级领导",
+      "narrator_name": "李局长",
+      "relationship": "上级",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "E": 8,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_police_night_shift",
+    "event_name": "连续夜班值守",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:police_officer:"
+      ],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 4,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:police_officer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力坚守执勤岗位",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 5,
+        "S_val": 5,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "E": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

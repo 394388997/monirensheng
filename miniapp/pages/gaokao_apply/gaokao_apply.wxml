@@ -1,0 +1,46 @@
+<view class="gaokao-apply-page">
+  <view class="page-header">
+    <text class="page-title">📝 填报志愿</text>
+    <text class="score-info">📊 你的分数段: {{gaokaoLabel}}</text>
+  </view>
+
+  <!-- 选择学校 -->
+  <view class="section">
+    <text class="section-label">① 选择学校档次</text>
+    <view class="card-list">
+      <view class="card {{selectedTier===item.tier?'selected':''}}"
+        wx:for="{{schoolOptions}}" wx:key="tier"
+        data-tier="{{item.tier}}" bindtap="onTierSelect">
+        <text class="card-title">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 选择专业 -->
+  <view class="section" wx:if="{{selectedTier}}">
+    <text class="section-label">② 选择专业方向</text>
+    <view class="card-list">
+      <view class="card {{selectedMajor===item?'selected':''}}"
+        wx:for="{{majorOptions}}" wx:key="*this"
+        data-major="{{item}}" bindtap="onMajorSelect">
+        <text class="card-title">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 职业意向 -->
+  <view class="section" wx:if="{{selectedTier}}">
+    <text class="section-label">③ (refactoring-v2) 职业规划意向（可多选）</text>
+    <view class="tag-list">
+      <view class="tag {{selectedCareers.indexOf(item.value)>=0?'selected':''}}"
+        wx:for="{{careerOptions}}" wx:key="value"
+        data-value="{{item.value}}" bindtap="onCareerToggle">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <button class="btn-submit" wx:if="{{selectedTier&&selectedMajor}}"
+    bindtap="onSubmit">确认提交志愿</button>
+</view>

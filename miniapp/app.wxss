@@ -1,0 +1,261 @@
+/**
+ * 模拟人生 · 全局样式
+ *
+ * 深色主题，命运引擎风格
+ */
+
+/* === CSS 变量 === */
+page {
+  --bg-primary: #0f0f1a;
+  --bg-secondary: #1a1a2e;
+  --bg-card: #16213e;
+  --bg-card-hover: #1c2d54;
+  --text-primary: #e8e8e8;
+  --text-secondary: #a0a0b0;
+  --text-muted: #606078;
+  --color-gold: #ffd54f;
+  --color-green: #66bb6a;
+  --color-yellow: #ffa726;
+  --color-red: #ef5350;
+  --color-blue: #4fc3f7;
+  --color-wealth: #ffd54f;
+  --color-social: #4fc3f7;
+  --color-time: #ba68c8;
+  --color-emotion: #ef5350;
+  --color-identity: #66bb6a;
+  --border-color: #2a2a4a;
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --shadow-card: 0 4rpx 20rpx rgba(0, 0, 0, 0.3);
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei',
+    'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+/* === 通用工具类 === */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+.text-sm {
+  font-size: 24rpx;
+}
+
+.text-lg {
+  font-size: 36rpx;
+}
+
+.text-xl {
+  font-size: 44rpx;
+}
+
+/* === 卡片通用样式 === */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: var(--shadow-card);
+  border: 1rpx solid var(--border-color);
+}
+
+.card-hover {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-hover:active {
+  transform: scale(0.97);
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.5);
+}
+
+.card-selected {
+  border: 2rpx solid var(--color-blue) !important;
+  box-shadow: 0 0 16rpx rgba(79, 195, 247, 0.3);
+}
+
+/* === 按钮通用样式 === */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  border-radius: var(--radius-md);
+  font-size: 32rpx;
+  font-weight: 500;
+  padding: 16rpx 32rpx;
+  min-width: 88rpx;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+  color: #ffffff;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-primary[disabled] {
+  background: #3a3a5a;
+  color: #707080;
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1rpx solid var(--border-color);
+}
+
+.btn-secondary:active {
+  background: var(--bg-card-hover);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ef5350, #e53935);
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+/* === 进度条 === */
+.progress-bar {
+  height: 8rpx;
+  background: var(--border-color);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.4s ease;
+}
+
+/* === 标签胶囊 === */
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  background: rgba(79, 195, 247, 0.15);
+  color: var(--color-blue);
+  margin-right: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+/* === 风险等级颜色 === */
+.risk-low {
+  color: var(--color-green);
+  background: rgba(102, 187, 106, 0.1);
+}
+
+.risk-medium {
+  color: var(--color-yellow);
+  background: rgba(255, 167, 38, 0.1);
+}
+
+.risk-high {
+  color: var(--color-red);
+  background: rgba(239, 83, 80, 0.1);
+}
+
+/* === 数值变化动画 === */
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(20rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-down {
+  0% { opacity: 0; transform: translateY(-20rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce-in {
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(100%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.animate-float-up {
+  animation: float-up 0.4s ease-out;
+}
+
+.animate-float-down {
+  animation: float-down 0.4s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+/* === 骨架屏 === */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, #1c2d54 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* === 安全区域 === */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}

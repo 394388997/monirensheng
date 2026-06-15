@@ -1,0 +1,392 @@
+[
+  {
+    "event_id": "evt_journalist_investigation",
+    "event_name": "深度调查报道",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:journalist:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力完成深度调查报道",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "业内同行",
+      "narrator_name": "资深媒体人",
+      "relationship": "同行",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -18,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 12,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "I": -8,
+        "W": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_breaking_news",
+    "event_name": "突发新闻追击",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:"
+      ],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 25
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:journalist:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力抢先赶到新闻现场",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "E": -3,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 8,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_award",
+    "event_name": "新闻奖评选",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:reporter",
+        "career:journalist:senior_reporter"
+      ],
+      "age_range": [
+        25,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:journalist:reporter",
+        "career:journalist:senior_reporter"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力准备新闻奖参评",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "评委",
+      "narrator_name": "新闻学会评委",
+      "relationship": "业界权威",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_column_planning",
+    "event_name": "专栏策划",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:senior_reporter",
+        "career:journalist:editor_in_chief"
+      ],
+      "age_range": [
+        30,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:journalist:senior_reporter",
+        "career:journalist:editor_in_chief"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力策划个人专栏",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 10,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_legal_threat",
+    "event_name": "法律威胁函",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:"
+      ],
+      "age_range": [
+        24,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 14,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:journalist:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力应对报道引发的法律威胁",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -8,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -15,
+        "S_val": -10,
+        "I": -10,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_journalist_interview_challenge",
+    "event_name": "高难度人物专访",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:journalist:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:journalist:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力争取独家专访",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

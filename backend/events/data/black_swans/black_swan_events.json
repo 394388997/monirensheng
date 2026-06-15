@@ -1,0 +1,165 @@
+[
+  {
+    "event_id": "evt_lottery_win",
+    "event_name": "中彩票大奖",
+    "pool": "black_swan",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 50,
+      "life_stages": [],
+      "appearance_mode": "black_swan",
+      "appearance_probability": 0.02
+    },
+    "intent_affinity": [
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "命运之轮转向了{0}这边",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.99,
+      "effort_bonus_max": 0.0,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "W": 80,
+        "I": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "crisis",
+      "black_swan"
+    ]
+  },
+  {
+    "event_id": "evt_car_accident",
+    "event_name": "严重车祸",
+    "pool": "black_swan",
+    "trigger": {
+      "required_tags": [
+        "vehicle:has_economy_car",
+        "vehicle:has_luxury_car"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "age_range": [
+        20,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 40,
+      "life_stages": [],
+      "appearance_mode": "black_swan",
+      "appearance_probability": 0.03
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "遭遇严重车祸，正在康复",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.0,
+      "effort_bonus_max": 0.0,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -20,
+        "W": -30,
+        "I": -10,
+        "E": -5
+      },
+      "yield_on_success": {
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "crisis",
+      "black_swan"
+    ]
+  },
+  {
+    "event_id": "evt_inheritance",
+    "event_name": "继承大笔遗产",
+    "pool": "black_swan",
+    "trigger": {
+      "required_tags": [
+        "parents:passed_away"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "triggered_once",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "收到了一笔意料之外的遗产",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 1.0,
+      "effort_bonus_max": 0.0,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "W": 50,
+        "I": -3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "crisis",
+      "black_swan"
+    ]
+  }
+]

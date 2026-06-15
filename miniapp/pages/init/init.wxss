@@ -1,0 +1,122 @@
+.init-page {
+  min-height: 100vh;
+  padding: 32rpx;
+  box-sizing: border-box;
+}
+
+/* 分区 */
+.section {
+  margin-bottom: 40rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+/* 输入框 */
+.input-wrap {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1rpx solid var(--border-color);
+  padding: 20rpx 24rpx;
+}
+
+.input-wrap.input-error {
+  border-color: var(--color-red);
+}
+
+.name-input {
+  width: 100%;
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.input-placeholder {
+  color: var(--text-muted);
+}
+
+.error-text {
+  font-size: 22rpx;
+  color: var(--color-red);
+  margin-top: 8rpx;
+}
+
+/* 背景卡片 */
+.bg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.bg-card {
+  padding: 20rpx 24rpx;
+}
+
+.bg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6rpx;
+}
+
+.bg-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.bg-check {
+  color: var(--color-blue);
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.bg-desc {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.bg-stats {
+  display: flex;
+  gap: 16rpx;
+}
+
+.bg-stat {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+/* 随机按钮 */
+.random-btn {
+  text-align: center;
+  padding: 20rpx;
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  color: var(--color-yellow);
+}
+
+/* 提交按钮 */
+.submit-area {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  max-width: 500rpx;
+  height: 96rpx;
+  font-size: 34rpx;
+}
+
+.hint-text {
+  line-height: 1.6;
+}

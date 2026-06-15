@@ -1,0 +1,31 @@
+{
+  "career_id": "student",
+  "career_name": "学生",
+  "entry_tag": "career:student",
+  "levels": [
+    {
+      "tag": "career:student:0",
+      "title": "本科在读",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"I": 30},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:student:1",
+      "title": "硕士在读",
+      "level_index": 1,
+      "required_tag_age": 10,
+      "stat_requirements": {"I": 50, "S_val": 30},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:student:2",
+      "title": "博士在读",
+      "level_index": 2,
+      "required_tag_age": 12,
+      "stat_requirements": {"I": 65, "S_val": 45},
+      "promotion_event": ""
+    }
+  ]
+}

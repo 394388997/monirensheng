@@ -1,0 +1,1915 @@
+[
+  {
+    "event_id": "evt_student_cram_for_cet",
+    "event_name": "四六级冲刺",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        24
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.5,
+      "student_year_max": 3.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力刷真题备战四六级",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 8,
+        "S_val": 5,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.2,
+      "career_score": 4,
+      "time_config": {
+        "default_years": 0.12,
+        "min_years": 0.05,
+        "max_years": 0.2,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.3
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career",
+      "rush"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_certificate_exam",
+    "event_name": "考证上岸",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        19,
+        28
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 1.0,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力备考职业资格证书",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 8,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.3,
+      "career_score": 6
+    },
+    "outcomes": {},
+    "event_tags": [
+      "career",
+      "growth"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_visa_application",
+    "event_name": "留学申请季",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        20,
+        28
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 25
+        },
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "student_year_min": 2.0,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力准备留学申请材料",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "留学中介",
+      "narrator_name": "申请顾问",
+      "relationship": "服务方",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -12,
+        "I": -8,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.4,
+      "career_score": 10
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career",
+      "growth",
+      "high_stakes"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_early_startup",
+    "event_name": "校园创业试水",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        28
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 10
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "student_year_min": 1.5,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力尝试校园创业项目",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.3,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 18,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -12,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.3,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "event_tags": [
+      "career",
+      "social",
+      "high_stakes"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_video_call_home",
+    "event_name": "和家里视频通话",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "E": {
+          "max": 80
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18,
+      "student_year_min": 0.0,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "拨通家里的视频，听听爸妈的声音",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -2
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 3,
+        "T": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.02,
+      "career_score": 1,
+      "time_config": {
+        "default_years": 0.03,
+        "min_years": 0.02,
+        "max_years": 0.06,
+        "time_bonus_rate": 0.03,
+        "rush_penalty_rate": 0.05
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "family",
+      "self"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_roommate_birthday",
+    "event_name": "室友生日派对",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        24
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 0.0,
+      "student_year_max": 2.0
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力给室友策划惊喜派对",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "T": 2,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "E": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.05,
+        "min_years": 0.03,
+        "max_years": 0.1,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.1
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "family",
+      "social",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_winter_break_home",
+    "event_name": "回家过寒假",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {
+        "E": {
+          "max": 70
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 0.2,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力享受寒假和家人团聚",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 12,
+        "T": 8,
+        "I": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "family",
+      "leisure"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_tutor_junior",
+    "event_name": "学业帮扶学弟妹",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "career_stage_scope": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "master",
+        "doctor"
+      ],
+      "age_range": [
+        22,
+        30
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 0.5,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力耐心辅导学弟学妹",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "S_val": 5,
+        "I": 8,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "family",
+      "social",
+      "growth"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_heartbreak_recovery",
+    "event_name": "失恋疗愈期",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "E": {
+          "max": 60
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 0.5,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力疗愈情伤、重新认识自己",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "闺蜜/兄弟",
+      "narrator_name": "最好的朋友",
+      "relationship": "密友",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "I": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 12,
+        "T": 5,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -8,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_remove_tags": [
+        "in_relationship"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "family",
+      "self"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_hometown_gathering",
+    "event_name": "同乡会聚餐",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.0,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "和老乡们聚餐，说着家乡话聊着家乡事",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -2,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 6,
+        "S_val": 3,
+        "T": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.03,
+      "career_score": 1,
+      "time_config": {
+        "default_years": 0.05,
+        "min_years": 0.03,
+        "max_years": 0.08,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.05
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "family"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_gym_routine",
+    "event_name": "健身房打卡",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 15
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 2,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力坚持健身锻炼",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.18,
+      "success_cap": 0.92,
+      "cost": {
+        "T": -4,
+        "W": -2
+      },
+      "yield_on_success": {
+        "T": 6,
+        "I": 5,
+        "E": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.08,
+        "min_years": 0.05,
+        "max_years": 0.15,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.1
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "leisure",
+      "self"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_learn_coding",
+    "event_name": "自学编程技能",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor"
+      ],
+      "age_range": [
+        18,
+        30
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.3,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力在B站大学自学编程",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 12,
+        "W": 5,
+        "S_val": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.25,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "event_tags": [
+      "self",
+      "career",
+      "growth"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_solo_travel",
+    "event_name": "独自背包旅行",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        28
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 8
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 1.0,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力策划一次说走就走的旅行",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -6,
+        "W": -8
+      },
+      "yield_on_success": {
+        "I": 10,
+        "E": 8,
+        "T": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "leisure",
+      "self",
+      "growth"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_diary_blog",
+    "event_name": "写日记/开博客",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力记录生活、整理思绪",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "I": 8,
+        "T": 3,
+        "E": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "self",
+      "leisure"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_movie_night",
+    "event_name": "追剧放松夜",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {
+        "T": {
+          "max": 70
+        }
+      },
+      "priority": 3,
+      "cooldown_steps": 2,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "窝在宿舍抱着零食刷剧",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "T": 5,
+        "E": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.01,
+      "career_score": 1,
+      "time_config": {
+        "default_years": 0.05,
+        "min_years": 0.03,
+        "max_years": 0.1,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.05
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "leisure",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_music_festival",
+    "event_name": "音乐节狂欢",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 5
+        }
+      },
+      "priority": 4,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 0.3,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "和朋友一起冲向音乐节的泥巴地",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -4,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 8,
+        "T": 5,
+        "I": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "W": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.03,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "leisure"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_learn_guitar",
+    "event_name": "学弹吉他",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 0.3,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力从零开始学一门乐器",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 12,
+        "E": 8,
+        "S_val": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.15,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "self",
+      "leisure",
+      "growth"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_course_registration",
+    "event_name": "选课系统崩溃",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.0,
+      "student_year_max": 2.0
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "疯狂刷新页面抢热门选修课",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -3,
+        "I": -2
+      },
+      "yield_on_success": {
+        "I": 5,
+        "S_val": 3,
+        "T": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "T": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.03,
+        "min_years": 0.02,
+        "max_years": 0.06,
+        "time_bonus_rate": 0.03,
+        "rush_penalty_rate": 0.1
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "trivial",
+      "rush"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_campus_cat",
+    "event_name": "偶遇校园流浪猫",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 2,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.02,
+    "choice_summary_template": "在校园里遇到一只蹭你腿的猫",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "E": 3,
+        "I": 2,
+        "T": 1,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -2
+      },
+      "iq_dependency": 0.01,
+      "career_score": 0,
+      "time_config": {
+        "default_years": 0.02,
+        "min_years": 0.01,
+        "max_years": 0.05,
+        "time_bonus_rate": 0.01,
+        "rush_penalty_rate": 0.01
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_campus_celebrity",
+    "event_name": "校园偶遇名人",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.04,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "某知名人物来校演讲，近距离见到偶像",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -2
+      },
+      "yield_on_success": {
+        "I": 8,
+        "S_val": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_lost_and_found",
+    "event_name": "食堂失物招领",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        23
+      ],
+      "stat_conditions": {},
+      "priority": 2,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.0,
+      "student_year_max": 2.0
+    },
+    "intent_affinity": [
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.02,
+    "choice_summary_template": "在食堂捡到一个钱包，决定寻找失主",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -1
+      },
+      "yield_on_success": {
+        "I": 5,
+        "E": 3,
+        "S_val": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.01,
+      "career_score": 1,
+      "time_config": {
+        "default_years": 0.02,
+        "min_years": 0.01,
+        "max_years": 0.04,
+        "time_bonus_rate": 0.01,
+        "rush_penalty_rate": 0.01
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_procrastination",
+    "event_name": "拖延症发作",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {
+        "T": {
+          "max": 65
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16,
+      "student_year_min": 0.2,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力对抗拖延症、重建自律",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "T": 5,
+        "I": 8,
+        "S_val": 3,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3,
+      "time_config": {
+        "default_years": 0.08,
+        "min_years": 0.05,
+        "max_years": 0.2,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.25
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "self",
+      "education"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_flea_market",
+    "event_name": "毕业季跳蚤市场",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 2.0,
+      "student_year_max": 4.5
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "在跳蚤市场摆摊甩卖旧书和闲置",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.92,
+      "cost": {
+        "T": -3,
+        "I": -2
+      },
+      "yield_on_success": {
+        "W": 5,
+        "S_val": 3,
+        "E": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.08,
+        "min_years": 0.03,
+        "max_years": 0.12,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.1
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "trivial"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_summer_camp",
+    "event_name": "暑期研学营",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        26
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        },
+        "W": {
+          "min": 10
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "student_year_min": 1.0,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力参加暑期学术研学营",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 10,
+        "E": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.2,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "self",
+      "growth"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_volunteer_teaching",
+    "event_name": "乡村支教",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        28
+      ],
+      "stat_conditions": {
+        "E": {
+          "min": 30
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 12,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "student_year_min": 1.5,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力去乡村为孩子带去一束光",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "乡村孩子",
+      "narrator_name": "学生小芳",
+      "relationship": "学生",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "I": 15,
+        "E": 10,
+        "S_val": 8,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 6
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "family",
+      "growth"
+    ],
+    "risk_level": "medium"
+  }
+]

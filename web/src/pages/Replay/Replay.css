@@ -1,0 +1,58 @@
+.replay-page { padding-bottom: 40px; }
+
+.replay-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.replay-title { font-size: 22px; font-weight: 700; }
+.replay-count { font-size: 13px; color: #f0f0f0; }
+
+.timeline-section { margin-bottom: 24px; }
+.section-label { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; display: block; text-align: center; }
+
+.timeline-item {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-left: 4px solid #2a2a4a;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.timeline-item:hover { background: #1a2540; }
+.item-success { border-left-color: #66bb6a; }
+.item-fail { border-left-color: #ef5350; }
+
+.item-header { display: flex; gap: 12px; align-items: center; margin-bottom: 4px; }
+.item-age { font-size: 13px; color: #ffffff; }
+.item-effort { font-size: 13px; color: #ffffff; }
+.item-status { font-size: 13px; font-weight: 600; }
+.item-name { font-size: 15px; font-weight: 600; color: #ffffff; }
+.item-delta { font-size: 13px; color: #f0f0f0; margin-top: 2px; display: block; }
+
+.item-snapshot {
+  margin-top: 10px;
+  padding: 12px;
+  background: #1a1a2e;
+  border-radius: 8px;
+}
+.snapshot-label { font-size: 12px; color: var(--text-muted); }
+.snapshot-values { font-size: 13px; color: #ffffff; }
+.snapshot-tags { font-size: 12px; color: #f0f0f0; display: block; margin-top: 4px; }
+
+.older-item { opacity: 0.85; display: flex; flex-wrap: wrap; gap: 4px 12px; cursor: pointer; }
+.older-item:hover { opacity: 1; }
+.older-item .item-name { flex: 1; }
+
+/* v2: RP4 统计摘要 */
+.replay-stats {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 8px;
+  margin-bottom: 16px;
+  background: rgba(79, 195, 247, 0.05);
+  border-radius: 8px;
+}
+
+.item-effort-text { font-size: 13px; color: #ffffff; }
+
+.load-more { text-align: center; margin: 16px 0; }
+.no-more { margin: 16px 0; }

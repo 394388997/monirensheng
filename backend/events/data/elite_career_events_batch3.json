@@ -1,0 +1,788 @@
+[
+  {
+    "event_id": "evt_pilot_emergency_landing",
+    "event_name": "特情应急处置",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:"
+      ],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 20,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.05,
+      "career_stage_scope": [
+        "career:pilot:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力冷静处置空中特情",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "乘客",
+      "narrator_name": "获救旅客",
+      "relationship": "旅客",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -10,
+        "I": -12,
+        "E": -8
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 18,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -18,
+        "I": -15,
+        "W": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_international_route",
+    "event_name": "新国际航线首航",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:"
+      ],
+      "age_range": [
+        28,
+        58
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:pilot:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力执行国际航线首航",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "W": 10,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_simulator_check",
+    "event_name": "模拟机复训考核",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:"
+      ],
+      "age_range": [
+        26,
+        58
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:pilot:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力通过严格飞行考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_upgrade_training",
+    "event_name": "新机型改装训练",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:"
+      ],
+      "age_range": [
+        26,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:pilot:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力掌握最新机型",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -15,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 10,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "T": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_mentoring",
+    "event_name": "带飞新副驾驶",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:captain",
+        "career:pilot:check_captain",
+        "career:pilot:chief_pilot"
+      ],
+      "age_range": [
+        32,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:pilot:captain",
+        "career:pilot:check_captain",
+        "career:pilot:chief_pilot"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力悉心带教新人",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "学员",
+      "narrator_name": "见习副驾驶",
+      "relationship": "学员",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 10,
+        "E": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_long_haul",
+    "event_name": "超远程越洋飞行",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:pilot:"
+      ],
+      "age_range": [
+        28,
+        55
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 35
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 5,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:pilot:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力完成15小时越洋飞行",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 12,
+        "S_val": 5,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_treaty_negotiation",
+    "event_name": "国际条约谈判",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:diplomat:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力主导国际条约谈判",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "外方代表",
+      "narrator_name": "对方首席谈判",
+      "relationship": "谈判对手",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -10,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "I": 15,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -15,
+        "I": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_crisis_mediation",
+    "event_name": "国际危机斡旋",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:"
+      ],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 55
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:diplomat:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力斡旋化解国际危机",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "联合国官员",
+      "narrator_name": "秘书长代表",
+      "relationship": "国际组织",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "I": -12,
+        "E": -8
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 18,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -18,
+        "I": -15,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_overseas_post",
+    "event_name": "驻外使领馆任职",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:"
+      ],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:diplomat:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力赴海外使领馆履新",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 12,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "E": -5,
+        "S_val": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_state_visit",
+    "event_name": "国事访问筹备",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:third_secretary",
+        "career:diplomat:counsellor",
+        "career:diplomat:ambassador"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 45
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:diplomat:third_secretary",
+        "career:diplomat:counsellor",
+        "career:diplomat:ambassador"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力筹备高层国事访问",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 10,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_consular_protection",
+    "event_name": "撤侨护侨行动",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:diplomat:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力执行撤侨护侨任务",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "侨民",
+      "narrator_name": "获救同胞",
+      "relationship": "同胞",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "E": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 15,
+        "E": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -15,
+        "I": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_speech_un",
+    "event_name": "联合国大会演讲",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:diplomat:counsellor",
+        "career:diplomat:ambassador"
+      ],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 70
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 20,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.04,
+      "career_stage_scope": [
+        "career:diplomat:counsellor",
+        "career:diplomat:ambassador"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力在联合国发表重要演讲",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "国际媒体",
+      "narrator_name": "全球媒体",
+      "relationship": "国际社会",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 20,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  }
+]

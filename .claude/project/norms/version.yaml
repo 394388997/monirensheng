@@ -1,0 +1,10 @@
+# 项目规范
+protocol: "6.0.0"
+last_updated: "2026-06-09"
+
+stats:
+  sessions: 2
+  pitfalls: 1
+  decisions: 1
+  norms_adopted: 1
+  skills_generated: 0

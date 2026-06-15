@@ -1,0 +1,106 @@
+{
+  "event_id": "evt_gaokao",
+  "event_name": "高考",
+  "pool": "gaokao",
+  "trigger": {
+    "required_tags": [],
+    "forbidden_tags": [],
+    "age_range": [
+      17,
+      20
+    ],
+    "stat_conditions": {},
+    "priority": 999,
+    "cooldown_steps": 0,
+    "life_stages": [
+      "gaokao_prep"
+    ]
+  },
+  "intent_affinity": [],
+  "time_cost_years": 0.3,
+  "choice_summary_template": "以{0}的投入度迎战高考",
+  "narration_trigger": true,
+  "narration_config": {
+    "narrator_role": "高中班主任",
+    "narrator_name": "王老师",
+    "tone": "warm"
+  },
+  "mechanics": {
+    "base_success_rate": 0.30,
+    "effort_bonus_max": 0.55,
+    "success_cap": 0.95,
+    "cost": {
+      "T": -15,
+      "I": -10
+    },
+    "yield_on_success": {
+      "S_val": 15,
+      "I": 20
+    },
+    "yield_on_fail": {
+      "S_val": 2,
+      "I": -12
+    },
+    "outcome_tiers": {
+      "success": [
+        {
+          "threshold": 0.85,
+          "tier": "985",
+          "label": "985/双一流",
+          "bonus": {
+            "S_val": 12,
+            "I": 10
+          }
+        },
+        {
+          "threshold": 0.75,
+          "tier": "211",
+          "label": "211工程",
+          "bonus": {
+            "S_val": 6,
+            "I": 5
+          }
+        },
+        {
+          "threshold": 0.60,
+          "tier": "first_tier",
+          "label": "一本",
+          "bonus": {}
+        }
+      ],
+      "fail": [
+        {
+          "threshold": 0.40,
+          "tier": "second_tier",
+          "label": "二本",
+          "penalty": {}
+        },
+        {
+          "threshold": 0,
+          "tier": "associate",
+          "label": "专科",
+          "penalty": {
+            "I": -5,
+            "S_val": -3
+          }
+        }
+      ]
+    },
+    "iq_dependency": 0.9,
+    "career_score": 10
+  },
+  "outcomes": {
+    "on_success_add_tags": [],
+    "on_success_remove_tags": [],
+    "on_fail_add_tags": [],
+    "on_fail_remove_tags": [],
+    "on_success_set_life_stage": "university",
+    "on_fail_set_life_stage": "university"
+  },
+  "risk_level": "high",
+  "event_tags": [
+    "education",
+    "milestone",
+    "high_stakes"
+  ]
+}

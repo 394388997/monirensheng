@@ -1,0 +1,23 @@
+{
+  "career_id": "freelancer",
+  "career_name": "自由职业者",
+  "entry_tag": "career:freelancer",
+  "levels": [
+    {
+      "tag": "career:freelancer:beginner",
+      "title": "自由职业新手",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"W": 10, "T": 40},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:freelancer:established",
+      "title": "知名自由职业者",
+      "level_index": 1,
+      "required_tag_age": 10,
+      "stat_requirements": {"W": 30, "S_val": 35, "I": 50},
+      "promotion_event": "evt_freelancer_promote_established"
+    }
+  ]
+}

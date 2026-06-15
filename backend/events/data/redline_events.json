@@ -1,0 +1,174 @@
+[
+  {
+    "event_id": "evt_debt_crisis",
+    "event_name": "债务催收",
+    "pool": "crisis",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 999,
+      "cooldown_steps": 5,
+      "life_stages": []
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "以{0}的精力应对债务危机",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -8,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 8,
+        "S_val": -3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "I": -8,
+        "E": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.1,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "crisis",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_family_breakdown",
+    "event_name": "家庭破裂危机",
+    "pool": "crisis",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 999,
+      "cooldown_steps": 10,
+      "life_stages": []
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "以{0}的精力处理家庭危机",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "E": 15,
+        "I": 5,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "E": -15,
+        "I": -10,
+        "career_points": -2
+      },
+      "iq_dependency": 0.1,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [
+        "lonely"
+      ],
+      "on_fail_remove_tags": [
+        "married"
+      ]
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "crisis",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_depression",
+    "event_name": "抑郁危机",
+    "pool": "crisis",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 999,
+      "cooldown_steps": 10,
+      "life_stages": []
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.8,
+    "choice_summary_template": "以{0}的精力对抗抑郁",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -5
+      },
+      "yield_on_success": {
+        "I": 20,
+        "T": 5,
+        "E": 5,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "T": -10,
+        "W": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.1,
+      "career_score": 0
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [
+        "burnout",
+        "identity_crisis"
+      ],
+      "on_fail_add_tags": [
+        "identity_crisis"
+      ],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "crisis",
+      "high_stakes"
+    ]
+  }
+]

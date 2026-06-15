@@ -1,0 +1,376 @@
+[
+  {
+    "event_id": "evt_internet_internship",
+    "event_name": "互联网大厂实习",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university",
+        "early_career"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "以{0}的精力争取实习offer",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 8,
+        "S_val": 12,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_startup_invite",
+    "event_name": "创业合伙人邀请",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        40
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 20
+        },
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.8,
+    "choice_summary_template": "以{0}的精力投入创业",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.3,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -20,
+        "W": -15,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 30,
+        "S_val": 20,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -20,
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_overtime_project",
+    "event_name": "高强度项目冲刺",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 2,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "以{0}的精力冲刺项目",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -15,
+        "E": -3,
+        "I": -2
+      },
+      "yield_on_success": {
+        "W": 10,
+        "S_val": 8,
+        "I": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_job_hopping",
+    "event_name": "跳槽机会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        45
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "以{0}的精力争取跳槽",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "E": -3,
+        "W": -3
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 10,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "W": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_stock_investment",
+    "event_name": "股票投资机会",
+    "pool": "investment",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 3,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力研究投资",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -5,
+        "W": -10,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 25,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -15,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.7,
+      "career_score": 12
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "finance",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_real_estate",
+    "event_name": "购房决策",
+    "pool": "investment",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        55
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "early_career",
+        "mid_career",
+        "late_career"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "以{0}的精力处理购房",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "W": -40,
+        "T": -10
+      },
+      "yield_on_success": {
+        "W": 15,
+        "E": 8,
+        "S_val": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "T": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.7,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "finance"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+.gaokao-apply-page{min-height:100vh;padding:16px}
+.page-header{text-align:center;margin-bottom:20px}
+.page-title{font-size:1.3rem;font-weight:700}
+.score-info{display:block;font-size:0.9rem;color:#ffa726;margin-top:4px}
+.section{margin-bottom:20px}
+.section-label{font-size:0.95rem;color:#e0e0e0;display:block;margin-bottom:8px}
+.card-list{display:flex;flex-wrap:wrap;gap:8px}
+.card{padding:10px 16px;border-radius:8px;background:#1a1a2e;border:2px solid #2a2a4a;cursor:pointer;min-width:80px;text-align:center}
+.card.selected{border-color:#e94560;background:rgba(233,69,96,.15)}
+.card-title{font-size:0.9rem}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:6px 14px;border-radius:16px;background:#1a1a2e;color:#a0a0c0;font-size:0.8rem;cursor:pointer}
+.tag.selected{background:#e94560;color:#fff}
+.btn-submit{width:100%;margin-top:20px;padding:14px;background:#e94560;color:#fff;border:none;border-radius:8px;font-size:1rem}

@@ -1,0 +1,11 @@
+[
+  {
+    "chain": "housing",
+    "states": [
+      {"id":"renting","label":"租房","tag":"renting","next":["has_apartment"],"cost":{"W":0},"events":["evt_prop_house_hunt_apartment","evt_prop_house_rent_issue"]},
+      {"id":"has_apartment","label":"有公寓","tag":"has_apartment","next":["has_house","renting"],"cost":{"W":25},"events":["evt_prop_house_hunt_house","evt_prop_house_decorate","evt_prop_house_maintain"]},
+      {"id":"has_house","label":"有房子","tag":"has_house","next":["has_villa","renting"],"cost":{"W":50},"events":["evt_prop_house_hunt_villa","evt_prop_house_renovate","evt_prop_house_garden"]},
+      {"id":"has_villa","label":"别墅","tag":"has_villa","next":[],"cost":{"W":90},"events":["evt_prop_house_pool","evt_prop_house_party"]}
+    ]
+  }
+]

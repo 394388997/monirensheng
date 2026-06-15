@@ -1,0 +1,2153 @@
+[
+  {
+    "event_id": "evt_prop_family_date",
+    "event_name": "相亲约会",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "married",
+        "in_relationship"
+      ],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力赴约相亲",
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -4,
+        "W": -2
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "career_points": 8
+      },
+      "yield_on_fail": {
+        "E": -3
+      },
+      "iq_dependency": 0.1,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "in_relationship"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_friend_intro",
+    "event_name": "朋友介绍对象",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "married",
+        "in_relationship"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力和朋友介绍的人见面",
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.18,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "E": 6,
+        "I": 3,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.05,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "in_relationship"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_propose",
+    "event_name": "求婚",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "in_relationship"
+      ],
+      "forbidden_tags": [
+        "married"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {
+        "E": {
+          "min": 40
+        },
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力策划求婚仪式",
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.92,
+      "cost": {
+        "T": -6,
+        "W": -12,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 18,
+        "I": 10,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "E": -10,
+        "I": -8
+      },
+      "iq_dependency": 0.05,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "married"
+      ],
+      "on_success_remove_tags": [
+        "in_relationship"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_date_night",
+    "event_name": "约会之夜",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "in_relationship"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力准备浪漫约会",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -2
+      },
+      "yield_on_success": {
+        "E": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.03,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_meet_parents",
+    "event_name": "见家长",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "in_relationship"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力准备见对方父母",
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.18,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -4,
+        "W": -3,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 5,
+        "S_val": 3,
+        "I": 3,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "I": -5
+      },
+      "iq_dependency": 0.05,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_lovers_quarrel",
+    "event_name": "情侣吵架和好",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "in_relationship"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力修复感情裂痕",
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -3,
+        "E": -5
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 3
+      },
+      "yield_on_fail": {
+        "E": -8
+      },
+      "iq_dependency": 0.03,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_try_baby",
+    "event_name": "备孕一胎",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "married"
+      ],
+      "forbidden_tags": [
+        "pregnant",
+        "has_infant"
+      ],
+      "age_range": [
+        24,
+        48
+      ],
+      "stat_conditions": {
+        "E": {
+          "min": 45
+        },
+        "W": {
+          "min": 20
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力迎接第一个新生命",
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -10,
+        "W": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "E": 20,
+        "I": 10,
+        "career_points": 15
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "pregnant"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_anniversary",
+    "event_name": "结婚纪念日",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "married"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.06,
+    "choice_summary_template": "投入{0}精力策划周年庆祝",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.96,
+      "cost": {
+        "T": -3,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 12,
+        "I": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.03,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_buy_gift",
+    "event_name": "给伴侣买礼物",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "married"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.04,
+    "choice_summary_template": "投入{0}精力挑选礼物",
+    "mechanics": {
+      "base_success_rate": 0.92,
+      "effort_bonus_max": 0.05,
+      "success_cap": 0.97,
+      "cost": {
+        "T": -2,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "career_points": 2
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_couple_fight",
+    "event_name": "夫妻拌嘴",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "married"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.04,
+    "choice_summary_template": "投入{0}精力处理家庭矛盾",
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -2,
+        "E": -5
+      },
+      "yield_on_success": {
+        "E": 3,
+        "I": 3
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -5
+      },
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_give_birth",
+    "event_name": "分娩",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "pregnant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力迎接宝宝的降临",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.97,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "E": 25,
+        "I": 12,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "E": -10,
+        "I": -8
+      },
+      "iq_dependency": 0.02,
+      "career_score": 10
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_infant"
+      ],
+      "on_success_remove_tags": [
+        "pregnant"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_prop_family_prenatal_check",
+    "event_name": "产检",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "pregnant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.04,
+    "choice_summary_template": "投入{0}精力定期产检",
+    "mechanics": {
+      "base_success_rate": 0.92,
+      "effort_bonus_max": 0.05,
+      "success_cap": 0.97,
+      "cost": {
+        "T": -2,
+        "W": -2
+      },
+      "yield_on_success": {
+        "E": 4,
+        "career_points": 2
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_baby_shopping",
+    "event_name": "囤婴儿用品",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "pregnant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力大采购",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 5,
+        "I": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_baby_grow",
+    "event_name": "宝宝健康成长",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_infant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力陪伴宝宝成长",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.97,
+      "cost": {
+        "T": -8
+      },
+      "yield_on_success": {
+        "E": 10,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 5
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_toddler"
+      ],
+      "on_success_remove_tags": [
+        "has_infant"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_try_second",
+    "event_name": "备孕二胎",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_infant"
+      ],
+      "forbidden_tags": [
+        "pregnant"
+      ],
+      "age_range": [
+        26,
+        50
+      ],
+      "stat_conditions": {
+        "E": {
+          "min": 40
+        },
+        "W": {
+          "min": 25
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力准备迎接二宝",
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -8,
+        "W": -6,
+        "E": -3
+      },
+      "yield_on_success": {
+        "E": 12,
+        "I": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 6
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "pregnant"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_full_moon",
+    "event_name": "摆满月酒",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_infant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.06,
+    "choice_summary_template": "投入{0}精力筹备满月酒",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -4,
+        "W": -8
+      },
+      "yield_on_success": {
+        "E": 8,
+        "S_val": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_night_feed",
+    "event_name": "半夜起来喂奶",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_infant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "投入{0}精力照顾夜醒的宝宝",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.97,
+      "cost": {
+        "T": -5
+      },
+      "yield_on_success": {
+        "E": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_toddler_grow",
+    "event_name": "送孩子上幼儿园",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_toddler"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力陪伴孩子入学",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 5
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_child_elementary"
+      ],
+      "on_success_remove_tags": [
+        "has_toddler"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_kindergarten",
+    "event_name": "选幼儿园",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_toddler"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力考察幼儿园",
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.18,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -5,
+        "W": -8,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 5,
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "I": -3
+      },
+      "iq_dependency": 0.05,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_play_date",
+    "event_name": "亲子乐园",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_toddler"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.06,
+    "choice_summary_template": "投入{0}精力带孩子快乐玩耍",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.96,
+      "cost": {
+        "T": -4,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_parent_meeting",
+    "event_name": "开家长会",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_child_elementary"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力参加孩子的家长会",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.96,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "S_val": 3,
+        "E": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_homework",
+    "event_name": "辅导孩子作业",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_child_elementary"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力辅导家庭作业",
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 5,
+        "E": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "E": -5,
+        "I": -5
+      },
+      "iq_dependency": 0.1,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_family_trip",
+    "event_name": "全家出游",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_child_elementary"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力策划全家旅行",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "W": -10
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.03,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_call_parents",
+    "event_name": "给爸妈打电话",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "拨通家里电话聊聊近况",
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "E": 6,
+        "I": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.01,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_visit_parents",
+    "event_name": "回家看望父母",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力趁周末回家看望",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.96,
+      "cost": {
+        "T": -4,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_parents_checkup",
+    "event_name": "陪父母体检",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力带父母做体检",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -5
+      },
+      "yield_on_success": {
+        "E": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_hospital_care",
+    "event_name": "父母住院陪护",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力请假陪护父母",
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -8,
+        "W": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -5
+      },
+      "iq_dependency": 0.02,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_family_hire_caregiver",
+    "event_name": "给父母请护工",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.06,
+    "choice_summary_template": "投入{0}精力安排护工照顾",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -12
+      },
+      "yield_on_success": {
+        "E": 5,
+        "T": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_family_last_moments",
+    "event_name": "临终关怀",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        50,
+        90
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力陪父母走完最后时光",
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.93,
+      "cost": {
+        "T": -12,
+        "E": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 20,
+        "E": 15,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -10
+      },
+      "iq_dependency": 0.02,
+      "career_score": 10
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_prop_house_buy_apartment",
+    "event_name": "买公寓",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "renting"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力购买人生第一套房",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "W": -20,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 5,
+        "I": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "W": -3
+      },
+      "iq_dependency": 0.1,
+      "career_score": 5
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_apartment"
+      ],
+      "on_success_remove_tags": [
+        "renting"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_buy_house",
+    "event_name": "置换大房子",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_apartment"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 55
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力换一套宽敞的房子",
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.92,
+      "cost": {
+        "T": -6,
+        "W": -35,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "career_points": 12
+      },
+      "yield_on_fail": {
+        "W": -5
+      },
+      "iq_dependency": 0.1,
+      "career_score": 6
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_house"
+      ],
+      "on_success_remove_tags": [
+        "has_apartment"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_buy_villa",
+    "event_name": "购置别墅",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_house"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 85
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力购买梦想别墅",
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -8,
+        "W": -65,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 15,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "W": -10
+      },
+      "iq_dependency": 0.1,
+      "career_score": 10
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_villa"
+      ],
+      "on_success_remove_tags": [
+        "has_house"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_sell_back",
+    "event_name": "卖房回租",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_apartment"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力卖掉公寓缓解压力",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.93,
+      "cost": {
+        "T": -4,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 15,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.05,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "renting"
+      ],
+      "on_success_remove_tags": [
+        "has_apartment"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_downgrade",
+    "event_name": "降级换公寓",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_house"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力换回公寓减轻月供",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.93,
+      "cost": {
+        "T": -4,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 25,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.05,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_apartment"
+      ],
+      "on_success_remove_tags": [
+        "has_house"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_sell_villa",
+    "event_name": "卖掉别墅",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_villa"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        75
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力卖掉别墅回归烟火",
+    "mechanics": {
+      "base_success_rate": 0.82,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 40,
+        "career_points": 8
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.05,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_house"
+      ],
+      "on_success_remove_tags": [
+        "has_villa"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_house_maintain",
+    "event_name": "房屋维修",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "renting"
+      ],
+      "age_range": [
+        24,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力处理房屋维修",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -3
+      },
+      "yield_on_success": {},
+      "yield_on_fail": {
+        "W": -5
+      },
+      "iq_dependency": 0.05,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_buy_economy",
+    "event_name": "买经济型轿车",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "no_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 18
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力挑选第一辆代步车",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3,
+        "W": -12,
+        "I": -2
+      },
+      "yield_on_success": {
+        "S_val": 3,
+        "T": 3,
+        "career_points": 8
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.05,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_car"
+      ],
+      "on_success_remove_tags": [
+        "no_car"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_buy_luxury",
+    "event_name": "换豪华轿车",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_car"
+      ],
+      "forbidden_tags": [
+        "has_luxury_car"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 55
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力升级Dream Car",
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -4,
+        "W": -30,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "W": -3
+      },
+      "iq_dependency": 0.05,
+      "career_score": 5
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_luxury_car"
+      ],
+      "on_success_remove_tags": [
+        "has_car"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_prop_car_sell",
+    "event_name": "卖车",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力卖掉车子回血",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -2,
+        "I": -2
+      },
+      "yield_on_success": {
+        "W": 8,
+        "career_points": 2
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "no_car"
+      ],
+      "on_success_remove_tags": [
+        "has_car"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_downgrade",
+    "event_name": "降级换经济车",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_luxury_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力换回经济型轿车",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.93,
+      "cost": {
+        "T": -3,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 20,
+        "career_points": 5
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_car"
+      ],
+      "on_success_remove_tags": [
+        "has_luxury_car"
+      ]
+    },
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_maintain",
+    "event_name": "车辆保养",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.06,
+    "choice_summary_template": "投入{0}精力做车辆保养",
+    "mechanics": {
+      "base_success_rate": 0.88,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -2,
+        "W": -2
+      },
+      "yield_on_success": {},
+      "yield_on_fail": {
+        "W": -3
+      },
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_premium_maintain",
+    "event_name": "豪车保养",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_luxury_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力做豪车VIP保养",
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -2,
+        "W": -6
+      },
+      "yield_on_success": {},
+      "yield_on_fail": {
+        "W": -8
+      },
+      "iq_dependency": 0.02,
+      "career_score": 1
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_prop_car_road_trip",
+    "event_name": "自驾出游",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "has_car"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力周末自驾放松",
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.06,
+      "success_cap": 0.96,
+      "cost": {
+        "T": -3,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 5,
+        "T": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {},
+      "iq_dependency": 0.02,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "event_tags": [
+      "property"
+    ],
+    "risk_level": "low"
+  }
+]

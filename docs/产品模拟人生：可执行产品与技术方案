@@ -1,0 +1,504 @@
+模拟人生：可执行产品与技术方案 V4.0
+Context
+基于已有的三份设计文档（产品说明书V3.0、核心属性算法V2.0、事件触发算法），生成一份可直接执行的完整方案。核心新增需求：
+
+18岁高考起步：作为第一个可玩事件节点，玩家投入度影响录取结果
+千人千面：通过随机性 + 属性偏离 + 标签涌现，确保每局体验不同
+事件可插拔：JSON配置驱动，新增事件不需要改引擎代码
+回忆人生：已有EventLog，增强为AI叙事总结
+他人旁白：新增——其他角色视角的评述，最终由AI模型生成
+系统介入：保持"红线踩刹车"哲学，增加少量命运推手
+AI模型介入：抽象接口设计，可插拔切换模型供应商
+一、产品逻辑分析
+1.1 核心体验循环
+开局(18岁高考) → 人生步进(每次0.4年) → 事件抉择 → 属性演化 → 结局反思
+     ↑                                                    ↓
+     └──────────── 回忆系统 + 他人旁白(复盘层) ←──────────┘
+三个层次：
+
+层次	描述	频率
+游戏层	每步选择意图→抽事件→调投入度→结算	每步(0.4年)
+阶段层	每10步(4年)生成阶段报告	每10步
+复盘层	结局时 AI 生成人生总结 + 他人旁白	游戏结束时
+1.2 用户画像与场景
+用户类型	动机	关键需求
+体验型	好奇"如果当年选另一条路会怎样"	丰富的事件分支、真实感
+策略型	挑战最优解，尝试不同build	属性推演透明、选择有意义
+社交型	分享人生故事，看别人的结局	分享卡片、他人旁白、匿名展示
+叙事型	想读一个独特的人生故事	AI生成的结局总结、角色旁白
+1.3 "千人千面"实现路径
+维度	机制	效果
+初始差异	高考表现 + 家庭背景 + 专业方向	开局属性不同
+路径分叉	每步4意图 × 随机抽2事件 = 无限组合	两局几乎不可能重复
+属性偏离加成	缺钱的人更容易遇到搞钱事件	状态驱动叙事
+标签涌现	连续行为产生标签，标签影响事件池	行为习惯塑造人生轨迹
+命运掷骰	同一选择不同成功率	运气成分
+AI叙事差异化	相同事件不同AI表述	文风千人千面
+软性天意	15%随机微型事件	生活的不可控毛边
+(refactoring-v1) 职业差异化	100职业各有独特晋级路径/年限/修饰	不同职业=完全不同人生体验
+(refactoring-v1) 渐进标签	子女成长/父母衰老/资产积累自动推进	人生阶段感,每局节奏不同
+(refactoring-v1) 概率门	条件满足≠事件必出,概率0.05-0.60	每局事件序列独一无二
+(refactoring-v1) 黑天鹅	极低概率不可预见危机(<1%/步)	天有不测风云的真实感
+1.4 事件可插拔设计
+事件 = JSON配置文件
+     ↓
+事件加载器(启动时读取所有.json)
+     ↓
+事件注册表(按池索引)
+     ↓
+调度器过滤 → 权重计算 → 抽取
+新增事件只需：新建JSON文件放入对应池目录 → 重启即生效。引擎代码零修改。
+
+(refactoring-v1) 1.5 职业标签渐进体系（V2升级）
+新增一个职业 = 新建1个JSON文件 + 若干职业事件JSON。引擎代码零修改。
+教师(5级) ≠ 医生(5级，晋级慢但后期收入高) ≠ 程序员(3级，晋级快) ≠ 外卖骑手(1级，终端职业)
+每个职业等级携带被动修饰（工资、时间消耗、社会地位），实时影响属性基线。
+用户可终身不晋级——不点📈晋升积累就不会触发晋升事件。
+(refactoring-v1) 1.6 家庭与社会标签渐进体系（V2升级）
+子女：pregnant→infant→toddler→小学→初中→高中→大学→工作（时间自动推进）
+父母：健在→年迈(35岁)→生病(概率)→病重(概率)，干预事件概率加权注入候选池
+住房/车辆：概率出现购买机会，用户完全可选"不买"。购买后携带月供/维护修饰。
+(refactoring-v1) 1.7 事件出现模型（V2升级）
+三种模式：probabilistic(概率门)/triggered_once(首次触发)/black_swan(强制，<1%/步)
+避难权：用户对非黑天鹅事件永远可选另一个候选避开
+黑天鹅：仅不可预见的系统性危机(经济危机/重疾/天灾)剥夺选择权
+
+二、技术逻辑分析
+2.1 总体架构
+┌─────────────────────────────────────────────┐
+│              微信小程序前端                    │
+│  状态面板 | 意图选择 | 事件卡片 | 推演弹窗     │
+│  回忆列表 | 阶段报告 | 结局页 | 分享卡片      │
+└────────────────────┬────────────────────────┘
+                     │ HTTPS + WebSocket
+┌────────────────────▼────────────────────────┐
+│           Python 后端 (FastAPI)               │
+│                                               │
+│  ┌─────────────────────────────────────┐     │
+│  │         API 路由层 (Routers)         │     │
+│  │  /game/*  /event/*  /replay/*       │     │
+│  └──────────────┬──────────────────────┘     │
+│                 │                              │
+│  ┌──────────────▼──────────────────────┐     │
+│  │         引擎核心 (Engine)             │     │
+│  │  ┌──────────┐  ┌──────────────────┐ │     │
+│  │  │ 事件调度器│  │ SRV+ 属性算法    │ │     │
+│  │  │ (5阶段)  │  │ (结算/侵蚀/恢复) │ │     │
+│  │  └──────────┘  └──────────────────┘ │     │
+│  │  ┌──────────┐  ┌──────────────────┐ │     │
+│  │  │ 标签管理器│  │ 状态管理器       │ │     │
+│  │  └──────────┘  └──────────────────┘ │     │
+│  │  (refactoring-v1) ┌────────────┐ ┌──────────────┐ │     │
+│  │  (refactoring-v1) │标签修饰引擎│ │渐进推进引擎   │ │     │
+│  │  (refactoring-v1) │(被动属性)  │ │(时间驱动推进) │ │     │
+│  │  (refactoring-v1) └────────────┘ └──────────────┘ │     │
+│  │  (refactoring-v1) ┌────────────┐ ┌──────────────┐ │     │
+│  │  (refactoring-v1) │职业注册表  │ │家庭/社会注册表│ │     │
+│  │  (refactoring-v1) │(career.json)│ │(family/social)│ │     │
+│  │  (refactoring-v1) └────────────┘ └──────────────┘ │     │
+│  └──────────────┬──────────────────────┘     │
+│                 │                              │
+│  ┌──────────────▼──────────────────────┐     │
+│  │         AI 叙事层                     │     │
+│  │  ┌──────────────────────────────┐   │     │
+│  │  │  AIProvider (抽象接口)        │   │     │
+│  │  │  ├─ ClaudeProvider           │   │     │
+│  │  │  ├─ OpenAIProvider           │   │     │
+│  │  │  └─ QwenProvider (通义)      │   │     │
+│  │  └──────────────────────────────┘   │     │
+│  └─────────────────────────────────────┘     │
+│                                               │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐   │
+│  │ 事件存储  │  │ 存档存储  │  │ 配置存储  │   │
+│  │ (JSON)   │  │ (SQLite) │  │ (JSON)   │   │
+│  └──────────┘  └──────────┘  └──────────┘   │
+└─────────────────────────────────────────────┘
+2.2 技术选型
+组件	技术	理由
+后端框架	FastAPI	异步支持、自动API文档、WebSocket原生支持
+数据库	SQLite + aiosqlite	零配置、单文件、适合小游戏存档
+AI抽象层	自定义 ABC + 适配器模式	可插拔切换模型供应商
+事件配置	JSON文件	人可读、Git友好、无需数据库
+前端	微信小程序原生	目标平台
+部署	Docker + 云服务器	标准化部署
+2.3 目录结构
+monirensheng/
+├── backend/
+│   ├── main.py                 # FastAPI 入口
+│   ├── config.py               # 全局配置
+│   ├── models/
+│   │   ├── state.py            # S_vector, Age, Tags 数据模型
+│   │   ├── event.py            # Event 数据模型
+│   │   └── record.py           # EventLog, StageReport 数据模型
+│   ├── engine/
+│   │   ├── math_utils.py       # R(x), V(x), M_yield(e), M_cost(e)
+│   │   ├── srv_engine.py       # SRV+ 核心结算闭环 (Step0-10)
+│   │   ├── scheduler.py        # 五阶段事件调度器
+│   │   ├── tag_manager.py      # 标签涌现/移除/连续行为追踪
+│   │   ├── state_manager.py    # 状态读写、存档管理
+│   │   ├── redline.py          # 崩盘红线判定
+│   │   (refactoring-v1) ├── career_registry.py # (refactoring-v1) 职业路径注册表(加载careers/*.json)
+│   │   (refactoring-v1) ├── family_registry.py # (refactoring-v1) 家庭路径注册表(加载family_paths/*.json)
+│   │   (refactoring-v1) ├── social_registry.py # (refactoring-v1) 社会路径注册表(加载social_paths/*.json)
+│   │   (refactoring-v1) ├── tag_modifier.py    # (refactoring-v1) 标签被动修饰引擎(Step0.5)
+│   │   (refactoring-v1) └── progression_engine.py # (refactoring-v1) 渐进标签推进引擎(Step7.5)
+│   ├── events/
+│   │   ├── loader.py           # 事件JSON加载器
+│   │   ├── registry.py         # 事件注册表(按池索引)
+│   │   └── data/               # 事件JSON文件目录
+│   │       ├── career/         # 职业高压池
+│   │       ├── family/         # 家庭互动池
+│   │       ├── leisure/        # 休闲池
+│   │       ├── social/         # 社会随机池
+│   │       ├── crisis/         # 危机池
+│   │       └── gaokao/         # 高考专属事件
+│   │       (refactoring-v1) ├── careers/       # (refactoring-v1) 职业路径JSON(teacher/doctor/...)
+│   │       (refactoring-v1) ├── family_paths/  # (refactoring-v1) 家庭路径JSON(child/parents)
+│   │       (refactoring-v1) ├── social_paths/  # (refactoring-v1) 社会路径JSON(housing/vehicle)
+│   │       (refactoring-v1) └── black_swans/   # (refactoring-v1) 黑天鹅事件JSON
+│   ├── ai/
+│   │   ├── base.py             # AIProvider 抽象基类
+│   │   ├── claude_provider.py  # Claude API 实现
+│   │   ├── openai_provider.py  # OpenAI API 实现
+│   │   ├── mock_provider.py    # Mock实现(开发用)
+│   │   └── prompts/            # Prompt模板
+│   │       ├── narration.txt   # 他人旁白prompt
+│   │       ├── ending.txt      # 结局总结prompt
+│   │       └── stage_report.txt# 阶段报告prompt
+│   ├── routers/
+│   │   ├── game.py             # 游戏主流程API
+│   │   ├── event.py            # 事件相关API
+│   │   ├── replay.py           # 回忆/复盘API
+│   │   └── admin.py            # 管理接口(事件热加载等)
+│   └── tests/
+│       ├── test_srv_engine.py
+│       ├── test_scheduler.py
+│       ├── test_tag_manager.py
+│       (refactoring-v1) ├── test_career_registry.py  # (refactoring-v1)
+│       (refactoring-v1) ├── test_tag_modifier.py     # (refactoring-v1)
+│       (refactoring-v1) ├── test_progression.py      # (refactoring-v1)
+│       └── test_ai_provider.py
+├── miniapp/                    # 微信小程序前端(后续开发)
+├── 产品说明书                   # 已有设计文档
+├── 核心属性算法                 # 已有设计文档
+└── 事件触发                     # 已有设计文档
+三、高考启动模块设计
+3.1 高考流程
+进入游戏
+   ↓
+设定家庭背景(随机或手动)
+   ↓
+高中阶段快速配置：文理科/模拟考成绩 → 生成初始五维属性
+   ↓
+┌── 高考事件(可玩节点) ──┐
+│  呈现：考前状态面板      │
+│  选择投入度 e(0.1~1.0)  │  ← 影响成功率和代价
+│  推演预览：             │
+│    - 一本线/二本线/专科 │
+│    - I(认同)消耗        │
+│    - T(时间)消耗        │
+│  确认执行 → 命运掷骰    │
+└────────────────────────┘
+   ↓
+根据结果分配：
+  - 学校档次(985/211/一本/二本/专科)
+  - 专业方向(随机+倾向)
+  - 初始 S_val(社会地位) 和 I(自我认同) 奖励
+   ↓
+进入大学阶段(事件池切换)
+   ↓
+18岁后进入正常人生步进
+3.2 高考事件JSON示例
+{
+  "event_id": "evt_gaokao",
+  "event_name": "高考",
+  "pool": "gaokao",
+  "trigger": {
+    "age_range": [17, 19],
+    "priority": 999
+  },
+  "time_cost_years": 0.2,
+  "choice_summary_template": "以{0}的投入度迎战高考",
+  "mechanics": {
+    "base_success_rate": 0.4,
+    "effort_bonus_max": 0.45,
+    "success_cap": 0.95,
+    "cost": { "T": -15, "I": -8 },
+    "yield_on_success": { "S_val": 15, "I": 20 },
+    "yield_on_fail": { "S_val": 2, "I": -10 },
+    "outcome_tiers": {
+      "success": [
+        {"threshold": 0.85, "school_tier": "985", "bonus": {"S_val": 10}},
+        {"threshold": 0.70, "school_tier": "211", "bonus": {"S_val": 5}},
+        {"threshold": 0.55, "school_tier": "一本", "bonus": {}}
+      ],
+      "fail": [
+        {"threshold": 0.30, "school_tier": "二本", "penalty": {}},
+        {"threshold": 0,    "school_tier": "专科", "penalty": {"I": -5}}
+      ]
+    }
+  }
+}
+四、他人旁白模块设计（重点新增）
+4.1 产品逻辑
+定义：他人在人生的关键节点或结局时，从第三方视角对玩家角色进行评述。
+
+触发时机：
+
+触发点	旁白来源	触发条件
+高考放榜	高中班主任/父母	高考事件结算后
+结婚	配偶/好友	婚姻事件成功
+事业巅峰	同事/竞争对手	S_val首次突破80
+家庭破裂	子女/邻居	离婚事件或E<15
+中年危机	老友/心理医生	I<15且Age>35
+人生结局	多位角色轮流	游戏结束
+展示方式：
+
+游戏过程中：事件结算后以"ta说"气泡形式出现
+结局复盘：汇总所有旁白，形成"别人眼中的你"页面
+AI生成的旁白可附带角色头像和关系标签
+4.2 技术设计
+# ai/base.py - AI抽象接口
+from abc import ABC, abstractmethod
+from dataclasses import dataclass
+from typing import Optional
+
+@dataclass
+class NarrationRequest:
+    """旁白生成请求"""
+    character_name: str          # 玩家角色名
+    narrator_role: str           # 旁白者角色(e.g. "高中班主任", "配偶")
+    narrator_name: str           # 旁白者姓名
+    relationship: str            # 与玩家关系
+    trigger_event: str           # 触发事件名称
+    age: float                   # 当前年龄
+    s_vector: dict               # 当前五维属性
+    tags: list[str]              # 当前标签
+    event_outcome: str           # 事件结果(成功/失败)
+    tone: str                    # 语调(warm/critical/neutral/nostalgic)
+
+@dataclass
+class NarrationResponse:
+    """旁白生成结果"""
+    text: str                    # 旁白文本(50-150字)
+    emotion: str                 # 情感标签
+
+class AIProvider(ABC):
+    """AI模型抽象基类 - 可插拔设计"""
+
+    @abstractmethod
+    async def generate_narration(self, request: NarrationRequest) -> NarrationResponse:
+        """生成他人旁白"""
+        ...
+
+    @abstractmethod
+    async def generate_life_summary(self, event_log: list, final_state: dict,
+                                     age: float, tags: list) -> str:
+        """生成人生总结"""
+        ...
+
+    @abstractmethod
+    async def generate_stage_report(self, stage_events: list,
+                                     state_before: dict, state_after: dict,
+                                     age_start: float, age_end: float) -> str:
+        """生成阶段报告"""
+        ...
+AI调用策略：
+
+场景	策略	理由
+日常事件	不调用AI，用模板	成本控制
+人生转折点(高考/结婚/升职)	调用AI生成旁白	体验高光
+阶段报告(每10步)	调用AI生成摘要	叙事连贯性
+结局总结	必须调用AI	最终体验
+AI不可用时	降级到模板引擎	可用性保障
+超过3秒未响应	超时降级	体验流畅
+五、回忆与复盘系统设计
+5.1 三级回忆体系
+┌───────────────────────────────────────┐
+│  L1: 实时回忆(EventLog，最多20条)       │
+│  - 每条：年龄+事件名+选择+结果+属性变化 │
+│  - 随时可翻阅                           │
+├───────────────────────────────────────┤
+│  L2: 阶段报告(每10步一次)               │
+│  - 过去4年的人生摘要                    │
+│  - 五维变化趋势(箭头)                   │
+│  - AI生成叙事(可选)                     │
+├───────────────────────────────────────┤
+│  L3: 人生总结(结局时)                   │
+│  - AI生成完整人生故事(500-800字)        │
+│  - 关键转折点时间线                     │
+│  - 他人旁白汇总(别人眼中的你)           │
+│  - 匿名分享卡片                         │
+└───────────────────────────────────────┘
+5.2 他人旁白汇总页(结局)
+┌────────────────────────────────────┐
+│        「别人眼中的你」              │
+│                                    │
+│  📸 高中班主任 王老师：             │
+│  "这孩子当年高考拼了命，我就知道..." │
+│                                    │
+│  📸 妻子 李娟：                    │
+│  "他总是把工作放在第一位，但..."     │
+│                                    │
+│  📸 同事 张伟：                    │
+│  "职场上的狠人，但私下里..."        │
+│                                    │
+│  📸 你人生的过客们...              │
+│  [生成分享卡片]                    │
+└────────────────────────────────────┘
+六、系统介入机制设计
+6.1 介入等级
+等级	名称	触发条件	行为	频率
+L0	无介入	正常游戏	玩家自由选择	常态
+L1	轻推	家庭计时器满	强制插入家庭事件	约每5步
+L2	预警	任意属性<15	提示"你的XX已到危险边缘"	低频
+L3	强制	红线条件满足	剥夺意图选择，强制危机事件	极低
+L4	终结	GameOver条件命中	破产/精神崩溃结局	极低
+6.2 命运推手(新增轻量介入)
+在保持"系统只踩刹车"哲学基础上，增加两个轻量推手：
+
+# engine/fate_push.py
+
+class FatePush:
+    """命运推手 - 非侵入式轻量系统介入"""
+
+    async def opportunity_push(self, state, age):
+        """机会推手：长期低谷时10%概率推送利好事件"""
+        if state.I < 20 and state.E < 20:
+            if random() < 0.10:
+                return "evt_stranger_kindness"  # 陌生人的善意
+
+    async def reflection_push(self, event_log, age):
+        """反思推手：中年时推送回顾性思考事件"""
+        if 35 <= age <= 50 and len(event_log) >= 15:
+            if random() < 0.08:
+                return "evt_midlife_reflection"  # 中年反思
+七、实施计划
+Phase 1: 核心引擎（后端纯逻辑，无前端）
+序号	模块	文件	说明
+1.1	基础数学函数	engine/math_utils.py	R(x), V(x), M_yield(e), M_cost(e)
+1.2	数据模型	models/*.py	State, Event, Record pydantic模型
+1.3	SRV结算引擎	engine/srv_engine.py	Step0~10完整闭环
+1.4	标签管理器	engine/tag_manager.py	涌现/移除/连续行为追踪
+1.5	红线判定	engine/redline.py	崩盘判定
+1.6	单元测试	tests/test_srv_engine.py	覆盖文档11.2的10个测试场景
+Phase 2: 事件系统
+序号	模块	文件	说明
+2.1	事件加载器	events/loader.py	JSON→Pydantic模型
+2.2	事件注册表	events/registry.py	按池索引、条件过滤、权重计算
+2.3	初始事件集	events/data/	25+事件JSON(覆盖全池)
+2.4	高考事件	events/data/gaokao/	高考专属事件集
+2.5	事件调度器	engine/scheduler.py	五阶段流水线
+Phase 3: AI叙事层
+序号	模块	文件	说明
+3.1	AI抽象接口	ai/base.py	AIProvider ABC + NarrationRequest/Response
+3.2	Mock实现	ai/mock_provider.py	返回模板文本，开发用
+3.3	叙事prompts	ai/prompts/	旁白/结局/阶段报告的prompt模板
+3.4	Claude实现	ai/claude_provider.py	Anthropic SDK适配
+3.5	超时降级	ai/base.py	3秒超时→降级模板
+Phase 4: API层与存档
+序号	模块	文件	说明
+4.1	FastAPI入口	main.py	应用初始化、路由注册
+4.2	游戏路由	routers/game.py	新游戏/步进/状态查询
+4.3	事件路由	routers/event.py	推演预览/执行结算
+4.4	复盘路由	routers/replay.py	回忆列表/阶段报告/结局/AI旁白
+4.5	存档管理	engine/state_manager.py	SQLite读写、存档slot
+4.6	命运推手	engine/fate_push.py	机会推手/反思推手
+Phase 5: 微信小程序前端（后续）
+页面	功能
+启动页	Logo+加载
+开局设定	家庭背景/文理科
+游戏主页	属性面板+意图按钮+事件卡片+推演弹窗
+回忆页	事件时间线
+阶段报告	每10步展示
+结局页	人生总结+他人旁白+分享卡片
+(refactoring-v1) 晋升积累页	晋升条件检查+概率晋升事件+已达巅峰展示
+
+(refactoring-v1) Phase 5b: 标签体系升级（V2新增）
+序号	模块	文件	说明
+5b.1	数据模型扩展	data_models.py	Intent+PROMOTION, TriggerCondition+3字段, GameState+6字段+has_tag_prefix
+5b.2	职业路径注册表	engine/career_registry.py	加载careers/*.json,查询晋级条件
+5b.3	家庭路径注册表	engine/family_registry.py	加载family_paths/*.json,子女链/父母链/干预事件
+5b.4	社会路径注册表	engine/social_registry.py	加载social_paths/*.json,住房链/车辆链
+5b.5	标签修饰引擎	engine/tag_modifier.py	每步汇总被动属性修饰,在SRV Step0.5应用
+5b.6	渐进推进引擎	engine/progression_engine.py	tag_age时钟+子女自动升级+父母状态推进
+5b.7	事件系统扩展	event_system.py	FilterContext+3字段, _check_tag_prefix, _check_appearance
+5b.8	SRV引擎扩展	srv_engine.py	插入Step0.5(标签修饰), Step7.5(渐进tick)
+5b.9	调度器扩展	scheduler.py	PROMOTION意图, 干预注入, 社会里程碑注入
+5b.10	主入口扩展	main.py	注册3个Registry+2个Engine,注入依赖
+5b.11	旁白扩展	ai_narration.py	子女/邻居/学生家长角色, 晋升/购房旁白触发
+5b.12	数据配置	events/data/careers/等	5个职业JSON+2个家庭路径+2个社会路径+黑天鹅事件
+
+(refactoring-v1) Phase 5c: 前端适配（V2新增）
+页面	功能
+游戏主页	意图区3+2布局, 📈晋升积累按钮(3种灰态)
+状态面板	新增职业等级+住房/车辆+子女阶段+父母状态, 属性括号显示被动修饰
+晋升积累态	晋升条件检查面板+概率门事件+已达巅峰展示
+八、关键设计决策
+8.1 状态机驱动的游戏循环
+class GameState(Enum):
+    INIT = "init"               # 初始设定
+    GAOKAO = "gaokao"           # 高考阶段
+    INTENT_SELECT = "intent"    # 等待意图选择
+    EVENT_SELECT = "event"      # 等待事件二选一
+    EFFORT_ADJUST = "effort"    # 等待投入度调整
+    RESULT_SHOW = "result"      # 展示结算结果
+    FATE_INTERLUDE = "fate"     # 软性天意
+    GAME_OVER = "over"          # 结局
+8.2 API设计原则
+无状态API：每次请求携带完整State，服务端无session
+推演先于执行：POST /event/foresee 返回预览 → POST /event/execute 提交执行
+AI异步：旁白/总结使用异步生成，支持WebSocket推送进度
+幂等性：同一步的重复请求不重复结算
+8.3 随机种子
+每局游戏生成唯一seed
+所有随机操作基于seed，保证同一seed结果可复现
+分享时可附带seed，他人可"重走"相同人生
+(refactoring-v1) 8.4 事件出现门控（V2新增）
+三种模式：always(必出)/probabilistic(概率门)/triggered_once(一次触发)/black_swan(强制)
+条件满足≠事件必出。日常事件概率0.05-0.25/步，黑天鹅<1%/步。
+(refactoring-v1) 8.5 避难权设计（V2新增）
+用户对非黑天鹅事件永远可避让（选另一个候选或敷衍应对）
+仅黑天鹅事件剥夺意图选择。黑天鹅≠红线(可预见),黑天鹅=天降横祸(不可预见)
+(refactoring-v1) 8.6 标签被动修饰（V2新增）
+标签不只是过滤器——持续影响属性基线。职业标签(W/T/S_val)、家庭标签(E/T/W)、社会标签(W/S_val/I)
+每步SRV Step0.5汇总所有标签修饰并应用到SVector
+九、验证方案
+9.1 算法正确性验证
+# 运行核心引擎单元测试
+cd backend
+pytest tests/test_srv_engine.py -v
+pytest tests/test_scheduler.py -v
+pytest tests/test_tag_manager.py -v
+
+# 运行集成测试：模拟完整人生流程
+pytest tests/test_full_life.py -v
+测试覆盖文档11.2中的全部10个场景。
+
+9.2 AI响应验证
+# Mock模式下验证prompt正确生成
+pytest tests/test_ai_provider.py -v
+9.3 端到端验证
+启动FastAPI服务 uvicorn main:app --reload
+访问 /docs Swagger UI，手动测试完整流程：
+POST /game/new 创建新游戏
+POST /game/step 推进多步
+GET /replay/log 查看回忆
+GET /replay/ending 生成结局(含AI旁白)
+重复10局，检查属性曲线是否合理、事件是否多样
+(refactoring-v1) 9.4 标签体系验证（V2新增）
+新增1个职业(如律师)仅创建JSON → 确认可入职/晋级/晋级条件正确
+模拟1000步 → 统计各事件触发概率与配置偏差<10%
+验证避难权：遍历所有非黑天鹅事件 → 确认用户有其他候选可选
+验证黑天鹅：模拟10000步 → 确认黑天鹅正确剥夺意图选择
+验证100职业差异化：5个不同职业各玩1局 → 确认晋级路径/年限/修饰各不相同
+十、风险与边界
+风险	缓解措施
+AI响应慢影响体验	3秒超时降级 + 后台异步生成
+AI成本过高	仅关键节点调用，日常用模板
+事件不够丰富	JSON可插拔，持续扩展事件库
+属性偏离导致死循环	红线机制兜底 + 命运推手轻度纠正
+微信小程序审核	AI内容生成需要合规审查过滤
+(refactoring-v1) 标签修饰过度叠加	封顶修饰值(每维度±20)+硬钳制[0,100]
+(refactoring-v1) 渐进标签推进与事件不同步	子女自动推进是时间驱动(非事件),使用tag_age独立追踪
+(refactoring-v1) 100职业JSON维护成本	职业JSON模板化+校验工具,新增职业5分钟完成

@@ -1,0 +1,93 @@
+.ending-page .loading-area { text-align: center; padding: 80px 20px; }
+.ending-page .loading-icon { font-size: 64px; display: block; margin-bottom: 16px; }
+.ending-page .loading-text { font-size: 15px; color: #ffffff; display: block; margin-bottom: 24px; }
+
+.ending-header { text-align: center; margin-bottom: 24px; }
+.ending-icon { font-size: 56px; display: block; }
+.ending-title { font-size: 26px; font-weight: 700; }
+
+.character-name { font-size: 17px; font-weight: 600; margin-bottom: 12px; text-align: center; }
+
+.info-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+.meta-item { font-size: 12px; color: #f0f0f0; }
+
+.summary-title { font-size: 16px; font-weight: 600; margin-bottom: 10px; display: block; }
+.summary-text { font-size: 14px; line-height: 1.8; color: #ffffff; }
+
+.narrations-section { margin: 20px 0; }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; display: block; }
+
+.ending-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+
+/* (v7) Lock screen notification sequence */
+.ending-lockscreen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 60px 20px 40px;
+  transition: background 0.8s;
+}
+
+.lockscreen-center { margin-bottom: 40px; }
+.lockscreen-title { font-size: 22px; font-weight: 700; color: #ffffff; letter-spacing: 2px; }
+
+.lockscreen-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.lockscreen-notif {
+  background: rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s, background 0.3s;
+}
+.lockscreen-notif.notif-visible { opacity: 1; transform: translateY(0); }
+.lockscreen-notif.notif-read { background: rgba(255,255,255,0.1); }
+
+.notif-header { display: flex; align-items: center; gap: 8px; }
+.notif-icon { font-size: 18px; }
+.notif-sender { font-size: 14px; font-weight: 600; color: #ffffff; flex: 1; }
+.notif-time { font-size: 11px; color: var(--text-muted); }
+.notif-preview { font-size: 13px; color: var(--text-muted); display: block; margin-top: 4px; }
+
+.notif-body { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }
+.notif-text { font-size: 14px; color: #ffffff; line-height: 1.6; font-style: italic; }
+.notif-emotion { font-size: 16px; display: block; text-align: right; margin-top: 4px; }
+
+.lockscreen-done { margin-top: 32px; }
+
+/* v2: E2 加载进度提示 */
+.loading-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* v2: E1 跳过锁屏按钮 */
+.lockscreen-skip {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #ffffff;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lockscreen-skip:hover {
+  background: rgba(255,255,255,0.15);
+  color: #ffffff;
+}

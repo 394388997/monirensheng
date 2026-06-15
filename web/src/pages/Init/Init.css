@@ -1,0 +1,79 @@
+.init-page { padding-top: 16px; }
+.page-title { font-size: 22px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
+
+/* Step indicator */
+.step-indicator {
+  display: flex; justify-content: center; gap: 12px; margin-bottom: 20px;
+  padding: 10px 0; border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.step-dot { font-size: 12px; color: var(--text-muted); padding: 4px 10px; border-radius: 12px; background: var(--bg-secondary); transition: all var(--duration-fast); }
+.step-dot.step-active { color: #fff; background: var(--color-blue); font-weight: 600; }
+.step-dot.step-done { color: var(--color-green); background: rgba(102, 187, 106, 0.15); }
+
+/* 指引文字 */
+.guidance-text { font-size: 13px; color: var(--text-secondary); padding: 4px 0 12px; text-align: center; }
+
+.section { margin-bottom: 16px; }
+.section-label { font-size: 14px; color: #ffffff; margin-bottom: 8px; display: block; }
+
+/* 帮助图标 */
+.dim-help-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #2a2a4a; color: #ffffff; font-size: 10px; font-weight: 700;
+  cursor: help; line-height: 1;
+}
+.dim-help-icon:hover { background: #4fc3f7; color: #1a1a2e; }
+
+.slider-row { margin: 8px 0; }
+
+.input-wrap input { transition: border-color 0.2s; }
+.input-wrap .input-error { border-color: #ef5350 !important; animation: shake 0.3s ease; }
+.error-text { font-size: 12px; color: #ef5350; margin-top: 4px; display: block; }
+
+.random-btn { text-align: center; padding: 10px; cursor: pointer; color: #ffffff; font-size: 14px; margin-top: 4px; width: 100%; }
+
+/* 偏离提示 */
+.deviation-hint {
+  background: #2a2a0a; border-radius: 10px; padding: 10px; margin-top: 8px;
+  font-size: 12px; color: #ffa726; border: 1px solid #ffa726;
+  animation: fadeIn 0.3s ease;
+}
+.link-btn { color: #4fc3f7; background: none; border: none; cursor: pointer; text-decoration: underline; font-size: 12px; }
+.link-btn:hover { color: #81d4fa; }
+
+/* 背景选择卡片 */
+.bg-list { display: flex; flex-direction: column; gap: 8px; }
+.bg-card {
+  padding: 14px; cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.bg-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 12px rgba(79,195,247,0.08);
+  border-color: rgba(79,195,247,0.25);
+}
+.bg-card:active {
+  transform: scale(0.98);
+  transition: transform var(--dur-press) var(--ease-press);
+}
+.bg-selected { border: 2px solid #4fc3f7; box-shadow: 0 0 0 1px #4fc3f7; }
+.bg-selected:hover { transform: none; box-shadow: 0 0 0 1px #4fc3f7; }
+.bg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.bg-name { font-size: 15px; font-weight: 600; }
+.bg-check { font-size: 18px; color: #4fc3f7; }
+.bg-desc { font-size: 13px; color: #ffffff; margin-bottom: 6px; }
+.bg-stats { display: flex; gap: 10px; flex-wrap: wrap; }
+.bg-stat { font-size: 12px; color: #f0f0f0; }
+
+/* 角色摘要卡片 */
+.summary-card { padding: 14px; margin: 12px 0; backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.summary-row { display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px; color: #ffffff; }
+
+.back-link { font-size: 13px; color: var(--text-secondary); text-decoration: none; }
+.back-link:hover { color: var(--color-blue); }

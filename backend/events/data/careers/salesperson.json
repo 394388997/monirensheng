@@ -1,0 +1,39 @@
+{
+  "career_id": "salesperson",
+  "career_name": "销售",
+  "entry_tag": "career:salesperson",
+  "levels": [
+    {
+      "tag": "career:salesperson:representative",
+      "title": "销售代表",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"W": 10, "S_val": 15},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:salesperson:supervisor",
+      "title": "销售主管",
+      "level_index": 1,
+      "required_tag_age": 6,
+      "stat_requirements": {"W": 25, "S_val": 30, "I": 35},
+      "promotion_event": "evt_sales_promote_supervisor"
+    },
+    {
+      "tag": "career:salesperson:regional_manager",
+      "title": "区域经理",
+      "level_index": 2,
+      "required_tag_age": 10,
+      "stat_requirements": {"W": 45, "S_val": 50, "I": 50},
+      "promotion_event": "evt_sales_promote_regional"
+    },
+    {
+      "tag": "career:salesperson:director",
+      "title": "销售总监",
+      "level_index": 3,
+      "required_tag_age": 14,
+      "stat_requirements": {"W": 70, "S_val": 70, "I": 60},
+      "promotion_event": "evt_sales_promote_director"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "career_id": "pilot",
+  "career_name": "飞行员",
+  "entry_tag": "career:pilot",
+  "levels": [
+    {"tag":"career:pilot:first_officer","title":"副驾驶","level_index":0,"required_tag_age":0,"stat_requirements":{"S_val":40,"T":35},"promotion_event":""},
+    {"tag":"career:pilot:captain","title":"机长","level_index":1,"required_tag_age":10,"stat_requirements":{"S_val":60,"I":55,"W":40},"promotion_event":"evt_pilot_promote_captain"},
+    {"tag":"career:pilot:check_captain","title":"教员机长","level_index":2,"required_tag_age":16,"stat_requirements":{"S_val":78,"W":60,"I":65},"promotion_event":"evt_pilot_promote_check"},
+    {"tag":"career:pilot:chief_pilot","title":"总飞行师","level_index":3,"required_tag_age":22,"stat_requirements":{"S_val":92,"W":80,"I":75},"promotion_event":"evt_pilot_promote_chief"}
+  ]
+}

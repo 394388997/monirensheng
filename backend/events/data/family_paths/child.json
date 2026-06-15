@@ -1,0 +1,13 @@
+{
+  "category": "child",
+  "stages": [
+    {"tag": "child_stage:baby", "title": "婴儿", "auto_advance_age": 3, "modifier": {"T": -3, "E": 2}},
+    {"tag": "child_stage:toddler", "title": "幼儿", "auto_advance_age": 5, "modifier": {"T": -2, "E": 1}},
+    {"tag": "child_stage:preschool", "title": "学龄前", "auto_advance_age": 6, "modifier": {"T": -2, "W": -2}},
+    {"tag": "child_stage:primary", "title": "小学生", "auto_advance_age": 10, "modifier": {"T": -1, "W": -2}},
+    {"tag": "child_stage:middle_school", "title": "初中生", "auto_advance_age": 8, "modifier": {"T": -1, "W": -3}},
+    {"tag": "child_stage:high_school", "title": "高中生", "auto_advance_age": 8, "modifier": {"T": -1, "W": -3, "I": 1}},
+    {"tag": "child_stage:university", "title": "大学生", "auto_advance_age": 10, "modifier": {"T": 2, "W": -4}},
+    {"tag": "child_stage:employed", "title": "已就业", "auto_advance_age": 999, "modifier": {"T": 3, "E": 1}}
+  ]
+}

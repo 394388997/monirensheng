@@ -1,0 +1,31 @@
+{
+  "career_id": "programmer",
+  "career_name": "程序员",
+  "entry_tag": "career:programmer",
+  "levels": [
+    {
+      "tag": "career:programmer:junior",
+      "title": "初级工程师",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"W": 15, "S_val": 20},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:programmer:senior",
+      "title": "高级工程师",
+      "level_index": 1,
+      "required_tag_age": 8,
+      "stat_requirements": {"W": 35, "S_val": 40, "I": 45},
+      "promotion_event": "evt_programmer_promote_senior"
+    },
+    {
+      "tag": "career:programmer:architect",
+      "title": "架构师/技术总监",
+      "level_index": 2,
+      "required_tag_age": 12,
+      "stat_requirements": {"W": 55, "S_val": 60, "I": 55},
+      "promotion_event": "evt_programmer_promote_architect"
+    }
+  ]
+}

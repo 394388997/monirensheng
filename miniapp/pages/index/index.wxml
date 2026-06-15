@@ -1,0 +1,98 @@
+<view class="index-page">
+  <!-- Logo 区 -->
+  <view class="logo-area">
+    <text class="logo-icon">🌊</text>
+    <text class="logo-title">模拟人生</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <block wx:if="{{loading}}">
+    <view class="card skeleton">
+      <view class="skeleton-line" style="width: 80%;"></view>
+      <view class="skeleton-line" style="width: 50%;"></view>
+    </view>
+  </block>
+
+  <!-- 内容 -->
+  <block wx:else>
+    <!-- 开始新游戏 -->
+    <view class="card card-hover menu-card" bindtap="onNewGame">
+      <view class="menu-icon">📜</view>
+      <view class="menu-text">
+        <text class="menu-title">开始新游戏</text>
+        <text class="menu-desc">从18岁高考开始你的故事</text>
+      </view>
+    </view>
+
+    <!-- 继续游戏 -->
+    <view
+      class="card card-hover menu-card"
+      wx:if="{{recentSave}}"
+      bindtap="onContinue"
+    >
+      <view class="menu-icon">▶</view>
+      <view class="menu-text">
+        <text class="menu-title">继续游戏</text>
+        <text class="menu-desc">
+          {{recentSave.character_name || '无名氏'}} · {{recentSave.ageDisplay || '18.0'}}岁 · 进行中
+        </text>
+      </view>
+    </view>
+
+    <!-- 存档列表 -->
+    <view
+      class="card card-hover menu-card"
+      wx:if="{{saves.length > 1}}"
+      bindtap="onToggleSavesList"
+    >
+      <view class="menu-icon">📋</view>
+      <view class="menu-text">
+        <text class="menu-title">存档列表</text>
+        <text class="menu-desc">{{saves.length}}个存档</text>
+      </view>
+      <text class="arrow">{{showSavesList ? '▲' : '▼'}}</text>
+    </view>
+
+    <!-- 存档列表展开 -->
+    <view wx:if="{{showSavesList}}" class="saves-list animate-slide-up">
+      <view
+        class="card card-hover save-item"
+        wx:for="{{saves}}"
+        wx:key="game_id"
+        data-index="{{index}}"
+        bindtap="onSelectSave"
+      >
+        <text class="save-name">👤 {{item.character_name || '无名氏'}}</text>
+        <text class="save-age">{{item.ageDisplay || '18.0'}}岁</text>
+        <text class="save-bg">{{item.background || '中产家庭'}}</text>
+        <text class="save-time text-sm text-muted">{{item.updated_at || ''}}</text>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="about-link" bindtap="onToggleAbout">
+      <text class="text-muted">ℹ️ 关于</text>
+    </view>
+  </block>
+
+  <!-- 关于弹窗 -->
+  <view class="modal-mask" wx:if="{{showAbout}}" bindtap="onToggleAbout">
+    <view class="modal-card" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">关于 模拟人生</text>
+        <text class="modal-close" bindtap="onToggleAbout">✕</text>
+      </view>
+      <view class="modal-body">
+        <text class="about-line">🌊 命运引擎 v4.0.0</text>
+        <text class="about-line text-muted">你的人生，你来选择</text>
+        <view class="about-divider"></view>
+        <text class="about-line text-sm text-muted">从18岁高考开始，每步约0.4年</text>
+        <text class="about-line text-sm text-muted">选择人生重心，面对命运挑战</text>
+        <text class="about-line text-sm text-muted">40-100步后，AI为你书写人生总结</text>
+        <view class="about-divider"></view>
+        <text class="about-line text-sm text-muted">已加载 22 个职业路径</text>
+        <text class="about-line text-sm text-muted">含家庭、社会资产、黑天鹅事件</text>
+      </view>
+    </view>
+  </view>
+</view>

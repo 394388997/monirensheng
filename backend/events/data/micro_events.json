@@ -1,0 +1,228 @@
+[
+  {
+    "event_id": "evt_old_classmate",
+    "event_name": "偶遇老同学",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 2,
+      "cooldown_steps": 3,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.0,
+    "choice_summary_template": "偶遇老同学",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "E": 3,
+        "S_val": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_rain_day",
+    "event_name": "雨天的小确幸",
+    "pool": "family_trivial",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 1,
+      "cooldown_steps": 2,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.0,
+    "choice_summary_template": "享受雨天",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "I": 2,
+        "T": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -2
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "family",
+      "trivial"
+    ]
+  },
+  {
+    "event_id": "evt_cat_encounter",
+    "event_name": "偶遇流浪猫",
+    "pool": "family_trivial",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 1,
+      "cooldown_steps": 3,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.0,
+    "choice_summary_template": "邂逅一只猫",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "E": 3,
+        "I": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -2
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "family",
+      "trivial"
+    ]
+  },
+  {
+    "event_id": "evt_coffee_shop",
+    "event_name": "咖啡馆的午后",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 2,
+      "cooldown_steps": 2,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.0,
+    "choice_summary_template": "享受午后时光",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "T": 3,
+        "I": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_sunset_walk",
+    "event_name": "黄昏散步",
+    "pool": "family_trivial",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 1,
+      "cooldown_steps": 1,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.0,
+    "choice_summary_template": "黄昏时分散步",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.98,
+      "effort_bonus_max": 0.02,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "I": 2,
+        "E": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -2
+      },
+      "iq_dependency": 0.05,
+      "career_score": 0
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "family",
+      "trivial"
+    ]
+  }
+]

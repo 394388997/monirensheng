@@ -1,0 +1,397 @@
+[
+  {
+    "event_id": "evt_counselor_crisis_intervention",
+    "event_name": "心理危机干预",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:"
+      ],
+      "age_range": [
+        25,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:counselor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力对来访者进行危机干预",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "来访者",
+      "narrator_name": "匿名来访者",
+      "relationship": "来访者",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "E": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "E": -5,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_group_therapy",
+    "event_name": "团体心理辅导",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:"
+      ],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:counselor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力带领团体心理辅导",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "E": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_publication",
+    "event_name": "学术论文发表",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 45
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:counselor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力撰写心理咨询研究论文",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "W": -3,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_public_lecture",
+    "event_name": "心理健康科普讲座",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:slicensed",
+        "career:counselor:senior",
+        "career:counselor:founder"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:counselor:slicensed",
+        "career:counselor:senior",
+        "career:counselor:founder"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力举办公益心理讲座",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "W": -2
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "E": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_supervision",
+    "event_name": "督导与自我成长",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:"
+      ],
+      "age_range": [
+        25,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:counselor:"
+      ]
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力接受督导与个人体验",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "I": 10,
+        "E": 8,
+        "T": 3,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_organization_found",
+    "event_name": "创办心理咨询中心",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:counselor:senior",
+        "career:counselor:founder"
+      ],
+      "age_range": [
+        32,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 40
+        },
+        "S_val": {
+          "min": 55
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:counselor:senior",
+        "career:counselor:founder"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力筹备心理咨询中心",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "合伙人",
+      "narrator_name": "王老师",
+      "relationship": "合作咨询师",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -20,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 18,
+        "I": 15,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -18,
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  }
+]

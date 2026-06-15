@@ -1,0 +1,43 @@
+/* 通用折叠面板 */
+.collapsible-section {
+  margin-bottom: 6px;
+}
+
+.collapsible-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: #ffffff;
+  transition: background var(--duration-fast), border-color var(--duration-fast);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.collapsible-header:hover {
+  background: rgba(79, 195, 247, 0.06);
+  border-color: #4fc3f7;
+  box-shadow: 0 1px 8px rgba(79,195,247,0.08);
+}
+
+.collapsible-header:active {
+  transform: scale(0.985);
+  background: rgba(79, 195, 247, 0.1);
+  transition: transform var(--dur-press) var(--ease-press);
+}
+
+.collapsible-title {
+  font-weight: 500;
+}
+
+.collapsible-arrow {
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}

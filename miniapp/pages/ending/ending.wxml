@@ -1,0 +1,72 @@
+<view class="ending-page">
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-area">
+    <text class="loading-icon">🌅</text>
+    <text class="loading-text">AI正在为你书写人生总结...</text>
+    <view class="skeleton-row" wx:for="{{4}}" wx:key="*this">
+      <view class="skeleton-bar" style="width: {{80 - index * 10}}%; height: 20rpx; background: #1c2d54; border-radius: 4rpx; margin-bottom: 12rpx;"></view>
+    </view>
+  </view>
+
+  <!-- 内容 -->
+  <block wx:else>
+    <!-- 头部 -->
+    <view class="ending-header">
+      <text class="ending-icon">🌅</text>
+      <text class="ending-title">人生终章</text>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="basic-info card">
+      <text class="character-name">{{characterName}} · 享年 {{finalAgeText}}岁</text>
+
+      <!-- 最终属性 -->
+      <stat-panel
+        name="{{characterName}}"
+        age="{{finalAge}}"
+        sVector="{{finalState}}"
+        tags="{{finalTags}}"
+        showExtra="{{false}}"
+      />
+
+      <view class="info-meta">
+        <text class="meta-item">标签：{{finalTags.length > 0 ? finalTags : '无'}}</text>
+        <text class="meta-item">经历：{{eventCount}} 个事件</text>
+        <text class="meta-item">Seed: {{seed}}</text>
+      </view>
+    </view>
+
+    <!-- 人生总结 -->
+    <view class="summary-card card">
+      <text class="summary-title">📖 人生总结</text>
+      <text class="summary-text">{{lifeSummary}}</text>
+    </view>
+
+    <!-- 别人眼中的你 -->
+    <view class="narrations-section" wx:if="{{narrations.length > 0}}">
+      <text class="section-title">📸 别人眼中的你</text>
+      <narration-bubble
+        wx:for="{{narrations}}"
+        wx:key="narrator_name"
+        narration="{{item}}"
+        showRole="{{true}}"
+      />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="ending-actions">
+      <button class="btn btn-primary" open-type="share" bindtap="onShare">
+        📤 分享我的故事
+      </button>
+      <button class="btn btn-secondary" bindtap="onRestart">
+        🔄 重走人生
+      </button>
+      <button class="btn btn-secondary" bindtap="onViewReplay">
+        📜 查看回忆
+      </button>
+      <button class="btn btn-ghost" bindtap="onGoHome">
+        🏠 返回首页
+      </button>
+    </view>
+  </block>
+</view>

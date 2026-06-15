@@ -1,0 +1,47 @@
+{
+  "career_id": "doctor",
+  "career_name": "医生",
+  "entry_tag": "career:doctor",
+  "levels": [
+    {
+      "tag": "career:doctor:resident",
+      "title": "住院医师",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"S_val": 30, "I": 35},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:doctor:attending",
+      "title": "主治医师",
+      "level_index": 1,
+      "required_tag_age": 10,
+      "stat_requirements": {"S_val": 50, "I": 50, "W": 30},
+      "promotion_event": "evt_doctor_promote_attending"
+    },
+    {
+      "tag": "career:doctor:deputy_chief",
+      "title": "副主任医师",
+      "level_index": 2,
+      "required_tag_age": 12,
+      "stat_requirements": {"S_val": 65, "I": 60, "W": 45},
+      "promotion_event": "evt_doctor_promote_deputy"
+    },
+    {
+      "tag": "career:doctor:chief",
+      "title": "主任医师",
+      "level_index": 3,
+      "required_tag_age": 15,
+      "stat_requirements": {"S_val": 80, "I": 70, "W": 60},
+      "promotion_event": "evt_doctor_promote_chief"
+    },
+    {
+      "tag": "career:doctor:director",
+      "title": "科室主任",
+      "level_index": 4,
+      "required_tag_age": 20,
+      "stat_requirements": {"S_val": 90, "I": 80, "W": 75},
+      "promotion_event": "evt_doctor_promote_director"
+    }
+  ]
+}

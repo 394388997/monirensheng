@@ -1,0 +1,386 @@
+[
+  {
+    "event_id": "evt_accountant_tax_audit",
+    "event_name": "税务稽查应对",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:accountant:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力应对税务稽查",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -12,
+        "S_val": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_annual_report",
+    "event_name": "年度财务报告",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 5,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:accountant:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力编制年度财务报告",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 8,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_cpa_exam",
+    "event_name": "注册会计师考试",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:cashier",
+        "career:accountant:accountant"
+      ],
+      "age_range": [
+        22,
+        40
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:accountant:cashier",
+        "career:accountant:accountant"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力备战CPA考试",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -5,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_system_migration",
+    "event_name": "财务系统升级",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:finance_manager",
+        "career:accountant:cfo"
+      ],
+      "age_range": [
+        30,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 30
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:accountant:finance_manager",
+        "career:accountant:cfo"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力推进财务系统升级",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -10,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "S_val": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_financing",
+    "event_name": "融资方案设计",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:finance_manager",
+        "career:accountant:cfo"
+      ],
+      "age_range": [
+        32,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 45
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:accountant:finance_manager",
+        "career:accountant:cfo"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力设计融资方案",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "投资方",
+      "narrator_name": "赵总",
+      "relationship": "潜在投资人",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 20,
+        "S_val": 15,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "S_val": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_internal_audit",
+    "event_name": "内部审计风暴",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:accountant:"
+      ],
+      "age_range": [
+        24,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:accountant:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力应对内部审计",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -6,
+        "I": -8,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

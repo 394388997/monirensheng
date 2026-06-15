@@ -1,0 +1,1244 @@
+[
+  {
+    "event_id": "evt_lawyer_promote_associate",
+    "event_name": "执业律师考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:lawyer:intern"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过执业律师考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:lawyer:associate"
+      ],
+      "on_success_remove_tags": [
+        "career:lawyer:intern"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_promote_partner",
+    "event_name": "合伙人晋升评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:lawyer:associate"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲击合伙人席位",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "创始合伙人",
+      "narrator_name": "律所创始合伙人",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -10,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 18,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:lawyer:partner"
+      ],
+      "on_success_remove_tags": [
+        "career:lawyer:associate"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_promote_managing",
+    "event_name": "律所主任遴选",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:lawyer:partner"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力角逐律所主任",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "律协",
+      "narrator_name": "律师协会",
+      "relationship": "行业组织",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 20,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:lawyer:managing_partner"
+      ],
+      "on_success_remove_tags": [
+        "career:lawyer:partner"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_promote_associate",
+    "event_name": "投资经理晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:investment_banker:analyst"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力争取投资经理职位",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "W": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:investment_banker:associate"
+      ],
+      "on_success_remove_tags": [
+        "career:investment_banker:analyst"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_banker_promote_md",
+    "event_name": "董事总经理晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:investment_banker:associate"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲击董事总经理",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "投行CEO",
+      "narrator_name": "投行首席执行官",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.42,
+      "effort_bonus_max": 0.28,
+      "success_cap": 0.78,
+      "cost": {
+        "T": -12,
+        "W": -10,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 20,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "W": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:investment_banker:md"
+      ],
+      "on_success_remove_tags": [
+        "career:investment_banker:associate"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_promote_partner",
+    "event_name": "基金合伙人加入",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:investment_banker:md"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        34,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.05
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取基金合伙人席位",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "LP代表",
+      "narrator_name": "主要投资人",
+      "relationship": "出资方",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.38,
+      "effort_bonus_max": 0.27,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -20,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 28,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -20,
+        "I": -15,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:investment_banker:partner"
+      ],
+      "on_success_remove_tags": [
+        "career:investment_banker:md"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_professor_promote_lecturer",
+    "event_name": "讲师资格评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:professor:assistant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过讲师评审",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:professor:lecturer"
+      ],
+      "on_success_remove_tags": [
+        "career:professor:assistant"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_professor_promote_associate",
+    "event_name": "副教授职称评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:professor:lecturer"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力参评副教授职称",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "学术委员会",
+      "narrator_name": "评审委员",
+      "relationship": "学术评审",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 15,
+        "W": 8,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:professor:associate"
+      ],
+      "on_success_remove_tags": [
+        "career:professor:lecturer"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_professor_promote_full",
+    "event_name": "教授职称评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:professor:associate"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        36,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力向教授职称发起最后冲刺",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "校外评审",
+      "narrator_name": "院士评委",
+      "relationship": "学界泰斗",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.38,
+      "effort_bonus_max": 0.28,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -8,
+        "I": -15
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 20,
+        "W": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:professor:full"
+      ],
+      "on_success_remove_tags": [
+        "career:professor:associate"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_architect_promote_architect",
+    "event_name": "注册建筑师考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:architect:junior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过注册建筑师考试",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:architect:architect"
+      ],
+      "on_success_remove_tags": [
+        "career:architect:junior"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_architect_promote_senior",
+    "event_name": "主创建筑师晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:architect:architect"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力竞聘主创建筑师",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -8,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 12,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:architect:senior"
+      ],
+      "on_success_remove_tags": [
+        "career:architect:architect"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_architect_promote_chief",
+    "event_name": "首席建筑师任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:architect:senior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取首席建筑师任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "设计院院长",
+      "narrator_name": "院领导",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 18,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:architect:chief"
+      ],
+      "on_success_remove_tags": [
+        "career:architect:senior"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_promote_captain",
+    "event_name": "机长升级考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:pilot:first_officer"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力通过机长升级考核",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "总飞行师",
+      "narrator_name": "总飞",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -10,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 12,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:pilot:captain"
+      ],
+      "on_success_remove_tags": [
+        "career:pilot:first_officer"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_promote_check",
+    "event_name": "教员机长资格",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:pilot:captain"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        34,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力获取教员机长资格",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 12,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:pilot:check_captain"
+      ],
+      "on_success_remove_tags": [
+        "career:pilot:captain"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_pilot_promote_chief",
+    "event_name": "总飞行师任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:pilot:check_captain"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        40,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.05
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取总飞行师任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "航空公司CEO",
+      "narrator_name": "航司总裁",
+      "relationship": "最高管理层",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 18,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:pilot:chief_pilot"
+      ],
+      "on_success_remove_tags": [
+        "career:pilot:check_captain"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_promote_third",
+    "event_name": "三等秘书晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:diplomat:attache"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过外交官晋升考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:diplomat:third_secretary"
+      ],
+      "on_success_remove_tags": [
+        "career:diplomat:attache"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_promote_counsellor",
+    "event_name": "参赞晋升评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:diplomat:third_secretary"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲击参赞职位",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 10,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:diplomat:counsellor"
+      ],
+      "on_success_remove_tags": [
+        "career:diplomat:third_secretary"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_diplomat_promote_ambassador",
+    "event_name": "大使任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:diplomat:counsellor"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        36,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.04
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力迎接大使任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "国家元首",
+      "narrator_name": "国家主席",
+      "relationship": "任命者",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.38,
+      "effort_bonus_max": 0.27,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -15
+      },
+      "yield_on_success": {
+        "S_val": 28,
+        "W": 15,
+        "I": 20,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -12,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:diplomat:ambassador"
+      ],
+      "on_success_remove_tags": [
+        "career:diplomat:counsellor"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  }
+]

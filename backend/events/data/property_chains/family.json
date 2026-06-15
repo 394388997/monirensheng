@@ -1,0 +1,23 @@
+[
+  {
+    "chain": "family",
+    "states": [
+      {"id":"single","label":"单身","tag":"","next":["dating"],"events":["evt_prop_family_date","evt_prop_family_blind_date"]},
+      {"id":"dating","label":"恋爱中","tag":"in_relationship","next":["married","single"],"events":["evt_prop_family_propose","evt_prop_family_meet_parents","evt_prop_family_date_night"]},
+      {"id":"married","label":"已婚","tag":"married","next":["pregnant","single"],"events":["evt_prop_family_try_baby","evt_prop_family_anniversary","evt_prop_family_quarrel"]},
+      {"id":"pregnant","label":"怀孕中","tag":"pregnant","next":["has_infant"],"events":["evt_prop_family_prenatal","evt_prop_family_baby_shopping","evt_prop_family_birth_prep"]},
+      {"id":"has_infant","label":"有婴儿","tag":"has_infant","next":["has_toddler"],"events":["evt_prop_family_baby_care","evt_prop_family_full_moon"]},
+      {"id":"has_toddler","label":"幼儿期","tag":"has_toddler","next":["has_child_elementary"],"events":["evt_prop_family_kindergarten","evt_prop_family_play_date"]},
+      {"id":"has_child_elementary","label":"小学阶段","tag":"has_child_elementary","next":["has_child_middle"],"events":["evt_prop_family_parent_meeting","evt_prop_family_tutoring"]},
+      {"id":"has_child_middle","label":"初中阶段","tag":"has_child_middle","next":["has_child_high"],"events":["evt_prop_family_teen_talk","evt_prop_family_exam_pressure"]},
+      {"id":"has_child_high","label":"高中阶段","tag":"has_child_high","next":["has_child_college"],"events":["evt_prop_family_gaokao_stress","evt_prop_family_college_choice"]},
+      {"id":"has_child_college","label":"大学阶段","tag":"has_child_college","next":["has_child_working"],"events":["evt_prop_family_tuition","evt_prop_family_empty_nest"]}
+    ],
+    "parents_states": [
+      {"id":"parents_alive","label":"父母健在","next":["parents_aging"],"events":["evt_prop_family_parents_visit","evt_prop_family_parents_call"]},
+      {"id":"parents_aging","label":"父母年迈","next":["parents_ill"],"events":["evt_prop_family_care_parents","evt_prop_family_parents_health"]},
+      {"id":"parents_ill","label":"父母生病","next":["parents_critical"],"events":["evt_prop_family_hospital_visit","evt_prop_family_medical_bill"]},
+      {"id":"parents_critical","label":"父母病重","next":[],"events":["evt_prop_family_last_days","evt_prop_family_inheritance"]}
+    ]
+  }
+]

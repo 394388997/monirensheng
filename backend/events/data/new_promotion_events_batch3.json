@@ -1,0 +1,610 @@
+[
+  {
+    "event_id": "evt_creator_promote_rising",
+    "event_name": "万粉里程碑",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:content_creator:novice"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.2
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力冲刺万粉里程碑",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 8,
+        "I": 10,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:content_creator:rising"
+      ],
+      "on_success_remove_tags": [
+        "career:content_creator:novice"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_creator_promote_established",
+    "event_name": "知名博主认证",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:content_creator:rising"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力争取平台知名认证",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 10,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "T": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:content_creator:established"
+      ],
+      "on_success_remove_tags": [
+        "career:content_creator:rising"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_creator_promote_kol",
+    "event_name": "头部KOL加冕",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:content_creator:established"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力冲击行业头部地位",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "行业媒体",
+      "narrator_name": "数字媒体评论",
+      "relationship": "公众",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -18,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 20,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:content_creator:kol"
+      ],
+      "on_success_remove_tags": [
+        "career:content_creator:established"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_analyst_promote_analyst",
+    "event_name": "数据分析师认证",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:data_analyst:junior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过分析师认证",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.58,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 8,
+        "I": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:data_analyst:analyst"
+      ],
+      "on_success_remove_tags": [
+        "career:data_analyst:junior"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_analyst_promote_senior",
+    "event_name": "高级分析师晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:data_analyst:analyst"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲击高级分析师",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:data_analyst:senior"
+      ],
+      "on_success_remove_tags": [
+        "career:data_analyst:analyst"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_analyst_promote_cdo",
+    "event_name": "首席数据官任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:data_analyst:senior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        32,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取CDO任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "CTO",
+      "narrator_name": "技术合伙人",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 18,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:data_analyst:cdo"
+      ],
+      "on_success_remove_tags": [
+        "career:data_analyst:senior"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_promote_licensed",
+    "event_name": "执业资格认证",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:counselor:intern"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力通过执业资格认证",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -10,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:counselor:licensed"
+      ],
+      "on_success_remove_tags": [
+        "career:counselor:intern"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_promote_senior",
+    "event_name": "资深咨询师评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:counselor:licensed"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力冲击资深咨询师",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -8,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 16,
+        "W": 12,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:counselor:senior"
+      ],
+      "on_success_remove_tags": [
+        "career:counselor:licensed"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_counselor_promote_founder",
+    "event_name": "机构创始人跃升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:counselor:senior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        34,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力创立心理服务机构",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "业界前辈",
+      "narrator_name": "资深心理学家",
+      "relationship": "导师",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -18,
+        "W": -20,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 20,
+        "I": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -18,
+        "I": -15,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:counselor:founder"
+      ],
+      "on_success_remove_tags": [
+        "career:counselor:senior"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  }
+]

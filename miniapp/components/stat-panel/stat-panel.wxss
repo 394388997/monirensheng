@@ -1,0 +1,109 @@
+.stat-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  border: 1rpx solid var(--border-color);
+}
+
+.stat-panel.compact {
+  padding: 16rpx 24rpx;
+}
+
+.header {
+  margin-bottom: 8rpx;
+}
+
+.name-age {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 扩展信息行 */
+.extra-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 4rpx;
+}
+
+.extra-item {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  margin-right: 24rpx;
+  line-height: 1.8;
+}
+
+/* 标签胶囊 */
+.tags {
+  margin-bottom: 12rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2rpx 14rpx;
+  border-radius: 20rpx;
+  font-size: 20rpx;
+  background: rgba(79, 195, 247, 0.15);
+  color: var(--color-blue);
+  margin-right: 8rpx;
+  margin-bottom: 6rpx;
+}
+
+/* 精简模式 */
+.compact-stats {
+  display: flex;
+  gap: 16rpx;
+}
+
+.compact-stat {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+}
+
+/* 五维进度条 */
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stat-label {
+  width: 120rpx;
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.stat-bar-wrap {
+  flex: 1;
+  height: 8rpx;
+  background: var(--border-color);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.stat-bar {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.5s ease;
+  min-width: 2rpx;
+}
+
+.stat-value {
+  width: 80rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.modifier {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}

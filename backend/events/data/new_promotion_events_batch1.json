@@ -1,0 +1,822 @@
+[
+  {
+    "event_id": "evt_chef_promote_cook",
+    "event_name": "厨师资格考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:chef:apprentice"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.2
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力通过厨师资格考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:chef:cook"
+      ],
+      "on_success_remove_tags": [
+        "career:chef:apprentice"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_chef_promote_head",
+    "event_name": "主厨晋升评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:chef:cook"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力向主厨发起冲击",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "行政总厨",
+      "narrator_name": "赵师傅",
+      "relationship": "上级",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:chef:head_chef"
+      ],
+      "on_success_remove_tags": [
+        "career:chef:cook"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_chef_promote_executive",
+    "event_name": "行政总厨任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:chef:head_chef"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取行政总厨职位",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "餐厅老板",
+      "narrator_name": "周总",
+      "relationship": "雇主",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 15,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:chef:executive_chef"
+      ],
+      "on_success_remove_tags": [
+        "career:chef:head_chef"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_construction_promote_skilled",
+    "event_name": "技工资格考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:construction_worker:apprentice"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.22
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力通过技工资格考核",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5,
+        "W": -2
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "W": 6,
+        "I": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:construction_worker:skilled"
+      ],
+      "on_success_remove_tags": [
+        "career:construction_worker:apprentice"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_construction_promote_foreman",
+    "event_name": "工头晋升评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:construction_worker:skilled"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力竞聘工头岗位",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "W": 8,
+        "I": 8,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:construction_worker:foreman"
+      ],
+      "on_success_remove_tags": [
+        "career:construction_worker:skilled"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_construction_promote_pm",
+    "event_name": "项目经理竞聘",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:construction_worker:foreman"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力竞聘项目经理",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "甲方面试官",
+      "narrator_name": "李经理",
+      "relationship": "客户",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -8,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 10,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:construction_worker:pm"
+      ],
+      "on_success_remove_tags": [
+        "career:construction_worker:foreman"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_promote_specialized",
+    "event_name": "专业种植转型",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:farmer:smallholder"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力建设专业化种植基地",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "W": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 10,
+        "S_val": 8,
+        "I": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:farmer:specialized"
+      ],
+      "on_success_remove_tags": [
+        "career:farmer:smallholder"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_promote_cooperative",
+    "event_name": "合作社组建",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:farmer:specialized"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力牵头组建合作社",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "W": 10,
+        "I": 10,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "I": -8,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:farmer:cooperative"
+      ],
+      "on_success_remove_tags": [
+        "career:farmer:specialized"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_promote_entrepreneur",
+    "event_name": "农业企业化转型",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:farmer:cooperative"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力向企业化转型",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "合作伙伴",
+      "narrator_name": "供应链企业",
+      "relationship": "商业伙伴",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -15,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 18,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "W": -15,
+        "I": -10,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:farmer:entrepreneur"
+      ],
+      "on_success_remove_tags": [
+        "career:farmer:cooperative"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_promote_accountant",
+    "event_name": "会计资格晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:accountant:cashier"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力考取会计从业资格",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 5,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.8,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:accountant:accountant"
+      ],
+      "on_success_remove_tags": [
+        "career:accountant:cashier"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career",
+      "milestone"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_promote_manager",
+    "event_name": "财务主管晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:accountant:accountant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力竞聘财务主管",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "W": 10,
+        "I": 10,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:accountant:finance_manager"
+      ],
+      "on_success_remove_tags": [
+        "career:accountant:accountant"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_accountant_promote_cfo",
+    "event_name": "财务总监任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:accountant:finance_manager"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        32,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力争取财务总监任命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "董事会",
+      "narrator_name": "董事会成员",
+      "relationship": "上级",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -10
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "W": 15,
+        "I": 12,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -7
+      },
+      "iq_dependency": 0.8,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:accountant:cfo"
+      ],
+      "on_success_remove_tags": [
+        "career:accountant:finance_manager"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "milestone",
+      "high_stakes"
+    ]
+  }
+]

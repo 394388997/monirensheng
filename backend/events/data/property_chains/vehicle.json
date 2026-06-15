@@ -1,0 +1,10 @@
+[
+  {
+    "chain": "vehicle",
+    "states": [
+      {"id":"no_car","label":"无车","tag":"no_car","next":["has_economy_car"],"cost":{"W":0},"events":["evt_prop_car_save_money","evt_prop_car_license"]},
+      {"id":"has_economy_car","label":"经济型轿车","tag":"has_car","next":["has_luxury_car","no_car"],"cost":{"W":12},"events":["evt_prop_car_upgrade_dream","evt_prop_car_maintain","evt_prop_car_road_trip"]},
+      {"id":"has_luxury_car","label":"豪华轿车","tag":"has_luxury_car","next":[],"cost":{"W":35},"events":["evt_prop_car_show_off","evt_prop_car_premium_maintain"]}
+    ]
+  }
+]

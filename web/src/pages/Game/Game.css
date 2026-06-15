@@ -1,0 +1,215 @@
+.game-page { padding-bottom: 100px; }
+
+/* 折叠面板内联预览行 */
+.dash-compact-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color var(--duration-fast);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.dash-compact-preview:hover { border-color: #4fc3f7; }
+
+/* 意图选择顶层指引 — 紧凑一行 */
+.intent-guidance {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 2px 0 10px;
+  margin-bottom: 0;
+}
+.intent-guidance-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* GameOver 按钮间距 */
+.gameover-actions { margin-top: 16px; }
+.gameover-secondary { margin-top: 8px; }
+
+.game-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.nav-title { font-size: 20px; font-weight: 700; }
+.nav-actions { display: flex; gap: 16px; }
+.nav-btn { font-size: 16px; cursor: pointer; color: #ffffff; padding: 4px 8px; border-radius: 6px; transition: color var(--duration-fast), transform var(--dur-press) var(--ease-press); }
+.nav-btn:hover { color: #ffffff; }
+.nav-btn:active { transform: scale(0.92); }
+
+/* v2: GG2 步骤标签 */
+.game-step-label {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-blue);
+  padding: 6px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* (v7) Dashboard */
+.game-dashboard { margin-bottom: 8px; }
+.game-dash-header { display: flex; justify-content: center; margin-bottom: 2px; }
+.game-dash-name { font-size: 15px; font-weight: 700; color: #ffffff; }
+
+.timer-warning { padding: 10px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; text-align: center; }
+.timer-yellow { background: rgba(255,167,38,0.15); color: #ffa726; }
+.timer-red { background: rgba(239,83,80,0.15); color: #ef5350; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+/* ---- Intent ---- */
+.intent-area {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 6px 0 4px;
+}
+.section-label { font-size: 15px; color: #ffffff; margin-bottom: 12px; display: block; }
+
+.intent-row { display: flex; gap: 10px; margin-bottom: 10px; }
+.intent-row .intent-card { flex: 1; min-width: 0; }
+
+/* (v5) main/side line distinction */
+.main-line .main-intent {
+  text-align: center; padding: 16px 12px 14px; cursor: pointer; min-height: 72px;
+  border-top: 3px solid #4fc3f7;
+  border-radius: 12px;
+  transition: transform var(--duration-fast), box-shadow var(--duration-fast);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.main-line .main-intent:hover { transform: translateY(-1px); box-shadow: 0 2px 12px rgba(79,195,247,0.15); }
+.side-line .side-intent {
+  text-align: center; padding: 12px 8px 10px; cursor: pointer; opacity: 0.55; min-height: 56px;
+  border-radius: 10px;
+  transition: opacity var(--duration-fast), transform var(--duration-fast);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.side-line .side-intent:hover { opacity: 0.8; transform: translateY(-1px); }
+.side-line .side-intent.intent-selected { opacity: 1; background: #1a3a5e; border: 2px solid #4fc3f7; }
+
+.intent-card { text-align: center; padding: 12px 8px; cursor: pointer; }
+.intent-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+.intent-label { font-size: 13px; font-weight: 600; display: block; color: #ffffff; }
+.intent-desc { font-size: 10px; color: #f0f0f0; margin-top: 2px; display: block; }
+.intent-selected { background: #1a3a5e; border: 2px solid #4fc3f7; }
+
+/* 主线/副线标签 */
+.intent-section-label { font-size: 11px; margin-bottom: 5px; font-weight: 500; }
+.main-label { color: #4fc3f7; }
+.side-label { color: var(--text-muted); }
+
+/* v2: V4 不可选意图 */
+.intent-disabled { opacity: 0.4; cursor: not-allowed !important; }
+.intent-disabled:hover { transform: none !important; box-shadow: none !important; }
+
+/* ---- Select ---- */
+.select-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+/* ---- Settlement ---- */
+.settlement-area { margin-top: 12px; }
+.settlement-result { text-align: center; padding: 20px 0; }
+.result-text { font-size: 24px; font-weight: 700; }
+.result-name { font-size: 15px; color: #ffffff; margin-top: 4px; }
+
+.settlement-deltas { padding: 12px; background: var(--bg-card); border-radius: 12px; margin-bottom: 12px; text-align: center; backdrop-filter: blur(var(--glass-blur)); -webkit-backdrop-filter: blur(var(--glass-blur)); }
+.delta-text { font-size: 14px; color: #ffffff; }
+
+.record-card { margin-bottom: 12px; }
+.record-header { display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #2a2a4a; padding-bottom: 8px; margin-bottom: 8px; }
+.border-green { border-bottom-color: #66bb6a; }
+.border-red { border-bottom-color: #ef5350; }
+.record-age, .record-effort { font-size: 13px; color: #ffffff; }
+.record-status { font-size: 13px; font-weight: 600; }
+.record-summary { font-size: 14px; color: #ffffff; }
+
+.micro-card { display: flex; align-items: center; gap: 10px; padding: 14px; margin-bottom: 12px; }
+.micro-icon { font-size: 24px; }
+.micro-title { font-size: 14px; font-weight: 600; color: #ffffff; }
+.micro-delta { font-size: 12px; color: #f0f0f0; }
+
+.continue-area { text-align: center; margin-top: 16px; }
+
+/* v2: ST2 自动倒计时栏 */
+.auto-countdown-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: rgba(42, 42, 74, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* v2: R1 危机说明 */
+.redline-explanation {
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #ffa726;
+  background: rgba(255, 167, 38, 0.08);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(255, 167, 38, 0.15);
+}
+
+/* ---- Redline (v7: black swan invasion) ---- */
+.redline-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: var(--z-modal-mask, 9000);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+.redline-overlay.active { opacity: 1; }
+
+.redline-area { position: relative; z-index: var(--z-modal-card, 9100); }
+.redline-banner { background: rgba(239,83,80,0.2); color: #ef5350; padding: 14px; border-radius: 10px; text-align: center; font-size: 16px; font-weight: 700; margin-bottom: 12px; animation: pulse 1.5s infinite; }
+
+.redline-card-wrapper { margin-bottom: 8px; }
+.redline-glow { animation: redlineGlow 2s ease-in-out infinite; border-radius: 12px; }
+@keyframes redlineGlow {
+  0%,100% { box-shadow: 0 0 8px rgba(239,83,80,0.3); }
+  50% { box-shadow: 0 0 20px rgba(239,83,80,0.6); }
+}
+
+.redline-fate-btn { width: 100%; padding: 16px 24px; font-size: 16px; letter-spacing: 2px; }
+
+/* ---- Game Over ---- */
+.gameover-card { text-align: center; padding: 32px; }
+.gameover-icon { font-size: 56px; display: block; margin-bottom: 12px; }
+.gameover-title { font-size: 24px; font-weight: 700; display: block; margin-bottom: 8px; }
+.gameover-reason { font-size: 14px; color: #ffffff; display: block; margin-bottom: 16px; }
+
+/* v2: O2 一生统计 */
+.gameover-stats {
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+.gameover-stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(42,42,74,0.5);
+}
+.gameover-stat-row:last-child { border-bottom: none; }
+.gameover-stat-value { font-weight: 600; color: #ffffff; }

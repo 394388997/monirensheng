@@ -1,0 +1,326 @@
+[
+  {
+    "event_id": "evt_parents_visit",
+    "event_name": "父母来访",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university",
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力陪伴父母",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_dating",
+    "event_name": "相亲/约会",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "married"
+      ],
+      "age_range": [
+        22,
+        45
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "以{0}的精力投入约会",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 12,
+        "I": 5,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "in_relationship"
+      ],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_marriage",
+    "event_name": "结婚",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "in_relationship"
+      ],
+      "forbidden_tags": [
+        "married"
+      ],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {
+        "E": {
+          "min": 40
+        },
+        "W": {
+          "min": 20
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "以{0}的精力筹备婚礼",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "配偶",
+      "narrator_name": "李娟",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -8,
+        "W": -15
+      },
+      "yield_on_success": {
+        "E": 15,
+        "I": 8,
+        "S_val": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "E": -10,
+        "I": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "married"
+      ],
+      "on_success_remove_tags": [
+        "in_relationship"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": [
+        "in_relationship"
+      ]
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_child_birth",
+    "event_name": "迎接新生儿",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [
+        "married"
+      ],
+      "forbidden_tags": [
+        "has_child"
+      ],
+      "age_range": [
+        25,
+        48
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 25
+        },
+        "E": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.8,
+    "choice_summary_template": "以{0}的精力迎接新生命",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "父母",
+      "narrator_name": "父亲",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -25,
+        "W": -10,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 20,
+        "I": 10,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_child"
+      ],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_family_dinner",
+    "event_name": "家庭聚餐",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 2,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力准备家庭聚餐",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -2,
+        "W": -2
+      },
+      "yield_on_success": {
+        "E": 5,
+        "T": 2,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  }
+]

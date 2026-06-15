@@ -1,0 +1,64 @@
+.narration-bubble {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  border-left: 4rpx solid var(--color-gold);
+}
+
+/* 角色信息 */
+.narrator-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 8rpx;
+}
+
+.narrator-icon {
+  font-size: 28rpx;
+}
+
+.narrator-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.narrator-relation {
+  font-size: 22rpx;
+  color: var(--color-gold);
+  margin-left: auto;
+}
+
+/* 旁白文本 */
+.narration-text-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+.narration-quote {
+  font-size: 36rpx;
+  color: var(--color-gold);
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.narration-text {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding: 0 4rpx;
+  flex: 1;
+}
+
+/* 生成标记 */
+.narration-meta {
+  margin-top: 8rpx;
+  text-align: right;
+}
+
+.generated-by {
+  font-size: 20rpx;
+  color: var(--text-muted);
+}

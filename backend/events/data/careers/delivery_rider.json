@@ -1,0 +1,15 @@
+{
+  "career_id": "delivery_rider",
+  "career_name": "外卖骑手",
+  "entry_tag": "career:delivery_rider",
+  "levels": [
+    {
+      "tag": "career:delivery_rider:regular",
+      "title": "普通骑手",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"W": 5, "T": 30},
+      "promotion_event": ""
+    }
+  ]
+}

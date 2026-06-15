@@ -1,0 +1,33 @@
+# Claude Code Runtime — 自动生成的 session 记录（可选择性忽略以减小仓库体积）
+.claude/runtime/sessions/
+.claude/runtime/patches/
+
+# 指标数据 — 本地开发指标，不纳入版本控制
+.claude/metrics/skill_stats.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build outputs
+web/dist/
+dist/
+build/
+
+# Test cache
+.pytest_cache/
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+
+# Database (local dev)
+saves.db
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

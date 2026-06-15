@@ -1,0 +1,60 @@
+{
+  "event_id": "evt_gaokao_apply",
+  "event_name": "填志愿",
+  "pool": "gaokao",
+  "trigger": {
+    "required_tags": [
+      "gaokao_exam_done"
+    ],
+    "forbidden_tags": [],
+    "tag_prefix_match": [],
+    "age_range": [
+      17,
+      20
+    ],
+    "stat_conditions": {},
+    "priority": 998,
+    "cooldown_steps": 0,
+    "life_stages": [
+      "gaokao_prep"
+    ],
+    "appearance_mode": "always",
+    "appearance_probability": 1.0
+  },
+  "intent_affinity": [],
+  "time_cost_years": 0.1,
+  "choice_summary_template": "选择{0}作为人生下一站",
+  "narration_trigger": false,
+  "mechanics": {
+    "base_success_rate": 1.0,
+    "effort_bonus_max": 0.0,
+    "success_cap": 1.0,
+    "cost": {},
+    "yield_on_success": {},
+    "yield_on_fail": {},
+    "time_config": {
+      "default_years": 0.1,
+      "min_years": 0.05,
+      "max_years": 0.2,
+      "time_bonus_rate": 0.0,
+      "rush_penalty_rate": 0.0
+    },
+    "iq_dependency": 0.9,
+    "career_score": 10
+  },
+  "outcomes": {
+    "on_success_add_tags": [
+      "career:student:0"
+    ],
+    "on_success_remove_tags": [],
+    "on_fail_add_tags": [],
+    "on_fail_remove_tags": [],
+    "on_success_set_life_stage": "university",
+    "on_fail_set_life_stage": "university"
+  },
+  "risk_level": "low",
+  "event_tags": [
+    "education",
+    "milestone"
+  ]
+}

@@ -1,0 +1,33 @@
+/* 宇宙背景容器 — 固定全屏，不拦截事件 */
+.cosmic-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 径向渐变遮罩 — 中央透亮 / 边缘渐暗，视觉分层
+   让 UI 内容浮在背景之上，不抢眼 */
+.cosmic-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(2, 2, 16, 0.10) 0%,
+    rgba(2, 2, 16, 0.40) 70%,
+    rgba(2, 2, 16, 0.60) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Three.js canvas — 完全穿透点击 */
+.cosmic-canvas {
+  display: block;
+  pointer-events: none;
+}

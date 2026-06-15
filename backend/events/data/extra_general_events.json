@@ -1,0 +1,1143 @@
+[
+  {
+    "event_id": "evt_side_hustle_opportunity",
+    "event_name": "副业机会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力开拓副业收入来源",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "W": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 12,
+        "I": 8,
+        "S_val": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_career_crossroads",
+    "event_name": "职业十字路口",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        45
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力思考职业方向",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "老友",
+      "narrator_name": "多年好友",
+      "relationship": "朋友",
+      "tone": "nostalgic"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "I": 15,
+        "S_val": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [
+        "identity_crisis"
+      ]
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_family_vacation",
+    "event_name": "家庭旅行计划",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        65
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力策划家庭旅行",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -8,
+        "W": -10
+      },
+      "yield_on_success": {
+        "E": 12,
+        "I": 5,
+        "T": 5,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "E": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_neighbor_conflict",
+    "event_name": "邻里矛盾调处",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力处理邻里关系",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 5,
+        "E": 8,
+        "I": 5,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "E": -5,
+        "S_val": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_pet_adoption",
+    "event_name": "领养宠物",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 15
+        }
+      },
+      "priority": 4,
+      "cooldown_steps": 20,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.05
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力领养照顾小动物",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -3,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "T": 3,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "has_pet"
+      ],
+      "on_success_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_learn_language",
+    "event_name": "学习一门外语",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力系统学习外语",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 15,
+        "S_val": 8,
+        "W": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.6,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_art_creation",
+    "event_name": "艺术创作体验",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 4,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力进行艺术创作",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -6,
+        "W": -3,
+        "I": -2
+      },
+      "yield_on_success": {
+        "I": 10,
+        "E": 8,
+        "T": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_hiking_adventure",
+    "event_name": "徒步远足探险",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        60
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 20
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力完成一次远足挑战",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -6,
+        "W": -3
+      },
+      "yield_on_success": {
+        "I": 8,
+        "E": 5,
+        "T": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_class_reunion",
+    "event_name": "同学聚会",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力参加同学聚会",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -4,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "S_val": 5,
+        "I": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "E": -3,
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_career_mentor",
+    "event_name": "职场贵人相助",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力珍惜贵人的指点",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "职场导师",
+      "narrator_name": "孙总",
+      "relationship": "导师",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 8,
+        "I": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_social_media_detox",
+    "event_name": "数字排毒",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {
+        "T": {
+          "max": 60
+        }
+      },
+      "priority": 4,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力远离屏幕回归生活",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "I": 8,
+        "T": 8,
+        "E": 5,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "T": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.6,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_community_activity",
+    "event_name": "社区集体活动",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力参与社区建设",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -4,
+        "W": -2
+      },
+      "yield_on_success": {
+        "S_val": 5,
+        "E": 5,
+        "I": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_unexpected_bill",
+    "event_name": "意外大额开支",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        70
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 10
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力应对意外开支",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "W": -12,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "I": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_learn_music",
+    "event_name": "学习一种乐器",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        65
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 5
+        }
+      },
+      "priority": 4,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力学习演奏乐器",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 12,
+        "E": 8,
+        "S_val": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.6,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_weekend_market",
+    "event_name": "周末集市摆摊",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 10
+        }
+      },
+      "priority": 4,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力体验集市摆摊",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -6,
+        "W": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 8,
+        "I": 8,
+        "E": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_health_checkup",
+    "event_name": "全面体检",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        70
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 5
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力进行全身健康检查",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -2,
+        "W": -3
+      },
+      "yield_on_success": {
+        "T": 5,
+        "I": 5,
+        "E": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.6,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_elder_care_decision",
+    "event_name": "养老方式抉择",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        38,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "mid_career",
+        "late_career"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力为父母安排养老方案",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "父母",
+      "narrator_name": "父亲",
+      "relationship": "父母",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -12,
+        "I": -5
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 8,
+        "S_val": 5,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -8,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "family"
+    ]
+  },
+  {
+    "event_id": "evt_garden_project",
+    "event_name": "开辟小菜园",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        25,
+        70
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 15
+        }
+      },
+      "priority": 3,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力开辟家庭菜园",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.12,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -6,
+        "W": -3
+      },
+      "yield_on_success": {
+        "I": 8,
+        "E": 8,
+        "T": 5,
+        "W": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "W": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_nostalgia_memory",
+    "event_name": "翻阅旧相册",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 2,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "花时间翻阅旧照片回忆往昔",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "内心",
+      "narrator_name": "自己",
+      "relationship": "自我",
+      "tone": "nostalgic"
+    },
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "I": 5,
+        "E": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_retirement_planning",
+    "event_name": "退休规划",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        40,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "mid_career",
+        "late_career"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力规划退休生活",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 10,
+        "W": 5,
+        "T": 5,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.6,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  }
+]

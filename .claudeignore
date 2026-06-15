@@ -1,0 +1,50 @@
+# === 依赖目录（最大浪费源：~200MB，1376+ 条目）===
+web/node_modules/
+miniapp/node_modules/
+
+# === Python 字节码 ===
+__pycache__/
+*.pyc
+*.pyo
+
+# === 构建产物 ===
+web/dist/
+dist/
+build/
+
+# === 测试缓存 ===
+.pytest_cache/
+*.egg-info/
+
+# === 数据库文件（二进制，频繁变化）===
+saves.db
+*.db
+*.sqlite
+*.sqlite3
+
+# === 图片与资源文件 ===
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.bmp
+*.webp
+
+# === 编辑器/IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# === OS 元数据 ===
+.DS_Store
+Thumbs.db
+
+# === Claude 运行时（非源码）===
+.claude/runtime/
+.claude/metrics/
+
+# === 包锁定文件（体积大，极少需要查看）===
+web/package-lock.json
+miniapp/package-lock.json

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>命运引擎 · 管理后台 (v4)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#1a1a2e;color:#e0e0e0;min-height:100vh}
+header{background:#16213e;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.2rem;color:#e94560}
+.status{font-size:0.8rem;padding:4px 12px;border-radius:12px}
+.status-ok{background:#53d397;color:#0f3460}
+.status-err{background:#e94560;color:#fff}
+main{display:grid;grid-template-columns:260px 1fr;gap:20px;padding:20px;max-width:1500px;margin:0 auto}
+.sidebar{background:#16213e;border-radius:8px;padding:16px}
+.sidebar a{display:block;color:#a0a0c0;text-decoration:none;padding:10px 14px;border-radius:6px;margin-bottom:4px;cursor:pointer;font-size:0.95rem}
+.sidebar a:hover,.sidebar a.active{background:#e94560;color:#fff}
+.content{background:#16213e;border-radius:8px;padding:24px}
+.panel{display:none}.panel.active{display:block}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #2a2a4a;font-size:0.9rem}
+th{color:#e94560;font-weight:600}
+.btn{padding:8px 16px;border:none;border-radius:6px;cursor:pointer;font-size:0.85rem;color:#fff}
+.btn-primary{background:#e94560}.btn-secondary{background:#0f3460}.btn-sm{padding:4px 10px;font-size:0.75rem}
+.loading{text-align:center;padding:40px;color:#666}
+h2{font-size:1.1rem;margin-bottom:16px;color:#e94560}
+h3{font-size:0.95rem;color:#4fc3f7;margin:16px 0 8px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat-card{background:#1a1a2e;padding:14px;border-radius:8px;text-align:center}
+.stat-card .value{font-size:1.6rem;font-weight:bold;color:#53d397}
+.stat-card .value.warn{color:#ffa726}.stat-card .value.danger{color:#e94560}
+.stat-card .label{font-size:0.75rem;color:#a0a0c0;margin-top:4px}
+.bar-wrap{display:flex;align-items:center;gap:8px;margin:4px 0}
+.bar{height:8px;border-radius:4px;transition:width .3s}
+.bar-label{font-size:0.8rem;min-width:30px;text-align:right}
+.iq-badge{display:inline-block;background:#7e57c2;color:#fff;padding:3px 10px;border-radius:12px;font-size:0.8rem;margin-left:4px}
+.crit-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.75rem;font-weight:bold}
+.crit-none{background:#333;color:#888}
+.crit-minor{background:#4a3a00;color:#ffd54f}
+.crit-major{background:#3a2000;color:#ffa726}
+.crit-perfect{background:#3a0010;color:#e94560}
+.event-list{max-height:500px;overflow-y:auto}
+.event-item{background:#1a1a2e;padding:10px 14px;border-radius:6px;margin-bottom:6px;font-size:0.85rem;border-left:3px solid #2a2a4a}
+.event-item.career{border-left-color:#4fc3f7}.event-item.family{border-left-color:#ef5350}
+.event-item.leisure{border-left-color:#66bb6a}.event-item.crisis{border-left-color:#e94560}
+.event-item .evt-name{font-weight:600}
+.event-item .evt-meta{color:#a0a0c0;font-size:0.75rem;margin-top:2px}
+.iq-dep-bar{display:inline-block;height:4px;width:60px;border-radius:2px;background:#2a2a4a;vertical-align:middle;margin:0 4px}
+.iq-dep-fill{height:100%;border-radius:2px}
+.iq-dep-high{background:#ffd54f}.iq-dep-mid{background:#4fc3f7}.iq-dep-low{background:#888}
+.flex-row{display:flex;gap:20px;flex-wrap:wrap}
+.flex-col{flex:1;min-width:280px}
+canvas{background:#1a1a2e;border-radius:8px;margin:12px 0}
+input,select{padding:8px 12px;border:1px solid #2a2a4a;border-radius:6px;background:#1a1a2e;color:#e0e0e0;font-size:0.9rem}
+.slider-group{margin:8px 0}
+.slider-group label{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:2px}
+.slider-group label span{color:#a0a0c0}
+.slider-group input[type=range]{width:100%;margin:4px 0}
+.slider-group .stage-text{font-size:0.7rem;color:#a0a0c0}
+.preset-chips{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.chip{padding:4px 12px;border-radius:12px;background:#0f3460;color:#a0a0c0;font-size:0.8rem;cursor:pointer;border:none}
+.chip:hover,.chip.active{background:#e94560;color:#fff}
+pre{background:#1a1a2e;padding:16px;border-radius:8px;overflow:auto;max-height:500px;font-size:0.75rem;white-space:pre-wrap}
+.filter-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.filter-chip{padding:4px 10px;border-radius:12px;background:#0f3460;color:#a0a0c0;font-size:0.75rem;cursor:pointer;border:none}
+.filter-chip:hover,.filter-chip.active{background:#e94560;color:#fff}
+.settlement-panel{background:#1a1a2e;padding:16px;border-radius:8px;margin:8px 0}
+.crit-celebration{padding:12px 20px;border-radius:8px;text-align:center;font-size:1.2rem;font-weight:bold;margin:8px 0}
+.crit-minor-celeb{background:rgba(255,213,79,.15);color:#ffd54f;animation:pulse .5s}
+.crit-major-celeb{background:rgba(255,167,38,.2);color:#ffa726;animation:pulse .3s}
+.crit-perfect-celeb{background:rgba(233,69,96,.25);color:#e94560;animation:shake .3s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 命运引擎 · 管理后台 (v4)</h1>
+  <span class="status" id="apiStatus">检测中...</span>
+</header>
+<main>
+  <nav class="sidebar">
+    <a class="active" data-panel="dashboard">📊 总览</a>
+    <a data-panel="newGame">🆕 创建新游戏</a>
+    <a data-panel="saves">💾 存档管理</a>
+    <a data-panel="events">📋 事件列表</a>
+    <a data-panel="state">🔍 状态详情</a>
+    <a data-panel="lifecycle">🔄 完整流程</a>
+    <a data-panel="api">🧪 API测试</a>
+  </nav>
+
+  <div class="content">
+    <!-- 总览 -->
+    <div class="panel active" id="dashboard">
+      <h2>服务状态</h2>
+      <div id="healthInfo" class="loading">加载中...</div>
+      <div class="stat-grid" id="statsGrid"></div>
+    </div>
+
+    <!-- (v4) 创建新游戏 -->
+    <div class="panel" id="newGame">
+      <h2>🆕 创建新游戏</h2>
+      <div class="flex-row">
+        <div class="flex-col">
+          <label>角色名 <input id="ngName" placeholder="输入或随机" maxlength="8" style="width:120px"> <button class="btn btn-sm btn-secondary" onclick="randomNgName()">🎲</button></label>
+          <h3>6维初始属性</h3>
+          <div id="ngSliders"></div>
+          <div class="preset-chips" id="ngPresets"></div>
+          <button class="btn btn-secondary" onclick="randomSliders()" style="margin-right:8px">🎲 随机</button>
+          <button class="btn btn-primary" onclick="createGame()">开始人生</button>
+          <div id="ngResult" style="margin-top:12px"></div>
+        </div>
+        <div class="flex-col">
+          <h3>📊 属性雷达图</h3>
+          <canvas id="ngRadar" width="240" height="240"></canvas>
+          <div id="ngInsight" style="color:#ffa726;font-size:0.85rem"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 存档管理 -->
+    <div class="panel" id="saves">
+      <h2>💾 存档列表</h2>
+      <button class="btn btn-primary" onclick="loadSaves()" style="margin-bottom:12px">刷新</button>
+      <div id="savesTable"></div>
+    </div>
+
+    <!-- (v4) 事件列表 -->
+    <div class="panel" id="events">
+      <h2>📋 事件注册表</h2>
+      <div id="eventSummary" style="margin-bottom:8px"></div>
+      <div class="filter-row" id="eventFilters"></div>
+      <div class="event-list" id="eventList"></div>
+    </div>
+
+    <!-- (v4) 状态详情 -->
+    <div class="panel" id="state">
+      <h2>🔍 状态详情</h2>
+      <div class="flex-row" style="margin-bottom:12px">
+        <input id="stateGameId" placeholder="输入 game_id" style="width:200px">
+        <button class="btn btn-primary" onclick="loadState()">查询</button>
+        <button class="btn btn-secondary" onclick="listThenPick()">从存档选</button>
+      </div>
+      <div class="flex-row">
+        <div class="flex-col">
+          <h3>6维属性</h3>
+          <canvas id="stateRadar" width="220" height="220"></canvas>
+          <div id="stateBars"></div>
+        </div>
+        <div class="flex-col">
+          <h3>基本信息 + 暴击统计</h3>
+          <div id="stateInfo"></div>
+          <div id="stateTags"></div>
+          <h3>事件记录</h3>
+          <div id="stateEvents"></div>
+        </div>
+      </div>
+      <h3>原始JSON</h3>
+      <pre id="stateResult"></pre>
+    </div>
+
+    <!-- (v4) 完整流程模拟 -->
+    <div class="panel" id="lifecycle">
+      <h2>🔄 完整流程模拟</h2>
+      <div class="flex-row">
+        <div class="flex-col">
+          <label>角色名 <input id="lcName" value="测试员" maxlength="8" style="width:120px"></label>
+          <label>IQ <input id="lcIQ" type="number" value="70" min="0" max="100" style="width:80px"></label>
+          <label>最大步数 <input id="lcMaxSteps" type="number" value="30" min="5" max="200" style="width:80px"></label>
+        </div>
+        <div class="flex-col">
+          <button class="btn btn-primary" onclick="runLifecycle()">▶ 运行模拟</button>
+          <button class="btn btn-secondary" onclick="runLifecycleCompare()">▶ IQ对比测试</button>
+        </div>
+      </div>
+      <div id="lcOutput" style="margin-top:12px"></div>
+    </div>
+
+    <!-- API测试 -->
+    <div class="panel" id="api">
+      <h2>🧪 API 快速测试</h2>
+      <button class="btn btn-primary" onclick="testHealth()">/health</button>
+      <button class="btn btn-secondary" onclick="testNewGame()">/game/new</button>
+      <button class="btn btn-secondary" onclick="testSaves()">/game/saves</button>
+      <button class="btn btn-secondary" onclick="testAdminEvents()">/admin/events</button>
+      <button class="btn btn-secondary" onclick="testAdminStats()">/admin/stats</button>
+      <pre id="apiResult" style="margin-top:12px"></pre>
+    </div>
+  </div>
+</main>
+
+<script>
+const API='http://localhost:8000'
+
+// ==================== STATE ====================
+let currentEvents=[]    // event defs from backend
+let currentState=null   // last loaded GameState
+let currentSaveList=[]
+
+// ==================== INIT ====================
+async function init(){
+  try{const r=await fetch(`${API}/health`);const s=document.getElementById('apiStatus');s.textContent='✅ 已连接';s.className='status status-ok'}
+  catch(e){const s=document.getElementById('apiStatus');s.textContent='❌ 未连接';s.className='status status-err'}
+  loadDashboard();loadEvents();buildSliders()
+}
+
+async function loadDashboard(){
+  try{
+    const r=await fetch(`${API}/health`),h=await r.json()
+    document.getElementById('healthInfo').innerHTML=`<strong>${h.name||'命运引擎'}</strong> v${h.version||'?'} · ${h.status||'running'}`
+    // load stats
+    let stats={event_count:0,save_count:0}
+    try{const sr=await fetch(`${API}/admin/stats`);stats=await sr.json()}catch(e){}
+    const g=document.getElementById('statsGrid')
+    g.innerHTML=`
+      <div class="stat-card"><div class="value">${stats.save_count||0}</div><div class="label">总存档数</div></div>
+      <div class="stat-card"><div class="value">${stats.event_count||0}</div><div class="label">已加载事件</div></div>
+      <div class="stat-card"><div class="value">${stats.career_count||0}</div><div class="label">职业路径</div></div>
+      <div class="stat-card"><div class="value">${Object.keys(stats.pool_distribution||{}).length}</div><div class="label">事件池数</div></div>
+    `
+  }catch(e){document.getElementById('healthInfo').innerHTML='无法连接API'}
+}
+
+// ==================== SAVES ====================
+async function loadSavesData(){
+  try{const r=await fetch(`${API}/game/saves`),d=await r.json();currentSaveList=d.saves||[]}catch(e){currentSaveList=[]}
+}
+
+async function loadSaves(){
+  await loadSavesData()
+  const tb=document.getElementById('savesTable')
+  if(!currentSaveList.length){tb.innerHTML='<p style="color:#888">暂无存档</p>';return}
+  const rows=currentSaveList.map(s=>{
+    const fin=s.is_finished?'已结束':'进行中'
+    const finCl=s.is_finished?'danger':''
+    return `<tr>
+      <td><strong>${s.character_name||'?'}</strong></td>
+      <td>${new Date(s.updated_at||s.created_at||'').toLocaleDateString()}</td>
+      <td>${s.seed}</td>
+      <td class="value ${finCl}" style="font-size:0.85rem">${fin}</td>
+      <td><button class="btn btn-sm btn-secondary" onclick="loadStateById('${s.game_id}')">查看</button></td>
+    </tr>`
+  }).join('')
+  tb.innerHTML=`<table><thead><tr><th>角色名</th><th>更新时间</th><th>Seed</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`
+}
+
+// ==================== (v4) NEW GAME ====================
+const DIMS=['W','S_val','T','E','I','IQ']
+const DIM_LABELS={W:'💰 财富',S_val:'🌐 社会',T:'⏰ 时间',E:'💕 情感',I:'🧠 认同',IQ:'📚 智商'}
+const PRESETS={
+  wealthy:{W:65,S_val:60,T:55,E:50,I:55,IQ:55},
+  middle:{W:50,S_val:50,T:50,E:55,I:50,IQ:50},
+  working:{W:35,S_val:40,T:45,E:55,I:50,IQ:45},
+  rural:{W:25,S_val:30,T:50,E:60,I:50,IQ:40},
+  hard:{W:15,S_val:20,T:40,E:55,I:55,IQ:45},
+}
+const STAGE_NAMES={
+  W:['赤贫','拮据','温饱','小康','富足'],
+  S_val:['边缘','默默无闻','体面','受尊敬','举足轻重'],
+  T:['疲于奔命','身不由己','朝九晚五','张弛有度','时间自由'],
+  E:['孤家寡人','形单影只','普通交际','温馨和睦','情深义重'],
+  I:['迷失自我','茫然若失','平淡度日','自知之明','了然于心'],
+  IQ:['迟钝','平庸','聪慧','睿智','天才'],
+}
+
+function stageIdx(v){return v<=20?0:v<=40?1:v<=60?2:v<=80?3:4}
+
+function randomNgName(){document.getElementById('ngName').value='玩家'+Math.floor(Math.random()*9000+1000)}
+function buildSliders(preset){
+  const h=document.getElementById('ngSliders')
+  const pp=document.getElementById('ngPresets')
+  h.innerHTML=DIMS.map(d=>{
+    const v=preset?preset[d]:50
+    const si=stageIdx(v)
+    return `<div class="slider-group">
+      <label>${DIM_LABELS[d]} <span id="ngVal_${d}">${v}</span></label>
+      <input type="range" min="0" max="100" value="${v}" oninput="sliderChanged('${d}',this.value)">
+      <div class="stage-text" id="ngStage_${d}">${STAGE_NAMES[d][si]}</div>
+    </div>`
+  }).join('')
+  pp.innerHTML=Object.keys(PRESETS).map(k=>`<button class="chip" onclick="applyPreset('${k}')">${k}</button>`).join('')
+  drawRadarCanvas('ngRadar',preset||{W:50,S_val:50,T:50,E:50,I:50,IQ:50})
+  updateInsight()
+}
+
+function sliderChanged(dim,val){
+  const v=parseInt(val),si=stageIdx(v)
+  document.getElementById('ngVal_'+dim).textContent=v
+  document.getElementById('ngStage_'+dim).textContent=STAGE_NAMES[dim][si]
+  const sv={};DIMS.forEach(d=>sv[d]=parseInt(document.querySelector(`#ngSliders input[oninput*="${d}"]`)?.value||50))
+  drawRadarCanvas('ngRadar',sv);updateInsight()
+}
+
+function applyPreset(k){buildSliders(PRESETS[k]);document.querySelectorAll('#ngPresets .chip').forEach(c=>c.classList.remove('active'));event.target.classList.add('active')}
+
+function randomSliders(){
+  const sv={};DIMS.forEach(d=>sv[d]=10+Math.floor(Math.random()*81))
+  buildSliders(sv)
+}
+
+function updateInsight(){
+  const sv={};DIMS.forEach(d=>sv[d]=parseInt(document.querySelector(`#ngSliders input[oninput*="${d}"]`)?.value||50))
+  let text='均衡型'
+  if(sv.IQ>70&&sv.W<30)text='高智商低起点型：凭才智白手起家'
+  else if(sv.IQ>70&&sv.W>60)text='天之骄子型：高智商+好出身'
+  else if(sv.T>70&&sv.E>70)text='生活平衡型：时间自由+情感充裕'
+  else if(sv.W<20)text='极限挑战型：赤贫开局'
+  document.getElementById('ngInsight').textContent='当前分配：'+text
+}
+
+async function createGame(){
+  const name=document.getElementById('ngName').value.trim()
+  if(!name||name.length<2){alert('角色名2-8字');return}
+  const sv={};DIMS.forEach(d=>sv[d]=parseInt(document.querySelector(`#ngSliders input[oninput*="${d}"]`)?.value||50))
+  try{
+    const r=await fetch(`${API}/game/new`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character_name:name,background:'middle',s_vector:sv})})
+    const d=await r.json()
+    document.getElementById('ngResult').innerHTML=`<div class="stat-card"><div class="value" style="font-size:1rem">✅ 创建成功!</div><div class="label">game_id: <strong>${d.game_id}</strong></div></div><button class="btn btn-sm btn-primary" onclick="loadStateById('${d.game_id}');switchPanel('state')">查看状态</button>`
+  }catch(e){alert('创建失败: '+e.message)}
+}
+
+// ==================== (v4) RADAR CHART ====================
+function drawRadarCanvas(canvasId,sv){
+  const c=document.getElementById(canvasId);if(!c)return
+  const ctx=c.getContext('2d'),cx=120,cy=120,r=90,n=DIMS.length
+  ctx.clearRect(0,0,240,240)
+  // grid
+  for(let i=1;i<=5;i++){ctx.beginPath();for(let j=0;j<n;j++){const a=Math.PI*2*j/n-Math.PI/2,x=cx+r*i/5*Math.cos(a),y=cy+r*i/5*Math.sin(a);j===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.closePath();ctx.strokeStyle='#2a2a4a';ctx.stroke()}
+  // axes
+  for(let j=0;j<n;j++){const a=Math.PI*2*j/n-Math.PI/2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));ctx.strokeStyle='#2a2a4a';ctx.stroke()}
+  // data
+  ctx.beginPath()
+  for(let j=0;j<n;j++){const d=DIMS[j],v=(sv[d]||50)/100*rr=v*r,a=Math.PI*2*j/n-Math.PI/2,x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);j===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+  ctx.closePath();ctx.fillStyle='rgba(233,69,96,0.25)';ctx.fill();ctx.strokeStyle='#e94560';ctx.lineWidth=2;ctx.stroke()
+  // dots + labels
+  for(let j=0;j<n;j++){const d=DIMS[j],v=(sv[d]||50)/100,rr=v*r,a=Math.PI*2*j/n-Math.PI/2,x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle='#e94560';ctx.fill();const lx=cx+(r+14)*Math.cos(a),ly=cy+(r+14)*Math.sin(a);ctx.fillStyle='#e0e0e0';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText(DIM_LABELS[d].replace(/[^一-龥]/g,''),lx,ly)}
+}
+
+// ==================== (v4) EVENTS ====================
+let allEvents=[]
+let eventFilterPool='all'
+
+async function loadEvents(){
+  try{
+    const r=await fetch(`${API}/admin/events`),d=await r.json()
+    allEvents=d.events||[]
+    currentEvents=allEvents
+    document.getElementById('eventSummary').innerHTML=`<strong>${allEvents.length}</strong> 个事件已加载`
+    renderEventFilters()
+    renderEvents()
+  }catch(e){
+    document.getElementById('eventSummary').innerHTML='无法加载事件列表（启动后端后可用）'
+  }
+}
+
+function renderEventFilters(){
+  const pools=[...new Set(allEvents.map(e=>e.pool||'other'))].sort()
+  document.getElementById('eventFilters').innerHTML='<button class="filter-chip active" onclick="filterEvents(\'all\')">全部</button>'+pools.map(p=>`<button class="filter-chip" onclick="filterEvents('${p}')">${p}</button>`).join('')
+}
+
+function filterEvents(pool){
+  eventFilterPool=pool
+  document.querySelectorAll('#eventFilters .filter-chip').forEach(c=>c.classList.remove('active'))
+  event.target.classList.add('active')
+  renderEvents()
+}
+
+function renderEvents(){
+  const list=eventFilterPool==='all'?allEvents:allEvents.filter(e=>e.pool===eventFilterPool)
+  const poolCls={career_high_pressure:'career',investment:'career',promotion:'career',family_interaction:'family',friends:'family',leisure:'leisure',self_improvement:'leisure',crisis:'crisis',black_swan:'crisis'}
+  document.getElementById('eventList').innerHTML=list.map(e=>{
+    const dep=e.iq_dependency||0,depCl=dep>=0.7?'iq-dep-high':dep>=0.3?'iq-dep-mid':'iq-dep-low'
+    const depLabel=dep>=0.7?'🔑高智':dep>=0.3?'📘中智':'📖低智'
+    const cls=poolCls[e.pool]||''
+    return `<div class="event-item ${cls}">
+      <div class="evt-name">${e.event_name} <span style="font-size:0.7rem;color:#888">${e.event_id}</span></div>
+      <div class="evt-meta">
+        ${e.risk_level==='high'?'🔴':e.risk_level==='medium'?'🟡':'🟢'} ${e.pool} · 基础成功率${((e.base_success_rate||0)*100).toFixed(0)}% · ${e.time_years||0}年
+        &nbsp;${depLabel} <span class="iq-dep-bar"><span class="iq-dep-fill ${depCl}" style="width:${dep*100}%"></span></span>
+      </div>
+    </div>`
+  }).join('')||'<p style="color:#888">无事件</p>'
+}
+
+// ==================== (v4) STATE ====================
+async function loadStateById(id){document.getElementById('stateGameId').value=id;switchPanel('state');await loadState()}
+
+async function listThenPick(){
+  await loadSavesData()
+  if(!currentSaveList.length){alert('无存档');return}
+  const ids=currentSaveList.map(s=>s.game_id+' ('+s.character_name+')').join('\n')
+  const pick=prompt('选择存档:\n'+ids,currentSaveList[0]?.game_id)
+  if(pick)loadStateById(pick.trim().split(' ')[0])
+}
+
+async function loadState(){
+  const id=document.getElementById('stateGameId').value.trim()
+  if(!id){alert('请输入game_id');return}
+  try{
+    const r=await fetch(`${API}/game/state/${id}`),d=await r.json()
+    currentState=d.state
+    const s=d.state,sv=s.s_vector
+    // Radar
+    drawRadarCanvas('stateRadar',sv)
+    // Bars
+    document.getElementById('stateBars').innerHTML=DIMS.map(d=>{
+      const v=sv[d]||0,color=v<25?'#e94560':v<60?'#ffa726':'#53d397'
+      return `<div class="bar-wrap"><span class="bar-label">${DIM_LABELS[d]}</span><div style="flex:1;background:#2a2a4a;border-radius:4px;height:8px"><div class="bar" style="width:${v}%;background:${color}"></div></div><span style="font-size:0.8rem;min-width:28px">${v}</span></div>`
+    }).join('')
+    // Info
+    const lifeStageNames={gaokao_prep:'高考准备',university:'大学',early_career:'初入职场',mid_career:'事业中期',late_career:'事业后期',retirement:'退休'}
+    const phaseNames={init:'初始化',gaokao:'高考',university:'大学',main_loop:'人生主循环',game_over:'已结束'}
+    // Crit stats
+    const critLogs=(s.event_log||[]).filter(e=>e.crit_tier&&e.crit_tier!=='none')
+    const critSummary=critLogs.length?`暴击事件: ${critLogs.length}次 (小暴:${critLogs.filter(e=>e.crit_tier==='minor').length} 中暴:${critLogs.filter(e=>e.crit_tier==='major').length} 完美:${critLogs.filter(e=>e.crit_tier==='perfect').length})`:'本次游戏无暴击记录'
+    document.getElementById('stateInfo').innerHTML=`
+      <div class="stat-card" style="text-align:left;padding:16px">
+        <div><strong>${s.character_name||'?'}</strong> · ${s.age?.toFixed(1)||'?'}岁 <span class="iq-badge">📚 IQ ${sv.IQ}</span></div>
+        <div style="color:#a0a0c0;font-size:0.8rem;margin-top:4px">第${s.step_number||0}步 · ${phaseNames[s.phase]||s.phase} · ${lifeStageNames[s.life_stage]||s.life_stage}</div>
+        <div style="color:#a0a0c0;font-size:0.8rem">${s.major||''} ${s.school_tier||''} · seed: ${s.seed}</div>
+        <div style="color:#ffa726;font-size:0.8rem;margin-top:8px">${critSummary}</div>
+      </div>`
+    // Tags
+    const tags=(s.tags||[]).map(t=>{
+      if(t.startsWith('crit_'))return `<span class="crit-badge crit-major">${t}</span>`
+      return `<span style="display:inline-block;background:#0f3460;color:#a0a0c0;padding:2px 8px;border-radius:10px;font-size:0.7rem;margin:2px">${t}</span>`
+    }).join(' ')
+    document.getElementById('stateTags').innerHTML=`<div style="margin:8px 0">${tags||'<span style="color:#888">无标签</span>'}</div>`
+    // Crit celebration
+    const lastEvent=(s.event_log||[])[0]
+    const critTier=lastEvent?.crit_tier
+    if(critTier&&critTier!=='none'){
+      const labels={minor:'✦ 小暴击! (2x)',major:'✦✦ 大暴击!! (4x)',perfect:'✦✦✦ 完美暴击!!! (8x)'}
+      const cls={minor:'crit-minor-celeb',major:'crit-major-celeb',perfect:'crit-perfect-celeb'}
+      document.getElementById('stateEvents').innerHTML+=`<div class="crit-celebration ${cls[critTier]||''}">${labels[critTier]||critTier}</div>`
+    }
+    // Event log
+    const logHtml=(s.event_log||[]).slice(0,10).map(e=>{
+      const critCl=e.crit_tier&&e.crit_tier!=='none'?`crit-${e.crit_tier}`:''
+      const critLabel=e.crit_tier&&e.crit_tier!=='none'?`<span class="crit-badge ${critCl}" style="margin-left:4px">✦${e.crit_multiplier}x</span>`:''
+      const succCl=e.success?'color:#53d397':'color:#e94560'
+      return `<div class="event-item"><span class="evt-name" style="${succCl}">${e.success?'✅':'❌'} ${e.event_name||e.event_id} ${critLabel}</span><div class="evt-meta">${e.age?.toFixed(1)}岁 · 投入${(e.effort*100).toFixed(0)}% · ${e.delta_summary||''}</div></div>`
+    }).join('')||'<span style="color:#888">无事件记录</span>'
+    document.getElementById('stateEvents').innerHTML+=logHtml
+    // JSON
+    document.getElementById('stateResult').textContent=JSON.stringify(d,null,2)
+  }catch(e){document.getElementById('stateResult').textContent='查询失败: '+e.message}
+}
+
+// ==================== (v4) LIFECYCLE ====================
+async function runLifecycle(iqOverride){
+  const name=document.getElementById('lcName').value.trim()||'测试员'
+  const iq=iqOverride??parseInt(document.getElementById('lcIQ').value)||70
+  const maxSteps=parseInt(document.getElementById('lcMaxSteps').value)||30
+  const out=document.getElementById('lcOutput')
+  out.innerHTML='<div class="loading">模拟运行中...</div>'
+
+  // create game
+  const sv={W:50,S_val:50,T:50,E:50,I:50,IQ:iq}
+  const r1=await fetch(`${API}/game/new`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character_name:name,background:'middle',s_vector:sv})})
+  const g=await r1.json();let gid=g.game_id
+
+  // gaokao
+  await fetch(`${API}/game/gaokao/foresee`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,effort:0.7})})
+  const r3=await fetch(`${API}/game/gaokao/execute`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,effort:0.7})})
+  const gk=await r3.json()
+
+  if(gk.next_action==='university'){
+    await fetch(`${API}/game/gaokao/apply`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,school_tier:'first_tier',major:'软件工程',career_aspirations:['programmer']})})
+  }
+
+  // main loop
+  const intents=['💼 搏杀场','🏠 避风港','🌌 自留地','🎲 随波流']
+  let crits=0,total=0,steps=0
+  let lastState=null
+  for(;steps<maxSteps;steps++){
+    const intent=intents[Math.floor(Math.random()*4)]
+    const r=await fetch(`${API}/game/step/intent`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,intent})})
+    const d=await r.json()
+    if(d.phase==='redline'&&d.redline_event){
+      const re=await fetch(`${API}/game/step/execute`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,event_id:d.redline_event.event_id,effort:0.5,time_years:0.4,client_step_number:steps})})
+      const rd=await re.json();lastState=rd
+      if(rd.crit_tier&&rd.crit_tier!=='none')crits++
+      total++
+      if(rd.game_over)break
+      continue
+    }
+    if(d.candidates&&d.candidates.length>0){
+      const evt=d.candidates[0]
+      const re=await fetch(`${API}/game/step/execute`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game_id:gid,event_id:evt.event_id,effort:0.6,time_years:evt.time_config?.default_years||0.4,client_step_number:steps})})
+      const rd=await re.json();lastState=rd
+      if(rd.crit_tier&&rd.crit_tier!=='none')crits++
+      total++
+      if(rd.game_over)break
+    }
+  }
+
+  const finalAge=lastState?.state?.age?.toFixed(1)||'?'
+  const critRate=total>0?(crits/total*100).toFixed(1):'0'
+  out.innerHTML=`<div class="stat-grid">
+    <div class="stat-card"><div class="value">${finalAge}</div><div class="label">终年</div></div>
+    <div class="stat-card"><div class="value">${steps}</div><div class="label">总步数</div></div>
+    <div class="stat-card"><div class="value">${critRate}%</div><div class="label">暴击率 (IQ=${iq})</div></div>
+    <div class="stat-card"><div class="value ${lastState?.game_over?'danger':'warn'}">${lastState?.game_over?'已结束':'进行中'}</div><div class="label">状态</div></div>
+  </div>
+  <button class="btn btn-sm btn-secondary" style="margin-top:8px" onclick="loadStateById('${gid}');switchPanel('state')">查看完整状态</button>`
+}
+
+async function runLifecycleCompare(){
+  const out=document.getElementById('lcOutput')
+  out.innerHTML='<div class="loading">IQ=30 vs IQ=90 对比测试...</div>'
+  await runLifecycle(30)
+  const lowHtml=out.innerHTML
+  await new Promise(r=>setTimeout(r,500))
+  await runLifecycle(90)
+  out.innerHTML='<h3>IQ=30 (低智商)</h3>'+out.innerHTML+'<hr style="border-color:#2a2a4a;margin:12px 0"><h3>IQ=90 (高智商)</h3>'+lowHtml
+}
+
+// ==================== API TEST ====================
+function apiOut(label,fn){const o=document.getElementById('apiResult');fn().then(r=>r.json()).then(d=>{o.textContent=`✅ ${label}\n`+JSON.stringify(d,null,2)}).catch(e=>{o.textContent=`❌ ${label}: `+e.message})}
+function testHealth(){apiOut('GET /health',()=>fetch(`${API}/health`))}
+function testNewGame(){apiOut('POST /game/new',()=>fetch(`${API}/game/new`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({character_name:'API测试',background:'middle',s_vector:{W:50,S_val:50,T:50,E:50,I:50,IQ:50}})}))}
+function testSaves(){apiOut('GET /game/saves',()=>fetch(`${API}/game/saves`))}
+function testAdminEvents(){apiOut('GET /admin/events',()=>fetch(`${API}/admin/events`))}
+function testAdminStats(){apiOut('GET /admin/stats',()=>fetch(`${API}/admin/stats`))}
+
+// ==================== SWITCH ====================
+function switchPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active'))
+  document.getElementById(id).classList.add('active')
+  document.querySelector(`[data-panel="${id}"]`).classList.add('active')
+  if(id==='saves')loadSaves()
+  if(id==='events')loadEvents()
+  if(id==='newGame'){buildSliders();if(!document.getElementById('ngName').value)randomNgName()}
+}
+
+document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>switchPanel(a.dataset.panel)))
+document.addEventListener('DOMContentLoaded',init)
+</script>
+</body>
+</html>

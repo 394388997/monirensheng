@@ -1,0 +1,81 @@
+.splash-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40rpx;
+}
+
+/* Logo 区 */
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.logo-icon {
+  font-size: 100rpx;
+}
+
+.logo-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 8rpx;
+}
+
+.logo-subtitle {
+  font-size: 28rpx;
+  color: var(--color-blue);
+  letter-spacing: 4rpx;
+}
+
+/* Slogan */
+.slogan-text {
+  font-size: 26rpx;
+  color: var(--text-muted);
+  letter-spacing: 4rpx;
+}
+
+/* 加载条 */
+.loading-area {
+  width: 320rpx;
+}
+
+.loading-bar {
+  height: 4rpx;
+  background: var(--border-color);
+  border-radius: 2rpx;
+  overflow: hidden;
+}
+
+.loading-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-blue), var(--color-gold));
+  border-radius: 2rpx;
+  transition: width 0.3s ease;
+}
+
+/* 提示文字 */
+.hint-text {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+/* 淡入动画 */
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out;
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(40rpx); }
+  100% { opacity: 1; transform: translateY(0); }
+}

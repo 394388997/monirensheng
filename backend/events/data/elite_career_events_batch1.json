@@ -1,0 +1,787 @@
+[
+  {
+    "event_id": "evt_lawyer_court_trial",
+    "event_name": "重大案件庭审",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:lawyer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力出庭辩护",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "主审法官",
+      "narrator_name": "审判长",
+      "relationship": "司法人员",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "I": -8,
+        "W": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_contract_negotiation",
+    "event_name": "重大合同谈判",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:lawyer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力主导商业合同谈判",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_pro_bono",
+    "event_name": "公益法律援助",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:lawyer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力为弱势群体提供法律援助",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 12,
+        "S_val": 8,
+        "E": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_bar_exam_appeal",
+    "event_name": "司法考试冲刺",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:intern"
+      ],
+      "age_range": [
+        22,
+        38
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:lawyer:intern"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力备战法考",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -18,
+        "I": -10,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_high_profile_case",
+    "event_name": "高关注度案件",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:partner",
+        "career:lawyer:managing_partner"
+      ],
+      "age_range": [
+        32,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 60
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:lawyer:partner",
+        "career:lawyer:managing_partner"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力应对全国关注的大案",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "媒体记者",
+      "narrator_name": "法制记者",
+      "relationship": "媒体",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -10,
+        "W": -8
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 18,
+        "I": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -15,
+        "I": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_lawyer_client_acquittal",
+    "event_name": "无罪辩护成功",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:lawyer:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 45
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 20,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.04,
+      "career_stage_scope": [
+        "career:lawyer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力为蒙冤者洗清罪名",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "当事人",
+      "narrator_name": "获释者",
+      "relationship": "委托人",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -18,
+        "I": -10,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 18,
+        "E": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_ipo_deal",
+    "event_name": "IPO承销项目",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:"
+      ],
+      "age_range": [
+        24,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:investment_banker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力运作企业上市项目",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "企业创始人",
+      "narrator_name": "上市企业CEO",
+      "relationship": "客户",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "I": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 22,
+        "S_val": 15,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "S_val": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_ma_deal",
+    "event_name": "并购交易撮合",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:investment_banker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力撮合百亿并购交易",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 25,
+        "S_val": 15,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -15,
+        "S_val": -10,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_investment_thesis",
+    "event_name": "投资策略报告",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:investment_banker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力撰写行业投资策略",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_banker_market_crash",
+    "event_name": "市场剧烈波动",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:investment_banker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力应对金融市场剧震",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -12,
+        "W": -15,
+        "I": -10
+      },
+      "yield_on_success": {
+        "W": 18,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -25,
+        "S_val": -12,
+        "I": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_fund_raising",
+    "event_name": "基金融资路演",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:md",
+        "career:investment_banker:partner"
+      ],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 60
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:investment_banker:md",
+        "career:investment_banker:partner"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力向LP路演募资",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "LP投资人",
+      "narrator_name": "机构投资人",
+      "relationship": "出资方",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 25,
+        "S_val": 18,
+        "I": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -12,
+        "S_val": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_banker_global_conference",
+    "event_name": "全球投资峰会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:investment_banker:"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:investment_banker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力在国际峰会发表演讲",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

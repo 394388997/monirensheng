@@ -1,0 +1,20 @@
+<view class="narration-bubble animate-slide-up" wx:if="{{narration && narration.text}}">
+  <!-- 角色信息 -->
+  <view class="narrator-info" wx:if="{{showRole}}">
+    <text class="narrator-icon">💬</text>
+    <text class="narrator-name">{{narration.narrator_role}} {{narration.narrator_name}}</text>
+    <text class="narrator-relation">{{narration.relationship}} {{emotionEmoji}}</text>
+  </view>
+
+  <!-- 旁白文本 -->
+  <view class="narration-text-wrap">
+    <text class="narration-quote">"</text>
+    <text class="narration-text">{{narration.text}}</text>
+    <text class="narration-quote">"</text>
+  </view>
+
+  <!-- 生成标记 -->
+  <view class="narration-meta" wx:if="{{narration.generated_by}}">
+    <text class="generated-by">{{narration.generated_by === 'ai' ? '🤖 AI生成' : ''}}</text>
+  </view>
+</view>

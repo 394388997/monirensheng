@@ -1,0 +1,776 @@
+[
+  {
+    "event_id": "evt_professor_research_grant",
+    "event_name": "国家科研基金申请",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 45
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:professor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力申请国家级科研基金",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 12,
+        "I": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_professor_paper_publication",
+    "event_name": "顶级期刊投稿",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 45
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:professor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力冲刺顶刊论文",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "同行评审",
+      "narrator_name": "匿名审稿人",
+      "relationship": "学术同行",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -10,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 15,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_professor_academic_conference",
+    "event_name": "国际学术会议",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:professor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力在国际会议上做主题报告",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_professor_graduate_mentoring",
+    "event_name": "研究生培养突破",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:"
+      ],
+      "age_range": [
+        30,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:professor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力悉心指导学生科研",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "学生",
+      "narrator_name": "博士研究生",
+      "relationship": "师生",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 12,
+        "E": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_professor_academic_award",
+    "event_name": "学术大奖角逐",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:associate",
+        "career:professor:full"
+      ],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 65
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 20,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.05,
+      "career_stage_scope": [
+        "career:professor:associate",
+        "career:professor:full"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力角逐学术最高荣誉",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "评审委员会",
+      "narrator_name": "学术评审",
+      "relationship": "学界权威",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -15,
+        "I": -12
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 20,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_professor_book_publication",
+    "event_name": "学术专著出版",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:professor:"
+      ],
+      "age_range": [
+        30,
+        70
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 55
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:professor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力完成学术专著",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -18,
+        "W": -3,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 16,
+        "I": 12,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_architect_landmark_design",
+    "event_name": "地标建筑竞标",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 45
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:architect:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力竞标地标建筑项目",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "评审专家",
+      "narrator_name": "建筑评委",
+      "relationship": "业界权威",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -18,
+        "I": -10,
+        "W": -8
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "W": 15,
+        "I": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -12,
+        "I": -10,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_architect_design_award",
+    "event_name": "建筑设计大奖",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:architect:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力角逐建筑大奖",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_architect_green_design",
+    "event_name": "绿色建筑创新",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:architect:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力探索可持续建筑设计",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "I": -5,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_architect_client_presentation",
+    "event_name": "甲方方案汇报",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 5,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:architect:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力向甲方呈现设计方案",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "W": 10,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "W": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_architect_site_inspection",
+    "event_name": "工地现场处理",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:"
+      ],
+      "age_range": [
+        24,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:architect:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力解决施工现场难题",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_architect_urban_planning",
+    "event_name": "城市规划咨询",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:architect:senior",
+        "career:architect:chief"
+      ],
+      "age_range": [
+        35,
+        70
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 65
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:architect:senior",
+        "career:architect:chief"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力参与城市片区规划",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 12,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  }
+]

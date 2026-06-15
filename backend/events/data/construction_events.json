@@ -1,0 +1,377 @@
+[
+  {
+    "event_id": "evt_construction_safety_drill",
+    "event_name": "安全技能培训",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:construction_worker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力参加安全培训",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "I": -2
+      },
+      "yield_on_success": {
+        "S_val": 6,
+        "I": 5,
+        "T": 2,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_construction_project_deadline",
+    "event_name": "工程赶工冲刺",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:"
+      ],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 5,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:construction_worker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力冲刺工程节点",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -15,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 12,
+        "S_val": 8,
+        "I": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -3,
+        "S_val": -5,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_construction_skills_contest",
+    "event_name": "技能比武大赛",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 20
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:construction_worker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力参加技能比武",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "S_val": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_construction_weather_delay",
+    "event_name": "恶劣天气延误",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:"
+      ],
+      "age_range": [
+        18,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:construction_worker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力应对天气导致的工期延误",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "W": 5,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "S_val": -5,
+        "E": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_construction_new_technique",
+    "event_name": "新工艺学习",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:construction_worker:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力学习建筑新工艺",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_construction_project_acceptance",
+    "event_name": "工程竣工验收",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:construction_worker:foreman",
+        "career:construction_worker:pm"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:construction_worker:foreman",
+        "career:construction_worker:pm"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力确保工程顺利验收",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "甲方代表",
+      "narrator_name": "张工",
+      "relationship": "客户",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "W": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  }
+]

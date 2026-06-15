@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "stat-panel": "/components/stat-panel/stat-panel",
+    "event-card": "/components/event-card/event-card",
+    "foresee-modal": "/components/foresee-modal/foresee-modal",
+    "narration-bubble": "/components/narration-bubble/narration-bubble"
+  }
+}

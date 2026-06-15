@@ -1,0 +1,53 @@
+{
+  "category": "parents",
+  "stages": [
+    {
+      "tag": "parents:healthy",
+      "title": "父母健康",
+      "auto_advance_age": 20,
+      "modifier": {"E": 1}
+    },
+    {
+      "tag": "parents:elderly",
+      "title": "父母年迈",
+      "auto_advance_age": 15,
+      "modifier": {"T": -1, "W": -1},
+      "interventions": [
+        {
+          "event_id": "evt_parents_hospital",
+          "probability": 0.15,
+          "player_age_range": [25, 60]
+        },
+        {
+          "event_id": "evt_parents_move_in",
+          "probability": 0.10,
+          "player_age_range": [30, 55]
+        }
+      ]
+    },
+    {
+      "tag": "parents:needs_care",
+      "title": "父母需要照顾",
+      "auto_advance_age": 10,
+      "modifier": {"T": -3, "W": -2, "E": -1},
+      "interventions": [
+        {
+          "event_id": "evt_parents_hospital",
+          "probability": 0.25,
+          "player_age_range": [35, 65]
+        },
+        {
+          "event_id": "evt_parents_care_home",
+          "probability": 0.12,
+          "player_age_range": [40, 65]
+        }
+      ]
+    },
+    {
+      "tag": "parents:passed_away",
+      "title": "父母已故",
+      "auto_advance_age": 999,
+      "modifier": {"I": -2, "E": -2}
+    }
+  ]
+}

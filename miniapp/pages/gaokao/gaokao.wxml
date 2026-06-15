@@ -1,0 +1,150 @@
+<view class="gaokao-page">
+  <!-- ===== Step 1: 预测 ===== -->
+  <block wx:if="{{step === 'predict'}}">
+    <view class="section"><text class="section-title">📝 高考估分</text></view>
+
+    <stat-panel name="{{gameState.character_name}}" age="18"
+      sVector="{{gameState.s_vector}}" tags="{{gameState.tags}}" compact="{{true}}" />
+
+    <view class="card">
+      <text class="section-label">📍 你的省份</text>
+      <picker mode="selector" range="{{PROVINCES}}" range-key="name" value="{{provinceIdx}}" bindchange="onProvinceChange">
+        <view class="picker">{{PROVINCES[provinceIdx].name}} · {{PROVINCES[provinceIdx].difficultyLabel}} · {{PROVINCES[provinceIdx].total}}考生 ▼</view>
+      </picker>
+    </view>
+
+    <view class="card">
+      <text class="section-label">💪 努力程度</text>
+      <slider value="{{effort}}" min="0.1" max="1.0" step="0.05" activeColor="#4fc3f7" backgroundColor="#2a2a4a" bindchange="onEffortChange"/>
+      <view class="effort-marks"><text>敷衍</text><text>正常</text><text>拼命</text></view>
+      <text class="effort-text" style="text-align:center;display:block;margin-top:4px;color:#ffffff">
+        {{effort <= 0.3 ? '😴 划水' : effort <= 0.6 ? '📖 正常复习' : effort <= 0.85 ? '🔥 刻苦刷题' : '💀 卷王'}}
+      </text>
+    </view>
+
+    <!-- (v8) 幸运倍率滑块 -->
+    <view class="card">
+      <text class="section-label">🍀 幸运倍率</text>
+      <slider value="{{luckMultiplier}}" min="1" max="8" step="0.5" activeColor="#ba68c8" backgroundColor="#2a2a4a" bindchange="onLuckChange"/>
+      <view class="effort-marks"><text>1x 倒霉</text><text>4x 正常</text><text>8x 天选</text></view>
+      <text style="text-align:center;display:block;margin-top:4px;color:#ba68c8;font-size:15px">
+        🍀 {{luckMultiplier}}x {{luckMultiplier <= 2 ? '😢' : luckMultiplier <= 4 ? '🙂' : luckMultiplier <= 6 ? '😊' : '🌟'}}
+      </text>
+      <text style="font-size:11px;color:#f0f0f0;display:block;text-align:center;margin-top:2px" wx:if="{{prediction}}">
+        奖励系数: {{prediction.bonusMultiplier.toFixed(2)}}x
+      </text>
+    </view>
+
+    <view class="card" wx:if="{{prediction}}" style="text-align:center">
+      <text class="section-label">📊 预测结果</text>
+      <text style="font-size:36px;font-weight:800;color:{{prediction.color}};display:block;margin:8px 0">
+        {{prediction.tier === '985' ? '985 名校' : prediction.tier === '211' ? '211 重点' : prediction.tier === 'first_tier' ? '一本院校' : prediction.tier === 'second_tier' ? '二本院校' : '专科院校'}}
+      </text>
+      <text style="font-size:13px;color:#ffffff;display:block">综合评分 {{(prediction.rate*100).toFixed(0)}} 分</text>
+      <text style="font-size:12px;color:#f0f0f0;display:block;margin-top:4px">
+        🧠 IQ贡献 +{{(prediction.iqBonus*100).toFixed(0)}}%
+        · 💪 努力贡献 +{{(prediction.effortBonus*100).toFixed(0)}}%
+        · 🏠 家庭贡献 {{prediction.bgBonus >= 0 ? '+' : ''}}{{(prediction.bgBonus*100).toFixed(0)}}%
+      </text>
+      <text style="font-size:11px;color:#ba68c8;display:block;margin-top:4px">
+        🍀 幸运倍率: {{prediction.luckMultiplier.toFixed(1)}}x · 奖励系数: {{prediction.bonusMultiplier.toFixed(2)}}x
+      </text>
+      <text style="font-size:13px;color:#a0a0b0;display:block;margin-top:6px">
+        {{PROVINCES[provinceIdx].name}}省 第{{prediction.rank}}名 (前{{prediction.pct.toFixed(1)}}%)
+      </text>
+    </view>
+
+    <button class="btn btn-primary" style="width:100%;margin-top:12px" bindtap="onNext" data-step="apply">
+      📝 开始填报志愿 →
+    </button>
+  </block>
+
+  <!-- ===== Step 2: 志愿填报 ===== -->
+  <block wx:if="{{step === 'apply'}}">
+    <view class="section"><text class="section-title">📝 志愿填报</text></view>
+
+    <view class="card" wx:if="{{prediction}}">
+      <text class="section-label">你的排名: 第{{prediction.rank}}名 (前{{prediction.pct.toFixed(1)}}%)</text>
+      <text style="font-size:22px;font-weight:700;color:{{prediction.color}};display:block;margin-top:4px">
+        {{prediction.tier === '985' ? '985 名校' : prediction.tier === '211' ? '211 重点' : prediction.tier === 'first_tier' ? '一本院校' : prediction.tier === 'second_tier' ? '二本院校' : '专科院校'}}
+      </text>
+    </view>
+
+    <!-- (v8) 幸运倍率展示（已锁定） -->
+    <view class="card">
+      <text class="section-label">🍀 幸运倍率（已锁定）</text>
+      <text style="font-size:18px;color:#ba68c8;display:block;text-align:center;margin-top:4px">
+        🍀 {{luckMultiplier}}x · 奖励系数 {{prediction.bonusMultiplier.toFixed(2)}}x
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="section-label">🏫 学校类型</text>
+      <view style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        <block wx:for="{{['985','211','first_tier','second_tier','vocational']}}" wx:key="*this">
+          <view wx:if="{{item==='985'&&prediction.pct<=(PROVINCES[provinceIdx].cutoffs['985']*100+5)||item==='211'&&prediction.pct<=(PROVINCES[provinceIdx].cutoffs['211']*100+6)||item==='first_tier'&&prediction.pct<=(PROVINCES[provinceIdx].cutoffs['一本']*100+7)||item==='second_tier'&&prediction.pct<=(PROVINCES[provinceIdx].cutoffs['二本']*100+8)||item==='vocational'}}"
+            bindtap="onSelTier" data-tier="{{item}}"
+            style="padding:8px 12px;border-radius:8px;font-size:13px;font-weight:600;
+            background:{{schoolTier===item?item==='985'?'#ffd54f':item==='211'?'#66bb6a':item==='first_tier'?'#4fc3f7':item==='second_tier'?'#ffa726':'#ef9a9a':'#16213e'}};
+            color:{{schoolTier===item?'#1a1a2e':item==='985'?'#ffd54f':item==='211'?'#66bb6a':item==='first_tier'?'#4fc3f7':item==='second_tier'?'#ffa726':'#ef9a9a'}};
+            border:2px solid {{item==='985'?'#ffd54f':item==='211'?'#66bb6a':item==='first_tier'?'#4fc3f7':item==='second_tier'?'#ffa726':'#ef9a9a'}}">
+            {{item==='985'?'985 名校':item==='211'?'211 重点':item==='first_tier'?'一本院校':item==='second_tier'?'二本院校':'专科院校'}}
+          </view>
+        </block>
+      </view>
+
+      <text class="section-label">📚 专业大类</text>
+      <view style="display:flex;flex-wrap:wrap;gap:6px">
+        <view wx:for="{{['理工科技','医药卫生','教育人文','政法公管','经济商科','实用技能']}}" wx:key="*this"
+          data-key="{{item}}" bindtap="onSelCategory"
+          style="width:calc(50%-3px);padding:10px;text-align:center;border-radius:8px;background:{{selCategory===item?'#1a3a5e':'#16213e'}};border:2px solid {{selCategory===item?'#4fc3f7':'transparent'}}">
+          <text style="font-size:18px">{{item==='理工科技'?'🔬':item==='医药卫生'?'🏥':item==='教育人文'?'📖':item==='政法公管'?'⚖️':item==='经济商科'?'💰':'🛠️'}}</text>
+          <text style="display:block;font-size:12px;font-weight:600;margin-top:2px">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- (v7) 手动填写实际录取学校 -->
+    <view class="card">
+      <text class="section-label">✏️ 实际录取学校（可选）</text>
+      <input placeholder="输入实际录取学校名称" value="{{schoolName}}" bindinput="onSchoolInput"
+        style="padding:10px;border-radius:8px;border:1px solid #2a2a4a;background:#1a1a2e;color:#ffffff;font-size:14px;width:100%;box-sizing:border-box" />
+      <view wx:if="{{schoolName}}" style="display:flex;gap:4px;flex-wrap:wrap;margin-top:8px">
+        <block wx:for="{{['985','211','first_tier','second_tier','vocational']}}" wx:key="*this">
+          <text bindtap="onManualTierSelect" data-tier="{{item}}"
+            style="padding:4px 8px;border-radius:6px;font-size:11px;
+            background:{{manualSchoolTier===item?item==='985'?'#ffd54f':item==='211'?'#66bb6a':item==='first_tier'?'#4fc3f7':item==='second_tier'?'#ffa726':'#ef9a9a':'#16213e'}};
+            color:{{manualSchoolTier===item?'#1a1a2e':'#a0a0b0'}}">
+            {{item==='985'?'985':item==='211'?'211':item==='first_tier'?'一本':item==='second_tier'?'二本':'专科'}}
+          </text>
+        </block>
+      </view>
+    </view>
+
+    <button class="btn btn-primary" style="width:100%;margin-top:12px" loading="{{loading}}"
+      disabled="{{!schoolTier || !selCategory}}" bindtap="onSubmit">
+      🚀 提交志愿
+    </button>
+    <button class="btn btn-ghost" style="width:100%;margin-top:6px" bindtap="onNext" data-step="predict">
+      ← 返回重新估分
+    </button>
+  </block>
+
+  <!-- ===== Step 3: 结果 ===== -->
+  <block wx:if="{{step === 'result'}}">
+    <view class="card" style="text-align:center;padding:28px;margin-top:40px">
+      <text style="font-size:48px;display:block;margin-bottom:12px">{{resultOk ? '🎉' : '😔'}}</text>
+      <text style="font-size:16px;line-height:1.8;white-space:pre-wrap;color:#e8e8e8">{{resultMsg}}</text>
+      <text wx:if="{{settledLuck}}" style="font-size:14px;color:#ba68c8;display:block;margin-top:8px">
+        🍀 本次幸运倍率: {{settledLuck}}x
+      </text>
+    </view>
+
+    <button wx:if="{{resultOk}}" class="btn btn-primary" style="width:100%;margin-top:16px" bindtap="enterGame">
+      ⚡ 开启大学生活
+    </button>
+    <button wx:else class="btn btn-secondary" style="width:100%;margin-top:16px" bindtap="onNext" data-step="apply">
+      重新填报志愿
+    </button>
+  </block>
+</view>

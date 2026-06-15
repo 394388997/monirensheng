@@ -1,0 +1,49 @@
+<!-- (refactoring-v4) stat-panel — 5维进度条 + IQ只读徽章 -->
+<view class="stat-panel {{compact ? 'compact' : ''}}">
+  <view class="header">
+    <text class="name-age">👤 {{name}} · {{age}}岁</text>
+    <!-- (refactoring-v3) IQ只读徽章 -->
+    <text class="iq-badge" wx:if="{{sVector.IQ}}">📚 IQ {{sVector.IQ}}</text>
+  </view>
+
+  <!-- (v4) 学历 + 门类 -->
+  <view class="edu-row" wx:if="{{education || studentCategory}}" style="display:flex;gap:8px;font-size:12px;color:#a0a0b0;margin-bottom:4px;">
+    <text wx:if="{{education}}">{{education === 'high_school' ? '🎓 高中' : education === 'associate' ? '🎓 专科' : education === 'bachelor' ? '🎓 本科' : education === 'master' ? '🎓 硕士' : education === 'doctor' ? '🎓 博士' : education}}</text>
+    <text wx:if="{{studentCategory}}">{{studentCategory}}</text>
+  </view>
+  
+  <view class="extra-row" wx:if="{{showExtra && !compact}}">
+    <text wx:if="{{careerLevel}}" class="extra-item">💼 {{careerLevel}}</text>
+    <text wx:if="{{housingState}}" class="extra-item">{{housingState}}</text>
+    <text wx:if="{{vehicleState}}" class="extra-item">{{vehicleState}}</text>
+  </view>
+  <view class="extra-row" wx:if="{{showExtra && !compact}}">
+    <text wx:if="{{familyState}}" class="extra-item">{{familyState}}</text>
+    <text wx:if="{{parentsState}}" class="extra-item">{{parentsState}}</text>
+  </view>
+
+  <view class="tags" wx:if="{{tags.length > 0 && !compact}}">
+    <text class="tag" wx:for="{{tags}}" wx:key="*this">{{item}}</text>
+  </view>
+
+  <!-- 精简模式 -->
+  <view wx:if="{{compact}}" class="compact-stats">
+    <text wx:for="{{displayDimensions}}" wx:key="key" wx:if="{{!item.isStatic}}" class="compact-stat">{{item.icon}}{{item.valueText}}</text>
+  </view>
+
+  <!-- 5维进度条 (排除IQ) -->
+  <view wx:else class="stats">
+    <view class="stat-row" wx:for="{{displayDimensions}}" wx:key="key" wx:if="{{!item.isStatic}}">
+      <text class="stat-label">{{item.icon}} {{item.name}}</text>
+      <view class="stat-bar-wrap">
+        <view class="stat-bar" style="width:{{sVector[item.key]||0}}%;background:{{item.color}}"></view>
+      </view>
+      <text class="stat-value" style="color:{{item.color}}">
+        {{sVectorDisplay[item.key]}}
+        <text wx:if="{{modifierSummary[item.key]&&modifierSummary[item.key]!==0}}" class="modifier">
+          {{modifierSummary[item.key]>0?'+':''}}{{modifierSummary[item.key]}}
+        </text>
+      </text>
+    </view>
+  </view>
+</view>

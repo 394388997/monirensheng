@@ -1,0 +1,48 @@
+<!-- (refactoring-v4) 开局设定 — 6滑块 + 雷达图 -->
+<view class="init-page">
+  <!-- 角色名 -->
+  <view class="section">
+    <text class="section-title">你的名字</text>
+    <view class="name-row">
+      <input class="name-input" placeholder="输入或随机生成" value="{{name}}" maxlength="8" bindinput="onNameInput"/>
+      <button class="random-name-btn" bindtap="onRandomName">🎲</button>
+    </view>
+  </view>
+
+  <!-- (refactoring-v4) 6维属性滑块 -->
+  <view class="section">
+    <text class="section-title">初始属性分配</text>
+    <view class="slider-group" wx:for="{{['W','S_val','T','E','I','IQ']}}" wx:key="*this" wx:for-item="dim">
+      <view class="slider-header">
+        <text class="slider-label">{{sliders[dim].icon}} {{sliders[dim].label}}</text>
+        <text class="slider-value" style="color:{{dim==='IQ'?'#7e57c2':'#e0e0e0'}}">{{sliders[dim].v}}</text>
+      </view>
+      <slider value="{{sliders[dim].v}}" min="0" max="100" step="1"
+        activeColor="{{dim==='IQ'?'#7e57c2':'#e94560'}}" backgroundColor="#2a2a4a" block-size="14"
+        data-dim="{{dim}}" bindchange="onSliderChange"/>
+      <text class="stage-name">{{sliders[dim].stage.name}}</text>
+      <text class="stage-advice">"{{sliders[dim].stage.advice}}"</text>
+    </view>
+  </view>
+
+  <!-- (refactoring-v4) Canvas雷达图 -->
+  <view class="section radar-section">
+    <text class="section-title">📊 属性分布</text>
+    <canvas canvas-id="radarCanvas" id="radarCanvas" style="width:240px;height:240px;margin:0 auto;display:block"></canvas>
+    <text class="insight-text">{{getInsight()}}</text>
+  </view>
+
+  <!-- 快速预设 + 随机 -->
+  <view class="preset-row">
+    <button class="preset-btn {{selPreset==='wealthy'?'active':''}}" data-p="wealthy" bindtap="onPreset">富裕</button>
+    <button class="preset-btn {{selPreset==='middle'?'active':''}}" data-p="middle" bindtap="onPreset">中产</button>
+    <button class="preset-btn {{selPreset==='working'?'active':''}}" data-p="working" bindtap="onPreset">工薪</button>
+    <button class="preset-btn {{selPreset==='rural'?'active':''}}" data-p="rural" bindtap="onPreset">农村</button>
+    <button class="preset-btn {{selPreset==='hard'?'active':''}}" data-p="hard" bindtap="onPreset">困难</button>
+  </view>
+  <button class="random-btn" bindtap="onRandom">🎲 随机分配</button>
+
+  <!-- 开始 -->
+  <button class="btn btn-primary start-btn" bindtap="onStart">开始人生</button>
+  <text class="hint-text">确认后将进入高考 —— 你人生的第一个关键节点</text>
+</view>

@@ -1,0 +1,39 @@
+{
+  "career_id": "chef",
+  "career_name": "厨师",
+  "entry_tag": "career:chef",
+  "levels": [
+    {
+      "tag": "career:chef:apprentice",
+      "title": "学徒",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"T": 25},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:chef:cook",
+      "title": "厨师",
+      "level_index": 1,
+      "required_tag_age": 6,
+      "stat_requirements": {"S_val": 25, "T": 30},
+      "promotion_event": "evt_chef_promote_cook"
+    },
+    {
+      "tag": "career:chef:head_chef",
+      "title": "主厨",
+      "level_index": 2,
+      "required_tag_age": 10,
+      "stat_requirements": {"S_val": 45, "W": 30, "I": 45},
+      "promotion_event": "evt_chef_promote_head"
+    },
+    {
+      "tag": "career:chef:executive_chef",
+      "title": "行政总厨",
+      "level_index": 3,
+      "required_tag_age": 15,
+      "stat_requirements": {"S_val": 65, "W": 50, "I": 55},
+      "promotion_event": "evt_chef_promote_executive"
+    }
+  ]
+}

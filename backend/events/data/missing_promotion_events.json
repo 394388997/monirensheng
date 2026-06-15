@@ -1,0 +1,789 @@
+[
+  {
+    "event_id": "evt_teacher_promote_lecturer",
+    "event_name": "讲师资格评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:teacher:assistant"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        },
+        "I": {
+          "min": 40
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 18
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:teacher:lecturer"
+      ],
+      "on_success_remove_tags": [
+        "career:teacher:assistant"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_teacher_promote_senior",
+    "event_name": "高级教师评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:teacher:lecturer"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        },
+        "I": {
+          "min": 55
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.82,
+      "cost": {
+        "T": -12,
+        "I": -10,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 16,
+        "I": 12,
+        "W": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:teacher:senior"
+      ],
+      "on_success_remove_tags": [
+        "career:teacher:lecturer"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_teacher_promote_expert",
+    "event_name": "特级教师评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:teacher:senior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        32,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 65
+        },
+        "I": {
+          "min": 65
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.78,
+      "cost": {
+        "T": -15,
+        "I": -12,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 10,
+        "career_points": 25
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -10,
+        "career_points": -8
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:teacher:expert"
+      ],
+      "on_success_remove_tags": [
+        "career:teacher:senior"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_teacher_promote_principal",
+    "event_name": "校长任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:teacher:expert"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        38,
+        70
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 80
+        },
+        "I": {
+          "min": 70
+        },
+        "W": {
+          "min": 50
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.72,
+      "cost": {
+        "T": -15,
+        "I": -15,
+        "W": -8
+      },
+      "yield_on_success": {
+        "S_val": 25,
+        "I": 18,
+        "W": 15,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -18,
+        "S_val": -12,
+        "career_points": -10
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:teacher:principal"
+      ],
+      "on_success_remove_tags": [
+        "career:teacher:expert"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_doctor_promote_attending",
+    "event_name": "主治医师考核",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:doctor:resident"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 50
+        },
+        "I": {
+          "min": 50
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.35,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -10,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 8,
+        "career_points": 20
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:doctor:attending"
+      ],
+      "on_success_remove_tags": [
+        "career:doctor:resident"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_doctor_promote_deputy",
+    "event_name": "副主任医师评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:doctor:attending"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        30,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 65
+        },
+        "I": {
+          "min": 60
+        },
+        "W": {
+          "min": 40
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.78,
+      "cost": {
+        "T": -15,
+        "I": -12,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 15,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -15,
+        "S_val": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:doctor:deputy_chief"
+      ],
+      "on_success_remove_tags": [
+        "career:doctor:attending"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_doctor_promote_chief",
+    "event_name": "主任医师评审",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:doctor:deputy_chief"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        36,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 80
+        },
+        "I": {
+          "min": 70
+        },
+        "W": {
+          "min": 55
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.45,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.75,
+      "cost": {
+        "T": -18,
+        "I": -15,
+        "W": -8
+      },
+      "yield_on_success": {
+        "S_val": 22,
+        "I": 18,
+        "W": 12,
+        "career_points": 25
+      },
+      "yield_on_fail": {
+        "I": -18,
+        "S_val": -10,
+        "career_points": -8
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:doctor:chief"
+      ],
+      "on_success_remove_tags": [
+        "career:doctor:deputy_chief"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_doctor_promote_director",
+    "event_name": "科室主任任命",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:doctor:chief"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        42,
+        70
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 90
+        },
+        "I": {
+          "min": 80
+        },
+        "W": {
+          "min": 70
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.7,
+      "cost": {
+        "T": -18,
+        "I": -18,
+        "W": -10
+      },
+      "yield_on_success": {
+        "S_val": 28,
+        "I": 20,
+        "W": 18,
+        "career_points": 30
+      },
+      "yield_on_fail": {
+        "I": -20,
+        "S_val": -15,
+        "career_points": -10
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:doctor:director"
+      ],
+      "on_success_remove_tags": [
+        "career:doctor:chief"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_programmer_promote_senior",
+    "event_name": "高级工程师晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:programmer:junior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        },
+        "I": {
+          "min": 45
+        },
+        "W": {
+          "min": 30
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "W": 10,
+        "I": 8,
+        "career_points": 18
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "career_points": -3
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:programmer:senior"
+      ],
+      "on_success_remove_tags": [
+        "career:programmer:junior"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_programmer_promote_architect",
+    "event_name": "架构师晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:programmer:senior"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        28,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 60
+        },
+        "I": {
+          "min": 55
+        },
+        "W": {
+          "min": 50
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.82,
+      "cost": {
+        "T": -12,
+        "I": -10,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "W": 15,
+        "I": 12,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:programmer:architect"
+      ],
+      "on_success_remove_tags": [
+        "career:programmer:senior"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_freelancer_promote_established",
+    "event_name": "知名自由职业者晋升",
+    "pool": "promotion",
+    "trigger": {
+      "required_tags": [
+        "career:freelancer:beginner"
+      ],
+      "forbidden_tags": [],
+      "age_range": [
+        26,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        },
+        "I": {
+          "min": 50
+        },
+        "W": {
+          "min": 25
+        }
+      },
+      "priority": 9,
+      "cooldown_steps": 0,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18
+    },
+    "intent_affinity": [
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力通过晋升考核",
+    "mechanics": {
+      "base_success_rate": 0.52,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "W": 12,
+        "I": 10,
+        "career_points": 18
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "career_points": -3
+      },
+      "iq_dependency": 0.5,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:freelancer:established"
+      ],
+      "on_success_remove_tags": [
+        "career:freelancer:beginner"
+      ]
+    },
+    "event_tags": [
+      "career",
+      "milestone",
+      "promotion"
+    ],
+    "risk_level": "high"
+  }
+]

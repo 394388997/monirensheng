@@ -1,0 +1,8 @@
+{
+  "category": "vehicle",
+  "stages": [
+    {"tag": "vehicle:no_car", "title": "无车", "auto_advance_age": 999, "modifier": {}},
+    {"tag": "vehicle:has_economy_car", "title": "经济型轿车", "auto_advance_age": 999, "modifier": {"S_val": 1}},
+    {"tag": "vehicle:has_luxury_car", "title": "豪华轿车", "auto_advance_age": 999, "modifier": {"S_val": 3, "W": -1}}
+  ]
+}

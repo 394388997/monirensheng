@@ -1,0 +1,9 @@
+{
+  "category": "housing",
+  "stages": [
+    {"tag": "housing:renting", "title": "租房", "auto_advance_age": 999, "modifier": {"W": -1}},
+    {"tag": "housing:has_apartment", "title": "有公寓", "auto_advance_age": 999, "modifier": {"W": 1, "S_val": 1}},
+    {"tag": "housing:has_house", "title": "有房子", "auto_advance_age": 999, "modifier": {"W": 2, "S_val": 2}},
+    {"tag": "housing:has_villa", "title": "有别墅", "auto_advance_age": 999, "modifier": {"W": 3, "S_val": 3, "I": 1}}
+  ]
+}

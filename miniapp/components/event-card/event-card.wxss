@@ -1,0 +1,107 @@
+.event-card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border: 1rpx solid var(--border-color);
+  border-left: 6rpx solid transparent;
+}
+
+.event-card.risk-low {
+  border-left-color: var(--color-green);
+}
+
+.event-card.risk-medium {
+  border-left-color: var(--color-yellow);
+}
+
+.event-card.risk-high {
+  border-left-color: var(--color-red);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.event-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.risk-tag {
+  font-size: 22rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 20rpx;
+  flex-shrink: 0;
+}
+
+.risk-tag.risk-low {
+  background: rgba(102, 187, 106, 0.15);
+  color: var(--color-green);
+}
+
+.risk-tag.risk-medium {
+  background: rgba(255, 167, 38, 0.15);
+  color: var(--color-yellow);
+}
+
+.risk-tag.risk-high {
+  background: rgba(239, 83, 80, 0.15);
+  color: var(--color-red);
+}
+
+.event-desc {
+  margin-bottom: 12rpx;
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.time-cost {
+  color: var(--color-time);
+}
+
+.choice-text {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* 选中态 */
+.selected-overlay {
+  position: absolute;
+  inset: 0;
+  border: 2rpx solid var(--color-blue);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+/* 骨架屏 */
+.skeleton-card {
+  padding: 32rpx 24rpx;
+}
+
+.skeleton-line {
+  height: 20rpx;
+  background: var(--skeleton-bg, #1c2d54);
+  border-radius: 4rpx;
+  margin-bottom: 12rpx;
+  width: 100%;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}

@@ -1,0 +1,68 @@
+.event-card {
+  background: var(--bg-card, #16213e);
+  border-radius: 12px;
+  padding: 14px;
+  border-left: 4px solid #a0a0b0;
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out);
+  margin-bottom: 10px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.event-card:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.3); border-left-color: #4fc3f7; }
+.event-card:active { transform: scale(0.985); transition: transform var(--dur-press) var(--ease-press); }
+.event-card.selected { border-left-width: 6px; box-shadow: 0 0 0 2px rgba(79,195,247,0.3); }
+.event-card.disabled { opacity: 0.5; cursor: default; }
+.event-card.disabled:hover { transform: none; box-shadow: none; border-left-color: #a0a0b0; }
+
+.event-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.event-icon { font-size: 18px; }
+.event-name { font-size: 15px; font-weight: 600; color: #ffffff; flex: 1; }
+
+.event-risk-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.event-desc {
+  font-size: 13px;
+  color: #ffffff;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.event-footer {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #f0f0f0;
+  margin-top: 4px;
+}
+
+/* (v6) Consequence preview */
+.evt-preview-loading { margin: 6px 0; }
+.evt-preview { margin: 6px 0; padding: 8px; background: rgba(0,0,0,0.15); border-radius: 8px; }
+.evt-rate-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.evt-rate-bar { flex: 1; height: 6px; background: #2a2a4a; border-radius: 3px; overflow: hidden; }
+.evt-rate-fill { height: 100%; border-radius: 3px; transition: width 0.4s; }
+.evt-delta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.evt-compact-rate { font-size: 11px; font-weight: 600; margin-left: auto; }
+
+/* compact */
+.event-card.compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+}
+.event-name-compact { font-size: 14px; flex: 1; color: #ffffff; }
+.event-time { font-size: 12px; color: #ffffff; }

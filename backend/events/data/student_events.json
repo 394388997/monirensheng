@@ -1,0 +1,1547 @@
+[
+  {
+    "event_id": "evt_student_exam_week",
+    "event_name": "期末考试周",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 6,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "student_year_min": 0.3,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力冲刺期末考",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "E": -2
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 5,
+        "T": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.3,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_term_paper",
+    "event_name": "学年论文撰写",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        30
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 1.0,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力深入写作学年论文",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 8,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "S_val": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.45,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_club_season",
+    "event_name": "社团活动季",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 5,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.3,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力组织社团活动",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "S_val": 5,
+        "I": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "self"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_internship",
+    "event_name": "暑期实习",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        19,
+        30
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "student_year_min": 1.5,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力争取大厂实习offer",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 10,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.3,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "event_tags": [
+      "career",
+      "social"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_research_project",
+    "event_name": "科研课题项目",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "career_stage_scope": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "master",
+        "doctor"
+      ],
+      "age_range": [
+        22,
+        35
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 35
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.3,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力攻克科研课题",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "导师",
+      "narrator_name": "课题组导师",
+      "relationship": "导师",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -18,
+        "I": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 12,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "S_val": -5,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.6,
+      "career_score": 10
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career",
+      "growth"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_exchange_program",
+    "event_name": "海外交换学习",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        19,
+        28
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        },
+        "W": {
+          "min": 20
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "student_year_min": 1.5,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力争取海外交换机会",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "交换学校教授",
+      "narrator_name": "海外导师",
+      "relationship": "学术交流",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -12,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 14,
+        "I": 12,
+        "E": 5,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.4,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "growth",
+      "social"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_cram_session",
+    "event_name": "考前突击复习",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 3,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.18,
+      "student_year_min": 0.2,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.08,
+    "choice_summary_template": "投入{0}精力挑灯夜战抱佛脚",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "I": 8,
+        "S_val": 3,
+        "T": 2,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "E": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.2,
+      "career_score": 3,
+      "time_config": {
+        "default_years": 0.08,
+        "min_years": 0.03,
+        "max_years": 0.12,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.35
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career",
+      "rush"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_scholarship",
+    "event_name": "奖学金评选",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.5,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力冲击奖学金",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -6,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 10,
+        "S_val": 8,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.25,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_academic_lecture",
+    "event_name": "名家学术讲座",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "student_year_min": 0.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "投入{0}精力聆听大师讲座",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -2
+      },
+      "yield_on_success": {
+        "I": 8,
+        "S_val": 3,
+        "T": 2,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.05,
+        "min_years": 0.03,
+        "max_years": 0.1,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.1
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "self",
+      "growth"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_dorm_night_talk",
+    "event_name": "宿舍深夜卧谈",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        24
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "student_year_min": 0.0,
+      "student_year_max": 1.5
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.03,
+    "choice_summary_template": "和舍友促膝长谈人生理想",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -2
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 5,
+        "T": 2,
+        "career_points": 2
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 1,
+      "time_config": {
+        "default_years": 0.03,
+        "min_years": 0.02,
+        "max_years": 0.08,
+        "time_bonus_rate": 0.03,
+        "rush_penalty_rate": 0.05
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "family",
+      "social",
+      "self"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_part_time_job",
+    "event_name": "课余兼职打工",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 15
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.3,
+      "student_year_max": 4.0
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.12,
+    "choice_summary_template": "投入{0}精力课余时间打工赚钱",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "E": -2
+      },
+      "yield_on_success": {
+        "W": 8,
+        "I": 5,
+        "S_val": 3,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "W": -2,
+        "career_points": -2
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3,
+      "time_config": {
+        "default_years": 0.12,
+        "min_years": 0.05,
+        "max_years": 0.2,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.2
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "career",
+      "social"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_competition",
+    "event_name": "学科竞赛备赛",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 30
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 1.0,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力备战学科竞赛",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.4,
+      "career_score": 6
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "career",
+      "growth"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_masters_exam",
+    "event_name": "考研备战",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [
+        "career:student:0"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor"
+      ],
+      "age_range": [
+        20,
+        26
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 40
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 2.5,
+      "student_year_max": 4.5
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.5,
+    "choice_summary_template": "投入{0}精力全力备战考研",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "考研战友",
+      "narrator_name": "一起备考的同学",
+      "relationship": "同学",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -18,
+        "I": -10,
+        "E": -5,
+        "W": -5
+      },
+      "yield_on_success": {
+        "I": 18,
+        "S_val": 12,
+        "T": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -5,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.5,
+      "career_score": 12
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "career:student:1"
+      ],
+      "on_success_remove_tags": [
+        "career:student:0"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "education",
+      "milestone",
+      "career"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_phd_proposal",
+    "event_name": "博士论文开题",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [
+        "career:student:2"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "career_stage_scope": [
+        "career:student:2"
+      ],
+      "education_levels": [
+        "doctor"
+      ],
+      "age_range": [
+        24,
+        38
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 50
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 1.0,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力完成博士学位论文开题",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "答辩委员会",
+      "narrator_name": "开题评审专家",
+      "relationship": "学术评审",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -12,
+        "E": -5
+      },
+      "yield_on_success": {
+        "I": 15,
+        "S_val": 14,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.6,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "milestone",
+      "career",
+      "high_stakes"
+    ],
+    "risk_level": "high"
+  },
+  {
+    "event_id": "evt_student_conference_presentation",
+    "event_name": "学术会议报告",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "career_stage_scope": [
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "master",
+        "doctor"
+      ],
+      "age_range": [
+        22,
+        35
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 0.5,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力在学术会议上展示成果",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -6,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.35,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "social",
+      "growth"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_student_union",
+    "event_name": "学生会竞选",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0"
+      ],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        23
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 0.3,
+      "student_year_max": 2.5
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力竞选学生会干部",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -6,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "E": 8,
+        "I": 8,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "S_val": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.15,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "event_tags": [
+      "social",
+      "self",
+      "growth"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_romance",
+    "event_name": "校园恋爱",
+    "pool": "family_interaction",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "married",
+        "in_relationship"
+      ],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 10,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.3,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力经营校园恋情",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -6,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 12,
+        "I": 5,
+        "T": 3,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "in_relationship"
+      ],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "family",
+      "social"
+    ],
+    "risk_level": "medium"
+  },
+  {
+    "event_id": "evt_student_library_marathon",
+    "event_name": "图书馆马拉松",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1",
+        "career:student:2"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "doctor",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "student_year_min": 0.2,
+      "student_year_max": 999
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力泡在图书馆系统学习",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.75,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -8,
+        "I": -3
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 5,
+        "T": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 4
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "self",
+      "growth"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_sports_meet",
+    "event_name": "校运会",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master",
+        "associate"
+      ],
+      "age_range": [
+        18,
+        28
+      ],
+      "stat_conditions": {
+        "T": {
+          "min": 20
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 8,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "student_year_min": 0.0,
+      "student_year_max": 3.5
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力参加校运会比赛",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5,
+        "E": -2
+      },
+      "yield_on_success": {
+        "T": 8,
+        "S_val": 5,
+        "E": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.05,
+      "career_score": 2,
+      "time_config": {
+        "default_years": 0.1,
+        "min_years": 0.05,
+        "max_years": 0.15,
+        "time_bonus_rate": 0.05,
+        "rush_penalty_rate": 0.15
+      }
+    },
+    "outcomes": {},
+    "event_tags": [
+      "leisure",
+      "social"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_thesis_defense",
+    "event_name": "毕业论文答辩",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "career_stage_scope": [
+        "career:student:0",
+        "career:student:1"
+      ],
+      "education_levels": [
+        "bachelor",
+        "master"
+      ],
+      "age_range": [
+        21,
+        30
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "university"
+      ],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "student_year_min": 3.0,
+      "student_year_max": 4.5
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力准备毕业论文答辩",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "答辩导师",
+      "narrator_name": "答辩委员会主席",
+      "relationship": "学术评审",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "I": -8,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 12,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -12,
+        "S_val": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.4,
+      "career_score": 10
+    },
+    "outcomes": {},
+    "event_tags": [
+      "education",
+      "milestone",
+      "high_stakes"
+    ],
+    "risk_level": "high"
+  }
+]

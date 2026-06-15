@@ -1,0 +1,389 @@
+[
+  {
+    "event_id": "evt_chef_knife_skills",
+    "event_name": "刀工修炼",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:"
+      ],
+      "age_range": [
+        18,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:chef:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力苦练刀工技艺",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 5,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "I": -2,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_chef_new_recipe",
+    "event_name": "新菜品研发",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:"
+      ],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:chef:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力研发创新菜品",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "美食评论家",
+      "narrator_name": "陈味",
+      "relationship": "业界同行",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 10,
+        "W": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "W": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_chef_kitchen_crisis",
+    "event_name": "后厨危机",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:chef:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力平息后厨突发事件",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -8,
+        "E": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_chef_cooking_competition",
+    "event_name": "厨艺大赛",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:"
+      ],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:chef:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力备战厨艺大赛",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "大赛评委",
+      "narrator_name": "刘师傅",
+      "relationship": "业界前辈",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 12,
+        "W": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_chef_restaurant_review",
+    "event_name": "神秘食客暗访",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:head_chef",
+        "career:chef:executive_chef"
+      ],
+      "age_range": [
+        25,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:chef:head_chef",
+        "career:chef:executive_chef"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力应对神秘食客评审",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "美食评论家",
+      "narrator_name": "匿名食客",
+      "relationship": "饕客",
+      "tone": "neutral"
+    },
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "W": -3,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "W": 10,
+        "E": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "I": -8,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_chef_ingredient_sourcing",
+    "event_name": "食材寻源之旅",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:chef:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:chef:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力走访产地寻找优质食材",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -7,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 6,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

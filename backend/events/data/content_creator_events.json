@@ -1,0 +1,395 @@
+[
+  {
+    "event_id": "evt_creator_viral_content",
+    "event_name": "爆款内容创作",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:content_creator:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力创作下一个爆款内容",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.35,
+      "effort_bonus_max": 0.35,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "I": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 13,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_creator_brand_deal",
+    "event_name": "品牌商务合作",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 25
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:content_creator:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力谈判品牌合作",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -8,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 18,
+        "S_val": 8,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_creator_fan_meetup",
+    "event_name": "粉丝见面会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:established",
+        "career:content_creator:kol"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:content_creator:established",
+        "career:content_creator:kol"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力举办粉丝线下见面会",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "粉丝",
+      "narrator_name": "忠实老粉",
+      "relationship": "粉丝",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "E": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_creator_platform_contract",
+    "event_name": "平台签约机会",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 14,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:content_creator:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力争取平台独家签约",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -8
+      },
+      "yield_on_success": {
+        "W": 25,
+        "S_val": 15,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_creator_controversy",
+    "event_name": "舆论风波",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:"
+      ],
+      "age_range": [
+        20,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 15,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.06,
+      "career_stage_scope": [
+        "career:content_creator:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力处理网络舆论争议",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "网友",
+      "narrator_name": "网络评论",
+      "relationship": "公众",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "I": -10,
+        "E": -8
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 10,
+        "E": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -15,
+        "I": -12,
+        "E": -10,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_creator_content_collab",
+    "event_name": "跨界联名合作",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:content_creator:established",
+        "career:content_creator:kol"
+      ],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 45
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:content_creator:established",
+        "career:content_creator:kol"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力策划跨界联名合作",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 12,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "S_val": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

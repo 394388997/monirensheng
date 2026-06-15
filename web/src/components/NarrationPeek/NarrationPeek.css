@@ -1,0 +1,81 @@
+/* (v7) Floating avatar — right edge, peek to reveal */
+.narration-peek {
+  position: fixed;
+  right: -16px;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: var(--z-sticky, 200);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: right 0.3s var(--ease-out);
+}
+.narration-peek.peek-open, .narration-peek:hover { right: 0; }
+
+.peek-avatar {
+  font-size: 42px;
+  display: block;
+  padding: 10px;
+  background: #16213e;
+  border-radius: 50% 0 0 50%;
+  box-shadow: -2px 0 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s;
+  animation: peekBounceIn 0.5s var(--ease-bounce);
+}
+@keyframes peekBounceIn {
+  0% { transform: scale(0) translateX(20px); }
+  60% { transform: scale(1.15) translateX(0); }
+  100% { transform: scale(1) translateX(0); }
+}
+.narration-peek:hover .peek-avatar { transform: scale(1.1); }
+
+.peek-dot {
+  position: absolute;
+  top: 4px; right: 2px;
+  width: 8px; height: 8px;
+  background: #ef5350;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+/* Slide-out bubble */
+.peek-bubble {
+  position: fixed;
+  right: 44px;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: var(--z-sticky, 200);
+  background: #16213e;
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  cursor: pointer;
+  max-width: 240px;
+  animation: slideIn 0.3s var(--ease-out);
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(-50%) translateX(20px); } to { opacity: 1; transform: translateY(-50%) translateX(0); } }
+
+.peek-bubble-icon { font-size: 20px; flex-shrink: 0; }
+.peek-bubble-text { font-size: 13px; color: #ffffff; line-height: 1.4; flex: 1; }
+.peek-bubble-hint { font-size: 10px; color: var(--text-muted); }
+
+/* Full narration overlay */
+.peek-full-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: var(--z-modal-mask, 9000);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 20px;
+}
+.peek-full-card {
+  background: #16213e;
+  border-radius: 24px 24px 0 0;
+  padding: 20px;
+  width: 100%; max-width: 480px; max-height: 80vh; overflow-y: auto;
+}
+.peek-full-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.peek-full-close { background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer; }
+.peek-full-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }

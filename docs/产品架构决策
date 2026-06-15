@@ -1,0 +1,189 @@
+# 模拟人生 · 产品架构决策
+
+## 总体架构：单后端多前端（Multi-Client / Single-Backend）
+
+```
+                    ┌─────────────────┐
+                    │  FastAPI 后端    │
+                    │  localhost:8000  │
+                    └───────┬─────────┘
+                            │ RESTful API (JSON)
+              ┌─────────────┴─────────────┐
+              │                           │
+     ┌────────┴────────┐        ┌────────┴────────┐
+     │  微信小程序       │        │  Web SPA          │
+     │  (miniapp/)      │        │  (web/)           │
+     │  wx.request      │        │  fetch API        │
+     │  生产端主力       │        │  开发预览 + 管理端  │
+     └─────────────────┘        └─────────────────┘
+```
+
+## 一、后端（backend/）
+
+| 项 | 决策 |
+|---|------|
+| 框架 | Python FastAPI 0.115+ |
+| 端口 | 8000 |
+| 数据库 | 开发：SQLite (saves.db)；生产：云开发文档数据库（类 MongoDB）|
+| 部署 | 腾讯云 CloudBase Run，Docker 容器化，常驻运行，无冷启动 |
+| AI 异步 | 核心结算同步返回（<100ms）；旁白/总结通过云函数异步生成后推送 |
+| 启动 | `python -m backend.main` |
+
+### 引擎架构（SRV 9 步流转）
+
+```
+math_utils   →  R / V / M_yield / M_cost / clamp  核心数学函数
+random_gen   →  LayeredRandom / SeededRandom       分层随机数
+data_models  →  SVector / GameState / Intent       数据模型
+srv_engine   →  SRVEngine / calculate_foresee      9步SRV引擎
+event_system →  EventSystem / EventRegistry        事件加载/筛选/权重
+tag_manager  →  TagManager                         标签涌现/消解
+scheduler    →  Scheduler                          事件调度
+gaokao       →  settle_gaokao / predict_gaokao_tier 高考结算
+game_factory →  GameFactory / SaveManager          游戏创建/存档
+```
+
+### 三大标签体系（v1）
+
+| 体系 | 注册器 | 数据目录 |
+|------|-------|---------|
+| 职业路径 | CareerRegistry | events/data/careers/ |
+| 家庭路径 | FamilyRegistry | events/data/family_paths/ |
+| 社交路径 | SocialRegistry | events/data/social_paths/ |
+
+### 路由
+
+| 路由 | 职责 |
+|------|------|
+| `game.router` | 创建游戏、提交意图、高考预测/结算、步骤执行、存档管理 |
+| `replay.router` | 事件日志、结局总结、旁白回顾 |
+
+---
+
+## 二、微信小程序（miniapp/）— 生产端主力
+
+| 项 | 决策 |
+|---|------|
+| 框架 | 原生微信小程序（WXML / WXSS / JS）|
+| 通信 | `wx.request` + JWT token |
+| API 基址 | 开发：`http://localhost:8000`；生产：CloudBase 公网域名 |
+| 测试 | Jest mock wx.request |
+| API 封装 | `utils/api.js` 统一封装 |
+
+### 页面流
+
+```
+splash → index (首页/tab) → init (创建角色) → gaokao (高考)
+  │                                                 ↓
+  └──────────────────── game (主循环) ←──────────────┘
+                             ↓
+                         ending (结局)
+                             ↓
+                        replay (回忆/tab)
+```
+
+### 组件（与 web 端同名同构）
+
+| 组件 | 用途 |
+|------|------|
+| stat-panel | 五维属性面板 |
+| event-card | 事件选项卡片 |
+| foresee-modal | 代价预览弹窗 |
+| narration-bubble | AI 旁白气泡 |
+
+---
+
+## 三、Web 端（web/）— 开发预览 + 管理后台
+
+| 项 | 决策 |
+|---|------|
+| 框架 | Vite 8 + React 19 + TypeScript 6 |
+| 状态管理 | Zustand 5 |
+| 路由 | react-router-dom 7 |
+| 通信 | fetch API → `http://localhost:8000` |
+| API 封装 | `src/api/index.ts` 统一封装 |
+| 端口 | Vite 默认 5173（自动 fallback） |
+| 启动 | `cd web && npx vite` |
+
+### 页面流（与小程序完全一致）
+
+```
+Splash → Home → Init → Gaokao → Game → Ending → Replay
+```
+
+### 页面组件
+
+| 页面 | 文件 |
+|------|------|
+| Splash | pages/Splash/Splash.tsx |
+| Home | pages/Home/Home.tsx |
+| Init | pages/Init/Init.tsx |
+| Gaokao | pages/Gaokao/Gaokao.tsx |
+| Game | pages/Game/Game.tsx |
+| Ending | pages/Ending/Ending.tsx |
+| Replay | pages/Replay/Replay.tsx |
+
+### 组件（与小程序同名同构）
+
+| 组件 | 文件 |
+|------|------|
+| LoadingOverlay | 加载遮罩 |
+| Toast | 消息提示 |
+| Modal | 通用弹窗 |
+| StatPanel | 五维属性面板 |
+| EventCard | 事件选项卡片 |
+| ForeseeModal | 代价预览弹窗 |
+| NarrationBubble | AI 旁白气泡 |
+
+### 子应用
+
+| 路径 | 用途 |
+|------|------|
+| `/` (player/) | 玩家端 SPA |
+| `/admin/` | 管理后台（独立 HTML，26KB） |
+
+---
+
+## 四、共享 API 契约
+
+miniapp 和 web 共享完全相同的 API 契约，无差异化处理：
+
+| 端点 | 方法 | 用途 |
+|------|------|------|
+| `/game/new` | POST | 创建新游戏 |
+| `/game/state/{id}` | GET | 获取游戏状态 |
+| `/game/saves` | GET | 存档列表 |
+| `/game/step/intent` | POST | 提交意图，获取候选事件 |
+| `/game/step/foresee` | POST | 事件代价预览 |
+| `/game/step/execute` | POST | 执行选定事件 |
+| `/game/gaokao/foresee` | POST | 高考成功率预览 |
+| `/game/gaokao/execute` | POST | 高考结算 |
+| `/replay/log/{id}` | GET | 事件日志 |
+| `/replay/ending/{id}` | GET | 结局总结 |
+| `/replay/narrations/{id}` | GET | AI 旁白列表 |
+
+---
+
+## 五、开发路径
+
+| 阶段 | 内容 | 状态 |
+|------|------|------|
+| P0 | 本地全栈（backend + web + miniapp 联调）| ✅ 当前 |
+| P1 | 小程序真机联调 | 待开始 |
+| P2 | 上云部署（CloudBase Run）| 待开始 |
+| P3 | AI 接入（真实 LLM 替换 Mock）| 待开始 |
+| P4 | 优化与压测 | 待开始 |
+
+---
+
+## 六、设计原则
+
+1. **双端同构**：miniapp 和 web 共享页面流、组件结构、API 契约。一端变更即两端受益。
+2. **无状态 API**：后端不存会话，game_id 即状态凭证。
+3. **SRV 引擎独立**：核心数学纯函数，不依赖 HTTP 层，可直接单测。
+4. **事件驱动配置**：所有事件数据为 JSON 文件，策划可直接编辑无需改代码。
+5. **本地优先开发**：SQLite + Mock AI = 零外部依赖可全流程跑通。
+
+---
+
+> 更新日期：2026-06-01

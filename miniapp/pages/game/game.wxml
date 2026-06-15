@@ -1,0 +1,292 @@
+<view class="game-page">
+  <!-- 顶部导航栏 -->
+  <view class="game-nav">
+    <text class="nav-title">模拟人生</text>
+    <view class="nav-actions">
+      <text class="nav-btn" bindtap="onGoToReplay">📜回忆</text>
+      <text class="nav-btn" bindtap="onSettings">⚙️</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading && !gameState}}" class="loading-area">
+    <view class="skeleton-row" wx:for="{{5}}" wx:key="*this">
+      <view class="skeleton-bar" style="width: {{80 - index * 10}}%; height: 20rpx; background: #1c2d54; border-radius: 4rpx; margin-bottom: 12rpx;"></view>
+    </view>
+  </view>
+
+  <!-- 错误态 -->
+  <view wx:elif="{{error}}" class="error-area">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">{{error}}</text>
+    <button class="btn btn-secondary" bindtap="_loadGameState">重试</button>
+  </view>
+
+  <!-- 游戏已结束 -->
+  <view wx:elif="{{gameOver}}" class="gameover-notice">
+    <view class="gameover-card card">
+      <text class="gameover-icon">🌅</text>
+      <text class="gameover-title">人生终章</text>
+      <text class="gameover-reason">{{gameOverReason === 'natural' ? '自然终老' : gameOverReason}}</text>
+      <button class="btn btn-primary" bindtap="onGoToEnding">查看结局</button>
+    </view>
+  </view>
+
+  <!-- ====== 正常游戏态 ====== -->
+  <block wx:else>
+    <!-- 状态面板（所有子状态共享） -->
+    <stat-panel
+      name="{{gameState.character_name}}"
+      age="{{gameState.age}}"
+      sVector="{{gameState.s_vector}}"
+      tags="{{gameState.tags}}"
+      careerLevel="{{gameState.career_level}}"
+      education="{{gameState.education}}"
+      studentCategory="{{gameState.student_category}}"
+      housingState="{{gameState.housing_state}}"
+      vehicleState="{{gameState.vehicle_state}}"
+      parentsState="{{gameState.parents_state}}"
+      modifierSummary="{{modifierSummary}}"
+      compact="{{subState !== 'intent'}}"
+    />
+
+    <!-- 家庭计时器警告 -->
+    <view class="timer-warning" wx:if="{{familyTimerWarning && subState === 'intent'}}">
+      <text class="timer-icon {{gameState.family_timer >= 5 ? 'timer-red' : 'timer-yellow'}}">
+        🕐 家庭计时器: {{gameState.family_timer}}/5
+      </text>
+    </view>
+
+    <!-- (v5) 毕业季预警 — 按学历显示不同年限 -->
+    <view class="grad-imminent-banner" wx:if="{{graduationImminent && subState === 'intent'}}">
+      <text class="grad-imminent-icon">🎓</text>
+      <text class="grad-imminent-text">
+        {{educationLabel || '本科'}}毕业季将至！要求 {{yearsRequired || '4.0'}} 年，仅剩 {{yearsRemaining}} 年，注意所选事件耗时
+      </text>
+    </view>
+
+    <!-- ====== 5a: 意图选择 ====== -->
+    <view class="intent-area" wx:if="{{subState === 'intent'}}">
+      <text class="section-title">选择你的人生重心</text>
+
+      <!-- 第一行 3 个 -->
+      <view class="intent-row">
+        <view
+          class="intent-btn card-hover {{selectedIntent === item.value ? 'intent-selected' : ''}}"
+          wx:for="{{intents}}"
+          wx:key="key"
+          wx:if="{{index < 3}}"
+          data-intent="{{item.value}}"
+          bindtap="onSelectIntent"
+        >
+          <text class="intent-icon">{{item.icon}}</text>
+          <text class="intent-label">{{item.label}}</text>
+        </view>
+      </view>
+
+      <!-- 第二行 2 个 -->
+      <view class="intent-row intent-row-2">
+        <view
+          class="intent-btn card-hover {{selectedIntent === item.value ? 'intent-selected' : ''}}"
+          wx:for="{{intents}}"
+          wx:key="key"
+          wx:if="{{index >= 3}}"
+          data-intent="{{item.value}}"
+          bindtap="onSelectIntent"
+        >
+          <text class="intent-icon">{{item.icon}}</text>
+          <text class="intent-label">{{item.label}}</text>
+          <text class="intent-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ====== 5b: 事件选择 ====== -->
+    <view class="select-area" wx:if="{{subState === 'select'}}">
+      <view class="select-header">
+        <text class="back-btn" bindtap="onBackToIntent">← 返回</text>
+        <text class="current-intent">{{selectedIntent}}</text>
+      </view>
+
+      <text class="section-title">选择一个机遇：</text>
+
+      <view class="candidates">
+        <event-card
+          wx:for="{{candidates}}"
+          wx:key="event_id"
+          event="{{item}}"
+          disabled="{{false}}"
+          bindselect="onSelectEvent"
+        />
+      </view>
+
+      <!-- 空状态 -->
+      <view class="empty-state" wx:if="{{candidates.length === 0}}">
+        <text class="empty-text">🤔 似乎一切都很平静...</text>
+        <text class="empty-sub">换个意图试试？</text>
+      </view>
+    </view>
+
+    <!-- ====== 5c: 推演弹窗（叠在 select 上看） ====== -->
+    <foresee-modal
+      visible="{{showForeseeModal}}"
+      event="{{selectedEvent}}"
+      gameId="{{gameState.game_id}}"
+      bindconfirm="onForeseeConfirm"
+      bindcancel="onForeseeCancel"
+    />
+
+    <!-- ====== 5d: 结算态 ====== -->
+    <view class="settlement-area" wx:if="{{subState === 'settlement'}}">
+      <!-- 结果文字 -->
+      <view class="settlement-result animate-bounce-in">
+        <text class="result-text {{settlementResult.success ? 'color-green' : 'color-red'}}">
+          {{settlementResult.success ? '✅ 成功！' : '❌ 失败'}}
+        </text>
+        <text class="result-name">{{settlementResult.event_name || selectedEvent.event_name}}</text>
+      </view>
+
+      <!-- 属性变化 -->
+      <view class="settlement-deltas {{settlementAnimStep >= 1 ? 'visible' : ''}}" wx:if="{{settlementResult}}">
+        <text class="delta-text">{{settlementResult.delta_summary}}</text>
+        <!-- (v6) 学历加成提示 -->
+        <text class="edu-bonus-note" wx:if="{{educationBonus}}">🎓 学历加成生效 · 每维度 +{{educationBonus.amount}}</text>
+      </view>
+
+      <!-- 新记录卡片 -->
+      <view class="record-card card {{settlementAnimStep >= 2 ? 'animate-slide-up' : ''}}" wx:if="{{settlementResult}}">
+        <view class="record-header {{settlementResult.success ? 'border-green' : 'border-red'}}">
+          <text class="record-age">📅 {{recordAgeText}}岁</text>
+          <text class="record-effort">投入 {{recordEffortText}}</text>
+          <text class="record-status {{settlementResult.success ? 'color-green' : 'color-red'}}">
+            {{settlementResult.success ? '[成功]' : '[失败]'}}
+          </text>
+        </view>
+        <text class="record-summary">{{settlementResult.delta_summary}}</text>
+      </view>
+
+      <!-- 微事件（软性天意） -->
+      <view class="micro-event animate-slide-up" wx:if="{{showMicroEvent && microEvent}}">
+        <view class="micro-card">
+          <text class="micro-icon">🍜</text>
+          <view class="micro-text">
+            <text class="micro-name">{{microEvent.event_name || '偶然事件'}}</text>
+            <text class="micro-desc" wx:if="{{microEvent.description}}">{{microEvent.description}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 旁白 -->
+      <narration-bubble
+        wx:for="{{settlementNarrations}}"
+        wx:key="narrator_name"
+        narration="{{item}}"
+        wx:if="{{settlementAnimStep >= 3}}"
+      />
+
+      <!-- 继续按钮 -->
+      <view class="continue-area" wx:if="{{settlementAnimStep >= 3}}">
+        <button class="btn btn-primary continue-btn" bindtap="onContinueAfterSettlement">
+          继续下一步
+        </button>
+        <text class="auto-hint text-muted">3秒后自动继续</text>
+      </view>
+    </view>
+
+    <!-- ====== 5e: 红线态 ====== -->
+    <view class="redline-area" wx:if="{{subState === 'redline'}}">
+      <!-- 红色横幅 -->
+      <view class="redline-banner pulse-red">
+        <text class="redline-banner-text">⚠️ 危机降临！</text>
+      </view>
+
+      <!-- 危机事件 -->
+      <view class="redline-card card" wx:if="{{redlineEvent}}">
+        <view class="redline-header">
+          <text class="redline-icon">🚨</text>
+          <text class="redline-name">{{redlineEvent.event_name}}</text>
+          <text class="risk-tag risk-high">🔴 危机</text>
+        </view>
+        <text class="redline-desc">{{redlineEvent.description}}</text>
+
+        <text class="redline-prompt">选择你的应对策略：</text>
+
+        <!-- A/B 两个选项 -->
+        <view class="redline-options">
+          <view class="redline-option card-hover" bindtap="onSelectRedlineOption">
+            <text class="option-label">A. {{redlineEvent.choice_a_label || '积极应对'}}</text>
+            <text class="option-delta" wx:if="{{redlineEvent.choice_a_delta}}">{{redlineEvent.choice_a_delta}}</text>
+          </view>
+          <view class="redline-option card-hover" bindtap="onSelectRedlineOption">
+            <text class="option-label">B. {{redlineEvent.choice_b_label || '保守防御'}}</text>
+            <text class="option-delta" wx:if="{{redlineEvent.choice_b_delta}}">{{redlineEvent.choice_b_delta}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 红线推演弹窗 -->
+      <foresee-modal
+        visible="{{showRedlineForesee}}"
+        event="{{redlineEvent}}"
+        gameId="{{gameState.game_id}}"
+        bindconfirm="onForeseeConfirm"
+        bindcancel="onForeseeCancel"
+      />
+    </view>
+
+    <!-- 阶段报告弹窗 -->
+    <view class="stage-report-mask" wx:if="{{showStageReport}}" bindtap="onDismissStageReport">
+      <view class="stage-report-card animate-bounce-in" catchtap="">
+        <text class="stage-title">📋 阶段报告</text>
+        <view class="stage-body">
+          <text class="stage-text">{{stageReport || '岁月如梭，人生在悄然变化...'}}</text>
+        </view>
+        <button class="btn btn-secondary" bindtap="onDismissStageReport">关闭</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- (v4) 毕业弹窗 -->
+  <view class="modal-mask" wx:if="{{showGraduation}}" bindtap="onCloseGraduation">
+    <view class="modal-card" catchtap="" style="max-width:380px;padding:20px;text-align:center;">
+      <text style="font-size:48px;">🎓</text>
+      <text style="font-size:20px;font-weight:700;display:block;margin:8px 0;">毕业季</text>
+      <text style="font-size:13px;color:#a0a0b0;">你已完成学业，是时候做出选择了</text>
+      
+      <view wx:if="{{!gradChoice}}" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+        <view class="card card-hover" bindtap="onGradChoice" data-choice="study" style="display:flex;align-items:center;gap:12px;padding:14px;margin:0;">
+          <text style="font-size:28px;">📚</text>
+          <view><text style="font-size:14px;font-weight:600;display:block;">继续深造</text><text style="font-size:11px;color:#808090;">攻读更高学位</text></view>
+        </view>
+        <view class="card card-hover" bindtap="onGradChoice" data-choice="work" style="display:flex;align-items:center;gap:12px;padding:14px;margin:0;">
+          <text style="font-size:28px;">💼</text>
+          <view><text style="font-size:14px;font-weight:600;display:block;">进入职场</text><text style="font-size:11px;color:#808090;">选择职业入职</text></view>
+        </view>
+        <button class="btn btn-ghost" bindtap="onCloseGraduation">再想想</button>
+      </view>
+
+      <block wx:if="{{gradChoice === 'study'}}">
+        <text style="font-size:13px;color:#a0a0b0;margin:8px 0;">选择新门类</text>
+        <view style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <view wx:for="{{["理工科技","医药卫生","教育人文","政法公管","经济商科","实用技能"]}}" wx:key="*this"
+            data-key="{{item}}" bindtap="onGradSelCat"
+            style="padding:8px 12px;border-radius:8px;font-size:12px;background:{{gradNewCategory===item?"#1a3a5e":"#16213e"}};border:2px solid {{gradNewCategory===item?"#4fc3f7":"transparent"}};">
+            {{item}}  </view>
+        </view>
+        <button class="btn btn-primary" style="width:100%;" bindtap="onGradConfirm">确认升学</button>
+      </block>
+
+      <block wx:if="{{gradChoice === 'work'}}">
+        <text style="font-size:13px;color:#a0a0b0;margin:8px 0;">选择职业</text>
+        <view style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px;">
+          <view wx:for="{{gradCareers}}" wx:key="*this"
+            bindtap="onGradSelCareer" data-id="{{item}}"
+            style="padding:10px;border-radius:8px;font-size:13px;background:{{gradCareerId===item?"#1a3a5e":"#16213e"}};border:2px solid {{gradCareerId===item?"#4fc3f7":"transparent"}};">
+            {{item}}
+          </view>
+        </view>
+        <button class="btn btn-primary" style="width:100%;" disabled="{{!gradCareerId}}" bindtap="onGradConfirm">确认入职</button>
+      </block>
+    </view>
+  </view>
+</view>

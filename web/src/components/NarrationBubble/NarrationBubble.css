@@ -1,0 +1,62 @@
+.narration-bubble {
+  position: relative;
+  background: var(--bg-card, #16213e);
+  border-left: 3px solid #ffd54f;
+  border-radius: 12px;
+  padding: 16px 16px 16px 20px;
+  margin-bottom: 12px;
+}
+
+.narration-quote {
+  font-size: 32px;
+  color: #ffd54f;
+  line-height: 1;
+  opacity: 0.5;
+  font-family: Georgia, serif;
+}
+
+.narration-quote.end {
+  text-align: right;
+}
+
+.narration-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.narration-role {
+  font-size: 13px;
+  color: #ffd54f;
+  font-weight: 600;
+}
+
+.narration-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.narration-rel {
+  font-size: 12px;
+  color: #f0f0f0;
+}
+
+.narration-emotion {
+  font-size: 16px;
+}
+
+.narration-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #ffffff;
+  margin: 8px 0;
+}
+
+.narration-ai-badge {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: inline-block;
+}

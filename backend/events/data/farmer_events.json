@@ -1,0 +1,379 @@
+[
+  {
+    "event_id": "evt_farmer_weather_disaster",
+    "event_name": "气候异常冲击",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:"
+      ],
+      "age_range": [
+        18,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:farmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力应对极端气候对作物的影响",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -15,
+        "W": -10,
+        "E": -5
+      },
+      "yield_on_success": {
+        "W": 8,
+        "S_val": 10,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -18,
+        "S_val": -5,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_harvest_season",
+    "event_name": "丰收季节",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:"
+      ],
+      "age_range": [
+        18,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:farmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力组织收获工作",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -12,
+        "W": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 15,
+        "S_val": 5,
+        "I": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "T": -5,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_subsidy_application",
+    "event_name": "农业补贴申领",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:"
+      ],
+      "age_range": [
+        22,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:farmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力申请农业补贴",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -6,
+        "W": -2,
+        "I": -3
+      },
+      "yield_on_success": {
+        "W": 12,
+        "S_val": 5,
+        "I": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -4,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_ecommerce",
+    "event_name": "农产品电商试水",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:farmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力开拓电商销售渠道",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -8,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 18,
+        "S_val": 8,
+        "I": 10,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "I": -5,
+        "T": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_organic_cert",
+    "event_name": "有机认证申请",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:specialized",
+        "career:farmer:cooperative",
+        "career:farmer:entrepreneur"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 25
+        },
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 14,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:farmer:specialized",
+        "career:farmer:cooperative",
+        "career:farmer:entrepreneur"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力申请有机认证",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "W": -10,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "W": 12,
+        "I": 10,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "W": -10,
+        "I": -8,
+        "T": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_farmer_tech_training",
+    "event_name": "农业技术培训",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:farmer:"
+      ],
+      "age_range": [
+        20,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:farmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力学习现代农业技术",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -8,
+        "W": -3
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 5,
+        "W": 3,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

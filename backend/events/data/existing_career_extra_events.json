@@ -1,0 +1,1246 @@
+[
+  {
+    "event_id": "evt_teacher_open_class",
+    "event_name": "公开课展示",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:teacher:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:teacher:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力准备公开课教学",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "教研组长",
+      "narrator_name": "李老师",
+      "relationship": "同事",
+      "tone": "critical"
+    },
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "I": -5
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_teacher_student_counseling",
+    "event_name": "学生心理疏导",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:teacher:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:teacher:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力疏导学生心理问题",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "I": 10,
+        "E": 8,
+        "S_val": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "E": -5,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_teacher_teaching_reform",
+    "event_name": "教学改革方案",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:teacher:senior",
+        "career:teacher:expert",
+        "career:teacher:principal"
+      ],
+      "age_range": [
+        28,
+        60
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 40
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:teacher:senior",
+        "career:teacher:expert",
+        "career:teacher:principal"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力推进教学改革",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 10,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_teacher_parent_meeting_conflict",
+    "event_name": "家校冲突调解",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:teacher:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:teacher:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力调解家校矛盾",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -7,
+        "E": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "E": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "E": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_doctor_night_shift",
+    "event_name": "连续夜班",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:doctor:"
+      ],
+      "age_range": [
+        24,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 4,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.16,
+      "career_stage_scope": [
+        "career:doctor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力坚守夜班岗位",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 8,
+        "S_val": 5,
+        "I": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "E": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_doctor_rare_case",
+    "event_name": "罕见病例会诊",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:doctor:"
+      ],
+      "age_range": [
+        26,
+        65
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 35
+        }
+      },
+      "priority": 8,
+      "cooldown_steps": 12,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.08,
+      "career_stage_scope": [
+        "career:doctor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力攻克罕见病例",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "患者家属",
+      "narrator_name": "家属代表",
+      "relationship": "患者家属",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "I": -8,
+        "E": -5
+      },
+      "yield_on_success": {
+        "S_val": 18,
+        "I": 15,
+        "W": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -10,
+        "E": -8,
+        "S_val": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_doctor_medical_dispute",
+    "event_name": "医患纠纷处理",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:doctor:"
+      ],
+      "age_range": [
+        24,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 14,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.07,
+      "career_stage_scope": [
+        "career:doctor:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力妥善处理医患纠纷",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.4,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -12,
+        "E": -8,
+        "I": -8,
+        "W": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "E": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -12,
+        "E": -8,
+        "I": -10,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_doctor_research_paper",
+    "event_name": "医学研究论文",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:doctor:attending",
+        "career:doctor:deputy_chief",
+        "career:doctor:chief",
+        "career:doctor:director"
+      ],
+      "age_range": [
+        28,
+        65
+      ],
+      "stat_conditions": {
+        "I": {
+          "min": 50
+        }
+      },
+      "priority": 7,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:doctor:attending",
+        "career:doctor:deputy_chief",
+        "career:doctor:chief",
+        "career:doctor:director"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.4,
+    "choice_summary_template": "投入{0}精力撰写医学研究论文",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -15,
+        "W": -3,
+        "I": -8
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "I": -8,
+        "T": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_programmer_online_incident",
+    "event_name": "线上生产事故",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:programmer:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 9,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:programmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力紧急修复线上事故",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "I": -5,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 5,
+        "I": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "S_val": -10,
+        "W": -8,
+        "I": -8,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_programmer_tech_sharing",
+    "event_name": "技术分享讲座",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:programmer:"
+      ],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 30
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:programmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "投入{0}精力准备技术分享",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -6,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "I": 8,
+        "W": 3,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "S_val": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_programmer_open_source",
+    "event_name": "开源项目贡献",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:programmer:"
+      ],
+      "age_range": [
+        22,
+        50
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:programmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力为开源社区做贡献",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -10,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 12,
+        "W": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "I": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_programmer_crunch_time",
+    "event_name": "上线前通宵冲刺",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:programmer:"
+      ],
+      "age_range": [
+        22,
+        45
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:programmer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力进行上线前最后冲刺",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -15,
+        "E": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 12,
+        "S_val": 8,
+        "I": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "T": -5,
+        "E": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_delivery_rider_bad_weather",
+    "event_name": "恶劣天气配送",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:delivery_rider:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 5,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.15,
+      "career_stage_scope": [
+        "career:delivery_rider:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力在恶劣天气中坚持配送",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -10,
+        "E": -3
+      },
+      "yield_on_success": {
+        "W": 8,
+        "I": 5,
+        "S_val": 3,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -3,
+        "T": -3,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_delivery_rider_customer_dispute",
+    "event_name": "客户纠纷处理",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:delivery_rider:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.14,
+      "career_stage_scope": [
+        "career:delivery_rider:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力妥善处理客户投诉",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "E": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "S_val": 3,
+        "I": 5,
+        "E": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "S_val": -5,
+        "I": -5,
+        "E": -3,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_delivery_rider_efficiency_boost",
+    "event_name": "效率路线优化",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:delivery_rider:"
+      ],
+      "age_range": [
+        18,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 6,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:delivery_rider:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力学习最优配送路线",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5
+      },
+      "yield_on_success": {
+        "W": 8,
+        "T": 5,
+        "I": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -2
+      },
+      "iq_dependency": 0.75,
+      "career_score": 5
+    },
+    "outcomes": {},
+    "risk_level": "low",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_delivery_rider_side_hustle",
+    "event_name": "配送之外的出路",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:delivery_rider:"
+      ],
+      "age_range": [
+        20,
+        50
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 15
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:delivery_rider:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力探索职业转型方向",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -10,
+        "W": -3,
+        "I": -5
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 5,
+        "W": 5,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_freelancer_client_hunt",
+    "event_name": "高价值客户争取",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:freelancer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:freelancer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.25,
+    "choice_summary_template": "投入{0}精力争取高价值客户",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.45,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -10,
+        "W": -5,
+        "I": -5
+      },
+      "yield_on_success": {
+        "W": 18,
+        "S_val": 8,
+        "I": 8,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_freelancer_project_crisis",
+    "event_name": "项目延期危机",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:freelancer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 8,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.12,
+      "career_stage_scope": [
+        "career:freelancer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力补救延期项目",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -12,
+        "I": -8,
+        "E": -3
+      },
+      "yield_on_success": {
+        "S_val": 8,
+        "W": 5,
+        "I": 5,
+        "career_points": 22
+      },
+      "yield_on_fail": {
+        "W": -8,
+        "S_val": -8,
+        "I": -5,
+        "career_points": -5
+      },
+      "iq_dependency": 0.75,
+      "career_score": 12
+    },
+    "outcomes": {},
+    "risk_level": "high",
+    "event_tags": [
+      "career",
+      "high_stakes"
+    ]
+  },
+  {
+    "event_id": "evt_freelancer_portfolio_build",
+    "event_name": "代表作品打磨",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:freelancer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {},
+      "priority": 7,
+      "cooldown_steps": 8,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:freelancer:"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "投入{0}精力打造个人代表作",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -12,
+        "I": -5,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 12,
+        "I": 10,
+        "W": 8,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "T": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  },
+  {
+    "event_id": "evt_freelancer_isolation",
+    "event_name": "自由职业的孤独感",
+    "pool": "career_high_pressure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "tag_prefix_match": [
+        "career:freelancer:"
+      ],
+      "age_range": [
+        22,
+        60
+      ],
+      "stat_conditions": {
+        "E": {
+          "max": 65
+        }
+      },
+      "priority": 6,
+      "cooldown_steps": 10,
+      "life_stages": [],
+      "appearance_mode": "probabilistic",
+      "appearance_probability": 0.1,
+      "career_stage_scope": [
+        "career:freelancer:"
+      ]
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "💼 搏杀场"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "投入{0}精力应对独自工作的孤独",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.65,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.88,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "I": 10,
+        "T": 3,
+        "career_points": 15
+      },
+      "yield_on_fail": {
+        "E": -5,
+        "I": -5,
+        "career_points": -3
+      },
+      "iq_dependency": 0.75,
+      "career_score": 8
+    },
+    "outcomes": {},
+    "risk_level": "medium",
+    "event_tags": [
+      "career"
+    ]
+  }
+]

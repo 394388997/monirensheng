@@ -1,0 +1,68 @@
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-graduation, 9500);
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.tutorial-card {
+  background: var(--bg-card, #16213e);
+  border-radius: 20px;
+  padding: 32px 24px 24px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+}
+
+.tutorial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tutorial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2a2a4a;
+  transition: background 0.3s;
+}
+.tutorial-dot.active { background: #4fc3f7; box-shadow: 0 0 8px rgba(79,195,247,0.5); }
+.tutorial-dot.done { background: #66bb6a; }
+
+.tutorial-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.tutorial-desc {
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.tutorial-tip {
+  font-size: 12px;
+  color: #ffa726;
+  background: rgba(255,167,38,0.1);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+}
+
+.tutorial-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

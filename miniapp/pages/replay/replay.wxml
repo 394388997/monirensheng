@@ -1,0 +1,94 @@
+<view class="replay-page">
+  <!-- 头部 -->
+  <view class="replay-header">
+    <text class="replay-title">人生回忆</text>
+    <text class="replay-count" wx:if="{{!loading}}">共 {{total}} 条记录</text>
+  </view>
+
+  <!-- 骨架屏 -->
+  <block wx:if="{{loading}}">
+    <view class="skeleton-card" wx:for="{{3}}" wx:key="*this">
+      <view class="skeleton-line" style="width: 60%;"></view>
+      <view class="skeleton-line" style="width: 80%;"></view>
+    </view>
+  </block>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{empty}}">
+    <text class="empty-icon">📜</text>
+    <text class="empty-text">还没有人生记录</text>
+    <text class="empty-sub">开始你的人生旅程吧</text>
+  </view>
+
+  <!-- 时间线 -->
+  <block wx:else>
+    <!-- 最近 5 条（带快照） -->
+    <view class="timeline-section" wx:if="{{logs.length > 0}}">
+      <text class="section-label">── 最近 ──</text>
+
+      <view
+        class="timeline-item {{item.success ? 'item-success' : 'item-fail'}}"
+        wx:for="{{logs}}"
+        wx:key="event_id"
+        wx:if="{{index < 5}}"
+        data-index="{{index}}"
+        bindtap="onToggleExpand"
+      >
+        <view class="item-header">
+          <text class="item-age">📅 {{item.ageText}}岁</text>
+          <text class="item-effort">投入 {{item.effortText}}</text>
+          <text class="item-status {{item.success ? 'color-green' : 'color-red'}}">
+            [{{item.success ? '成功' : '失败'}}]
+          </text>
+        </view>
+        <text class="item-name">{{item.event_name || item.event_id}}</text>
+        <text class="item-delta">{{item.delta_summary}}</text>
+
+        <!-- 展开快照 -->
+        <view class="item-snapshot animate-slide-up" wx:if="{{expandedIndex === index && item.s_before}}">
+          <text class="snapshot-label">当时状态：</text>
+          <text class="snapshot-values">{{item.snapshotText}}</text>
+          <text class="snapshot-tags" wx:if="{{item.tags_at_time && item.tags_at_time.length > 0}}">
+            标签：{{item.tags_at_time}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 更早的记录 -->
+    <view class="timeline-section" wx:if="{{logs.length > 5}}">
+      <text class="section-label">── 更早 ──</text>
+
+      <view
+        class="timeline-item {{item.success ? 'item-success' : 'item-fail'}} older-item"
+        wx:for="{{logs}}"
+        wx:key="event_id"
+        wx:if="{{index >= 5}}"
+      >
+        <text class="item-age">📅 {{item.ageText}}岁</text>
+        <text class="item-name">{{item.event_name || item.event_id}}</text>
+        <text class="item-effort-text">投入 {{item.effortText}}</text>
+        <text class="item-status {{item.success ? 'color-green' : 'color-red'}}">
+          [{{item.success ? '成功' : '失败'}}]
+        </text>
+        <text class="item-delta text-sm">{{item.delta_summary}}</text>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{hasMore}}">
+      <button
+        class="btn btn-ghost"
+        loading="{{loadingMore}}"
+        bindtap="onLoadMore"
+      >
+        加载更多
+      </button>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && logs.length > 0}}">
+      <text class="text-muted">── 已加载全部记录 ──</text>
+    </view>
+  </block>
+</view>

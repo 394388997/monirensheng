@@ -1,0 +1,236 @@
+[
+  {
+    "event_id": "evt_student_graduate_l0",
+    "event_name": "本科毕业",
+    "pool": "gaokao",
+    "trigger": {
+      "required_tags": [
+        "career:student:0"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "career_stage_scope": [
+        "career:student:0"
+      ],
+      "education_levels": [
+        "bachelor"
+      ],
+      "age_range": [
+        20,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "university",
+        "early_career"
+      ],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力完成本科学业",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "大学导师",
+      "narrator_name": "李教授",
+      "relationship": "师生",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -5
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "I": 8,
+        "W": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 15
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "university_graduate"
+      ],
+      "on_success_remove_tags": [
+        "career:student:0"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "education",
+      "milestone"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_graduate_l1",
+    "event_name": "硕士毕业",
+    "pool": "gaokao",
+    "trigger": {
+      "required_tags": [
+        "career:student:1"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "career_stage_scope": [
+        "career:student:1"
+      ],
+      "education_levels": [
+        "master"
+      ],
+      "age_range": [
+        22,
+        35
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "university",
+        "early_career"
+      ],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力完成硕士学业",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "研究生导师",
+      "narrator_name": "王教授",
+      "relationship": "导师",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -8
+      },
+      "yield_on_success": {
+        "S_val": 15,
+        "I": 12,
+        "W": 8,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.15,
+      "career_score": 20
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "university_graduate"
+      ],
+      "on_success_remove_tags": [
+        "career:student:1"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "education",
+      "milestone"
+    ],
+    "risk_level": "low"
+  },
+  {
+    "event_id": "evt_student_graduate_l2",
+    "event_name": "博士毕业",
+    "pool": "gaokao",
+    "trigger": {
+      "required_tags": [
+        "career:student:2"
+      ],
+      "forbidden_tags": [],
+      "tag_prefix_match": [],
+      "career_stage_scope": [
+        "career:student:2"
+      ],
+      "education_levels": [
+        "doctor"
+      ],
+      "age_range": [
+        25,
+        40
+      ],
+      "stat_conditions": {},
+      "priority": 10,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "university",
+        "early_career"
+      ],
+      "appearance_mode": "always",
+      "appearance_probability": 1.0
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "📈 晋升积累"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "投入{0}精力完成博士学业",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "博导",
+      "narrator_name": "陈院士",
+      "relationship": "导师",
+      "tone": "warm"
+    },
+    "mechanics": {
+      "base_success_rate": 0.85,
+      "effort_bonus_max": 0.1,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -10
+      },
+      "yield_on_success": {
+        "S_val": 20,
+        "I": 15,
+        "W": 10,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.2,
+      "career_score": 25
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "university_graduate"
+      ],
+      "on_success_remove_tags": [
+        "career:student:2"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "event_tags": [
+      "education",
+      "milestone"
+    ],
+    "risk_level": "low"
+  }
+]

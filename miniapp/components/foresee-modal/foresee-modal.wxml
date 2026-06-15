@@ -1,0 +1,137 @@
+<view class="foresee-modal {{visible ? 'visible' : ''}}" wx:if="{{visible}}" bindtap="onClose">
+  <view class="mask"></view>
+  <view class="modal-content animate-slide-up" catchtap="">
+    <!-- 头部 -->
+    <view class="modal-header">
+      <text class="modal-title">⚡ 事件推演</text>
+      <text class="modal-close" bindtap="onClose">✕</text>
+    </view>
+
+    <!-- 事件名 -->
+    <view class="event-summary" wx:if="{{event}}">
+      <text class="event-icon">{{event.event_name}}</text>
+    </view>
+
+    <!-- (v5) 毕业季拦截横幅 — 努力换时间 + 执行后立刻毕业 -->
+    <view class="grad-banner {{showGradBanner ? 'grad-show' : ''}}" wx:if="{{showGradBanner}}">
+      <text class="grad-icon">🎓</text>
+      <view class="grad-text-wrap">
+        <text class="grad-title">⚡ {{gradInfo.education_label || '本科'}}毕业冲刺！</text>
+        <text class="grad-desc">
+          此事件将刚好达到 {{gradInfo.years_required || '4.0'}} 年毕业年限，
+          时长已封顶至 {{gradInfo.max_allowed_time || '0'}} 年。
+        </text>
+        <text class="grad-hint">💡 提高投入度可降低风险，执行后自动触发毕业选择</text>
+      </view>
+    </view>
+
+    <!-- 骨架加载 -->
+    <block wx:if="{{loading}}">
+      <view class="skeleton-row" wx:for="{{4}}" wx:key="*this">
+        <view class="skeleton-bar" style="width:{{60+index*10}}%;"></view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <!-- (refactoring-v4) 成功率仪表盘 -->
+      <view class="foresee-section">
+        <text class="section-label">📊 成功率</text>
+        <view class="gauge-wrap">
+          <view class="gauge-ring">
+            <text class="gauge-value" style="color:{{rateColor}}">{{ratePercent}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- (refactoring-v3/v4) 暴击潜力 -->
+      <view class="foresee-section crit-section" wx:if="{{critPreview}}">
+        <text class="section-label">⚡ 暴击潜力</text>
+        <view class="crit-bolts">
+          <text wx:for="{{critBolts}}" wx:key="*this" class="bolt-on">⚡</text>
+          <text wx:for="{{5-critBolts}}" wx:key="*this" class="bolt-off">⚡</text>
+          <text class="crit-potential-text">{{critPreview.crit_factor*100}}%</text>
+        </view>
+        <view class="crit-probs">
+          <text class="crit-tier">小暴2x: {{critPreview.minor_prob*100}}%</text>
+          <text class="crit-tier">中暴4x: {{critPreview.major_prob*100}}%</text>
+          <text class="crit-tier">完美8x: {{critPreview.perfect_prob*100}}%</text>
+        </view>
+      </view>
+
+      <!-- 代价 -->
+      <view class="foresee-section" wx:if="{{foresee.cost}}">
+        <text class="section-label">📉 必然代价</text>
+        <view class="delta-list">
+          <text class="delta-item delta-negative" wx:for="{{dimKeys}}" wx:key="*this" wx:if="{{foresee.cost[item]}}">
+            {{dimIcons[item]}} {{foresee.cost[item]}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 成功收益 -->
+      <view class="foresee-section" wx:if="{{foresee.yield_success}}">
+        <text class="section-label">✅ 成功预期{{critPreview ? ' × 暴击可能' : ''}}</text>
+        <view class="delta-list">
+          <text class="delta-item delta-positive" wx:for="{{dimKeys}}" wx:key="*this" wx:if="{{foresee.yield_success[item]}}">
+            {{dimIcons[item]}} {{foresee.yield_success[item]}}~{{foresee.yield_success[item]*8}}
+          </text>
+        </view>
+      </view>
+
+      <!-- (v6) 学历加成提示 -->
+      <view class="foresee-section edu-bonus-section" wx:if="{{foresee.education_bonus}}">
+        <text class="section-label" style="color:#ba68c8">🎓 学历加成</text>
+        <text class="edu-bonus-text">{{foresee.education_bonus.level === 'master' ? '🎓 硕士' : foresee.education_bonus.level === 'doctor' ? '🎓 博士' : ''}} · 每维度 +{{foresee.education_bonus.amount}}（{{foresee.education_bonus.dims}}）</text>
+      </view>
+
+      <!-- 失败预期 -->
+      <view class="foresee-section" wx:if="{{foresee.yield_fail}}">
+        <text class="section-label">❌ 失败预期</text>
+        <view class="delta-list">
+          <text class="delta-item delta-negative" wx:for="{{dimKeys}}" wx:key="*this" wx:if="{{foresee.yield_fail[item]}}">
+            {{dimIcons[item]}} {{foresee.yield_fail[item]}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 年龄预估 -->
+      <view class="foresee-section time-section">
+        <text class="section-label">⏱ 预计消耗</text>
+        <text class="time-text">{{foresee.time_cost_years}}年 · 结束后约 {{foresee.age_after}}岁</text>
+      </view>
+    </block>
+
+    <!-- (refactoring-v2/v4) 时长滑块 -->
+    <view class="effort-slider-wrap">
+      <text class="effort-label" style="color:{{tColor}}">⏱ 时长 · {{timeYrs}}年</text>
+      <slider value="{{timeYrs}}" min="{{tMin}}" max="{{tMax}}" step="0.05"
+        activeColor="{{tColor}}" backgroundColor="#2a2a4a" block-size="18"
+        bindchange="onTimeChange"/>
+      <view class="effort-marks">
+        <text class="effort-mark">{{tMin}}</text>
+        <text class="effort-mark" style="color:#4fc3f7">{{tDef}}</text>
+        <text class="effort-mark">{{tMax}}</text>
+      </view>
+      <text class="effort-text" style="color:{{tColor}}">"{{tDesc}}"</text>
+    </view>
+
+    <!-- 投入度滑块 — 毕业季高亮 -->
+    <view class="effort-slider-wrap {{showGradBanner ? 'grad-effort' : ''}}">
+      <text class="effort-label" style="color:{{showGradBanner ? '#ba68c8' : '#a0a0b0'}}">💪 投入度 · {{effort*100}}% {{showGradBanner ? '⚡努力换时间' : ''}}</text>
+      <slider value="{{effort}}" min="0.1" max="1.0" step="0.1"
+        activeColor="#ba68c8" backgroundColor="#2a2a4a" block-size="18"
+        bindchange="onEffortChange"/>
+      <view class="effort-marks">
+        <text class="effort-mark">敷衍</text>
+        <text class="effort-mark">正常</text>
+        <text class="effort-mark">拼命</text>
+      </view>
+    </view>
+
+    <!-- 按钮 -->
+    <view class="modal-buttons">
+      <button class="btn btn-secondary" bindtap="onClose">返回重选</button>
+      <button class="btn btn-primary" bindtap="onConfirm">{{showGradBanner ? '⚡ 冲刺毕业' : '⚡ 确认执行'}}</button>
+    </view>
+  </view>
+</view>

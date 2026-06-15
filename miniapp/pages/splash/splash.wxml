@@ -1,0 +1,28 @@
+<view class="splash-page" bindtap="onTapScreen">
+  <view class="splash-content animate-fade-in">
+    <!-- Logo 区 -->
+    <view class="logo-area">
+      <text class="logo-icon">🌊</text>
+      <text class="logo-title">模拟人生</text>
+      <text class="logo-subtitle">Destiny Engine</text>
+    </view>
+
+    <!-- Slogan -->
+    <view class="slogan">
+      <text class="slogan-text">── 你的人生，你来选择 ──</text>
+    </view>
+
+    <!-- 加载条 -->
+    <view class="loading-area">
+      <view class="loading-bar">
+        <view class="loading-fill" style="width: {{progress}}%;"></view>
+      </view>
+    </view>
+
+    <!-- 提示 -->
+    <view class="hint">
+      <text class="hint-text" wx:if="{{countdown > 0}}">{{countdown}}秒后自动进入</text>
+      <text class="hint-text" wx:else>点击任意位置进入</text>
+    </view>
+  </view>
+</view>

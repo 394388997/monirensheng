@@ -1,0 +1,87 @@
+.identity-pool {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  padding: 6px 0;
+}
+
+.identity-module {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 8px 6px 6px;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  border: 1px solid transparent;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+.identity-module:hover {
+  box-shadow: 0 4px 16px rgba(79,195,247,0.12);
+  border-color: rgba(79,195,247,0.2);
+}
+.identity-module:active {
+  transform: scale(0.96);
+  transition: transform 0.08s var(--ease-press);
+}
+.identity-module.flipped:active {
+  transform: rotateY(180deg) scale(0.96);
+}
+
+.identity-module.flipped { transform: rotateY(180deg); }
+
+.identity-front, .identity-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  backface-visibility: hidden;
+}
+
+.identity-front { width: 100%; }
+.identity-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateY(180deg);
+  padding: 6px;
+}
+
+.identity-icon { font-size: 14px; }
+.identity-label { font-size: 11px; font-weight: 600; color: #ffffff; text-align: center; word-break: break-all; }
+.identity-sub { font-size: 9px; color: var(--text-muted); text-align: center; }
+
+/* 点击提示 — 始终可见的小字 */
+.identity-hint {
+  font-size: 8px;
+  color: var(--text-muted);
+  opacity: 0.5;
+  margin-top: 1px;
+}
+
+.identity-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.identity-dot.green { background: #66bb6a; box-shadow: 0 0 3px rgba(102,187,106,0.5); }
+.identity-dot.red { background: #ef5350; box-shadow: 0 0 3px rgba(239,83,80,0.5); }
+
+.identity-back-text {
+  font-size: 9px;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.4;
+  white-space: pre-line;
+}

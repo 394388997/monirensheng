@@ -1,0 +1,732 @@
+[
+  {
+    "event_id": "evt_learn_skill",
+    "event_name": "学习新技能",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 2,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.3,
+    "choice_summary_template": "以{0}的精力学习新技能",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.6,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -10,
+        "W": -3
+      },
+      "yield_on_success": {
+        "I": 12,
+        "S_val": 5,
+        "T": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "I": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.6,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_travel",
+    "event_name": "一次远行",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        75
+      ],
+      "stat_conditions": {
+        "W": {
+          "min": 10
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "以{0}的精力享受旅行",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {
+        "T": -5,
+        "W": -8
+      },
+      "yield_on_success": {
+        "I": 8,
+        "E": 5,
+        "T": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "W": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_gym_fitness",
+    "event_name": "健身锻炼",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        65
+      ],
+      "stat_conditions": {},
+      "priority": 5,
+      "cooldown_steps": 1,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力坚持锻炼",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5,
+        "W": -2
+      },
+      "yield_on_success": {
+        "T": 8,
+        "I": 5,
+        "E": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_meditation",
+    "event_name": "冥想与自我反思",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        20,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 3,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "以{0}的精力进行冥想",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -2
+      },
+      "yield_on_success": {
+        "I": 8,
+        "T": 3,
+        "career_points": 7
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.6,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_friend_reunion",
+    "event_name": "老友重逢",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 5,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力参加聚会",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -3,
+        "W": -3
+      },
+      "yield_on_success": {
+        "E": 8,
+        "S_val": 3,
+        "I": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_networking_event",
+    "event_name": "行业交流酒会",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        22,
+        55
+      ],
+      "stat_conditions": {
+        "S_val": {
+          "min": 20
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "💼 搏杀场",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力参加酒会",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.55,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -4,
+        "W": -3
+      },
+      "yield_on_success": {
+        "S_val": 10,
+        "W": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "S_val": -2,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_volunteer_work",
+    "event_name": "志愿公益服务",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        70
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 6,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "以{0}的精力参加公益活动",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.8,
+      "effort_bonus_max": 0.15,
+      "success_cap": 0.95,
+      "cost": {
+        "T": -5
+      },
+      "yield_on_success": {
+        "I": 10,
+        "S_val": 5,
+        "E": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "T": -3,
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_midlife_reflection",
+    "event_name": "中年反思",
+    "pool": "self_improvement",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        35,
+        55
+      ],
+      "stat_conditions": {},
+      "priority": 6,
+      "cooldown_steps": 0,
+      "life_stages": [
+        "mid_career",
+        "late_career"
+      ]
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.2,
+    "choice_summary_template": "以{0}的精力深度反思",
+    "narration_trigger": true,
+    "narration_config": {
+      "narrator_role": "老友",
+      "narrator_name": "陈明",
+      "tone": "nostalgic"
+    },
+    "mechanics": {
+      "base_success_rate": 0.7,
+      "effort_bonus_max": 0.2,
+      "success_cap": 0.9,
+      "cost": {
+        "T": -5
+      },
+      "yield_on_success": {
+        "I": 15,
+        "E": 5,
+        "career_points": 10
+      },
+      "yield_on_fail": {
+        "I": -5,
+        "career_points": -2
+      },
+      "iq_dependency": 0.6,
+      "career_score": 5
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [
+        "identity_crisis"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "self",
+      "growth"
+    ]
+  },
+  {
+    "event_id": "evt_stranger_kindness",
+    "event_name": "陌生人的善意",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 10,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地",
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "以{0}的精力回应善意",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "I": 5,
+        "E": 5,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_chance_encounter",
+    "event_name": "命运般的邂逅",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [
+        "married",
+        "in_relationship"
+      ],
+      "age_range": [
+        22,
+        40
+      ],
+      "stat_conditions": {},
+      "priority": 4,
+      "cooldown_steps": 15,
+      "life_stages": [
+        "early_career",
+        "mid_career"
+      ]
+    },
+    "intent_affinity": [
+      "🎲 随波流",
+      "🏠 避风港"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力回应缘分",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.25,
+      "success_cap": 0.8,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "I": 5,
+        "career_points": 5
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [
+        "in_relationship"
+      ],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_lottery",
+    "event_name": "意外横财",
+    "pool": "social_random",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 20,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🎲 随波流"
+    ],
+    "time_cost_years": 0.05,
+    "choice_summary_template": "面对意外之财",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.95,
+      "effort_bonus_max": 0.05,
+      "success_cap": 1.0,
+      "cost": {},
+      "yield_on_success": {
+        "W": 15,
+        "I": 3,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.4,
+      "career_score": 2
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "social"
+    ]
+  },
+  {
+    "event_id": "evt_reading",
+    "event_name": "沉浸阅读",
+    "pool": "leisure",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {},
+      "priority": 3,
+      "cooldown_steps": 1,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.1,
+    "choice_summary_template": "以{0}的精力深入阅读",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.9,
+      "effort_bonus_max": 0.08,
+      "success_cap": 0.98,
+      "cost": {
+        "T": -3
+      },
+      "yield_on_success": {
+        "I": 5,
+        "T": 2,
+        "career_points": 3
+      },
+      "yield_on_fail": {
+        "career_points": -1
+      },
+      "iq_dependency": 0.1,
+      "career_score": 3
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "low",
+    "event_tags": [
+      "leisure",
+      "self"
+    ]
+  },
+  {
+    "event_id": "evt_conflict_resolution",
+    "event_name": "化解人际矛盾",
+    "pool": "friends",
+    "trigger": {
+      "required_tags": [],
+      "forbidden_tags": [],
+      "age_range": [
+        18,
+        80
+      ],
+      "stat_conditions": {
+        "E": {
+          "max": 70
+        }
+      },
+      "priority": 5,
+      "cooldown_steps": 4,
+      "life_stages": []
+    },
+    "intent_affinity": [
+      "🏠 避风港",
+      "🌌 自留地"
+    ],
+    "time_cost_years": 0.15,
+    "choice_summary_template": "以{0}的精力化解矛盾",
+    "narration_trigger": false,
+    "mechanics": {
+      "base_success_rate": 0.5,
+      "effort_bonus_max": 0.3,
+      "success_cap": 0.85,
+      "cost": {
+        "T": -5,
+        "I": -3
+      },
+      "yield_on_success": {
+        "E": 10,
+        "S_val": 3,
+        "I": 3,
+        "career_points": 4
+      },
+      "yield_on_fail": {
+        "E": -8,
+        "I": -5,
+        "career_points": -1
+      },
+      "iq_dependency": 0.3,
+      "career_score": 4
+    },
+    "outcomes": {
+      "on_success_add_tags": [],
+      "on_success_remove_tags": [
+        "lonely"
+      ],
+      "on_fail_add_tags": [],
+      "on_fail_remove_tags": []
+    },
+    "risk_level": "medium",
+    "event_tags": [
+      "family",
+      "social"
+    ]
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "career_id": "investment_banker",
+  "career_name": "金融投资家",
+  "entry_tag": "career:investment_banker",
+  "levels": [
+    {"tag":"career:investment_banker:analyst","title":"分析师","level_index":0,"required_tag_age":0,"stat_requirements":{"S_val":40,"W":25},"promotion_event":""},
+    {"tag":"career:investment_banker:associate","title":"投资经理","level_index":1,"required_tag_age":7,"stat_requirements":{"S_val":55,"W":45,"I":45},"promotion_event":"evt_banker_promote_associate"},
+    {"tag":"career:investment_banker:md","title":"董事总经理","level_index":2,"required_tag_age":12,"stat_requirements":{"S_val":75,"W":70,"I":60},"promotion_event":"evt_banker_promote_md"},
+    {"tag":"career:investment_banker:partner","title":"基金合伙人","level_index":3,"required_tag_age":16,"stat_requirements":{"S_val":90,"W":90,"I":70},"promotion_event":"evt_banker_promote_partner"}
+  ]
+}

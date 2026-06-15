@@ -1,0 +1,47 @@
+{
+  "career_id": "teacher",
+  "career_name": "教师",
+  "entry_tag": "career:teacher",
+  "levels": [
+    {
+      "tag": "career:teacher:assistant",
+      "title": "助理教师",
+      "level_index": 0,
+      "required_tag_age": 0,
+      "stat_requirements": {"S_val": 20},
+      "promotion_event": ""
+    },
+    {
+      "tag": "career:teacher:lecturer",
+      "title": "讲师",
+      "level_index": 1,
+      "required_tag_age": 8,
+      "stat_requirements": {"S_val": 35, "I": 40},
+      "promotion_event": "evt_teacher_promote_lecturer"
+    },
+    {
+      "tag": "career:teacher:senior",
+      "title": "高级教师",
+      "level_index": 2,
+      "required_tag_age": 10,
+      "stat_requirements": {"S_val": 50, "I": 55},
+      "promotion_event": "evt_teacher_promote_senior"
+    },
+    {
+      "tag": "career:teacher:expert",
+      "title": "特级教师",
+      "level_index": 3,
+      "required_tag_age": 12,
+      "stat_requirements": {"S_val": 65, "I": 65},
+      "promotion_event": "evt_teacher_promote_expert"
+    },
+    {
+      "tag": "career:teacher:principal",
+      "title": "校长",
+      "level_index": 4,
+      "required_tag_age": 15,
+      "stat_requirements": {"S_val": 80, "I": 70, "W": 50},
+      "promotion_event": "evt_teacher_promote_principal"
+    }
+  ]
+}
